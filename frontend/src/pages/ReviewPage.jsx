@@ -1,0 +1,170 @@
+// src/pages/ReviewPage.jsx  หน้าให้คนยืนยัน event ที่ระบบไม่แน่ใจ (status = proposed)
+import { useCallback, useEffect, useState } from "react";
+import { COLUMNS } from "../data/mockData";
+import { effectiveEvents, getBoardState, getEvents, mergeNewIntoCard, reviewEvent } from "../api";
+
+const CUES = [
+  ["text", "ข้อความ"],
+  ["visual", "ลายมือ"],
+  ["color", "สี"],
+  ["position", "ตำแหน่ง"],
+];
+const NEW_CARD = "__new__";
+const colName = (id) => COLUMNS.find((c) => c.column_id === id)?.name ?? id;
+
+function summary(ev) {
+  switch (ev.type) {
+    case "MOVED": return `ย้าย ${colName(ev.from_column_id)} → ${colName(ev.to_column_id)}`;
+    case "NEW": return `card ใหม่ใน ${colName(ev.to_column_id)}`;
+    case "EDITED": return `แก้ข้อความ “${ev.text_before}” → “${ev.text_after}”`;
+    case "REMOVED": return "ถูกเอาออกจากกระดาน";
+    case "RESTORED": return `กลับมาที่ ${colName(ev.to_column_id)}`;
+    default: return ev.type;
+  }
+}
+const titleOf = (ev) => ev.text_after ?? ev.text_before ?? ev.card_id;
+const pct = (v) => `${Math.round((v ?? 0) * 100)}%`;
+
+function Cue({ label, value }) {
+  return (
+    <div className="cue">
+      <span className="cue-label">{label}</span>
+      <div className="cue-track" role="img" aria-label={`${label} ${value.toFixed(2)}`}>
+        <div className="cue-fill" style={{ width: `${Math.round(value * 100)}%` }} />
+      </div>
+      <span className="cue-value">{value.toFixed(2)}</span>
+    </div>
+  );
+}
+
+export default function ReviewPage({ projectId, boardId }) {
+  const [board, setBoard] = useState(null);
+  const [items, setItems] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
+  const [merging, setMerging] = useState(false);
+  const [target, setTarget] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+
+  const load = useCallback(async () => {
+    const [b, all] = await Promise.all([getBoardState(projectId, boardId), getEvents(projectId)]);
+    const list = effectiveEvents(all).filter((e) => e.status === "proposed");
+    setBoard(b);
+    setItems(list);
+    setSelectedId((prev) => (list.some((e) => e.event_id === prev) ? prev : list[0]?.event_id ?? null));
+  }, [projectId, boardId]);
+
+  useEffect(() => {
+    load().catch((e) => setError(e.message));
+  }, [load]);
+
+  async function run(fn) {
+    setBusy(true);
+    try {
+      await fn();
+      setMerging(false);
+      setTarget(null);
+      await load();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (error) return <div className="page"><div className="banner banner-danger">เกิดข้อผิดพลาด: {error}</div></div>;
+  if (!items || !board) return <div className="page muted">กำลังโหลด...</div>;
+
+  const ev = items.find((e) => e.event_id === selectedId);
+  const cardText = (id) => board.cards.find((c) => c.card_id === id)?.text ?? id;
+
+  return (
+    <div className="page">
+      <div>
+        <h1>ให้คนยืนยัน</h1>
+        <div className="page-sub">เฉพาะรายการที่ระบบไม่แน่ใจ ที่เหลือผ่านอัตโนมัติ</div>
+      </div>
+
+      {!ev ? (
+        <div className="panel">ไม่มีรายการรอยืนยัน 🎉</div>
+      ) : (
+        <div className="split">
+          <div className="stack" style={{ width: 360, flex: "none" }}>
+            <b>รอยืนยัน ({items.length})</b>
+            {items.map((e) => (
+              <button
+                key={e.event_id}
+                className={`list-item${e.event_id === selectedId ? " selected" : ""}`}
+                onClick={() => { setSelectedId(e.event_id); setMerging(false); }}
+              >
+                <span>
+                  <b>{titleOf(e)}</b>
+                  <div className="muted">{e.type} · {summary(e)}</div>
+                </span>
+                <span className="conf">{pct(e.confidence)}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="panel stack" style={{ flex: 1 }}>
+            <div>
+              <div className="muted">ระบบเสนอ event ประเภท {ev.type}</div>
+              <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4 }}>{titleOf(ev)}</div>
+              <div style={{ marginTop: 4 }}>{summary(ev)} · ภาพ {ev.snapshot_id}</div>
+            </div>
+
+            {!merging ? (
+              <>
+                <b>หลักฐานการจับคู่ (คะแนนรวม {(ev.match?.score ?? ev.confidence).toFixed(2)})</b>
+                {ev.match?.cues
+                  ? CUES.map(([k, label]) => <Cue key={k} label={label} value={ev.match.cues[k] ?? 0} />)
+                  : <div className="muted">ไม่มีรายละเอียดหลักฐาน</div>}
+                {ev.match?.runner_up_card_id && (
+                  <div className="muted">
+                    ตัวเลือกรอง: {cardText(ev.match.runner_up_card_id)} · คะแนน {ev.match.runner_up_score.toFixed(2)}
+                  </div>
+                )}
+                <div className="btn-row">
+                  <button className="btn btn-primary" disabled={busy}
+                    onClick={() => run(() => reviewEvent(ev.event_id, "confirm"))}>ยืนยัน</button>
+                  <button className="btn" disabled={busy}
+                    onClick={() => {
+                      if (ev.type === "NEW") { setMerging(true); setTarget(ev.match?.runner_up_card_id ?? null); }
+                      else run(() => reviewEvent(ev.event_id, "reject"));
+                    }}>ปฏิเสธ</button>
+                </div>
+              </>
+            ) : (
+              <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
+                <legend><b>ไม่ใช่ card ใหม่? เลือก card เดิมที่ตรงกัน</b></legend>
+                {board.cards
+                  .filter((c) => c.state === "active" && c.card_id !== ev.card_id)
+                  .map((c) => (
+                    <label key={c.card_id} className={`list-item${target === c.card_id ? " selected" : ""}`}>
+                      <span><b>{c.text}</b><div className="muted">{colName(c.column_id)}</div></span>
+                      <input type="radio" name="target" checked={target === c.card_id} onChange={() => setTarget(c.card_id)} />
+                    </label>
+                  ))}
+                <label className={`list-item${target === NEW_CARD ? " selected" : ""}`}>
+                  <span><b>เป็น card ใหม่จริง</b><div className="muted">ยืนยัน NEW ตามที่ระบบเสนอ</div></span>
+                  <input type="radio" name="target" checked={target === NEW_CARD} onChange={() => setTarget(NEW_CARD)} />
+                </label>
+                <div className="btn-row">
+                  <button className="btn btn-primary" disabled={busy || !target}
+                    onClick={() => run(() => target === NEW_CARD
+                      ? reviewEvent(ev.event_id, "confirm")
+                      : mergeNewIntoCard(ev.event_id, target))}>
+                    {target === NEW_CARD ? "ยืนยันเป็น card ใหม่" : "รวมกับ card เดิม"}
+                  </button>
+                  <button className="btn" onClick={() => setMerging(false)}>ยกเลิก</button>
+                </div>
+              </fieldset>
+            )}
+
+            <div className="muted">คำตัดสินบันทึกเป็นบรรทัด event ใหม่ที่ supersedes ของเดิม ไม่แก้ของเก่า</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
