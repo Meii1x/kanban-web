@@ -3,7 +3,7 @@
 //   /portfolio            ภาพรวมทุกโครงการ
 //   /p/:projectId         กระดานของโครงการ
 //   /p/:projectId/history | upload | review | dashboard
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation, useMatch, useNavigate, useParams } from "react-router-dom";
 import { effectiveEvents, getEvents, getMe, getProjects, logout } from "./api";
 import BoardPage from "./pages/BoardPage";
@@ -59,18 +59,19 @@ function TopBar({ projects, onLogout }) {
       <div className="brand">
         <span>Wall-to-Digital Kanban</span>
         {current && (
-          <select className="project-select" aria-label="เลือกโครงการ" value={current} onChange={(e) => changeProject(e.target.value)}>
+          <select className="project-select" aria-label="เลือกโครงการ" title={projects.find((p) => p.project_id === current)?.name} value={current} onChange={(e) => changeProject(e.target.value)}>
             {projects.map((p) => (
-              <option key={p.project_id} value={p.project_id}>{p.name} · {p.project_id}</option>
+              <option key={p.project_id} value={p.project_id}>{p.name}</option>
             ))}
           </select>
         )}
       </div>
       <div className="topbar-actions">
-        <NavLink to={`${base}/upload`} className="btn btn-primary btn-small">ส่งภาพวันนี้</NavLink>
+        {current && <NavLink to={`${base}/upload`} className="btn btn-primary btn-small">ส่งภาพวันนี้</NavLink>}
       </div>
       <nav className="nav" aria-label="เมนูหลัก">
         <NavLink to="/portfolio" className={cls}>ภาพรวม</NavLink>
+        {current && <>
         <NavLink to={base} end className={cls}>กระดาน</NavLink>
         <NavLink to={`${base}/history`} className={cls}>ประวัติ</NavLink>
         <NavLink to={`${base}/upload`} className={cls}>ส่งภาพ</NavLink>
@@ -79,6 +80,7 @@ function TopBar({ projects, onLogout }) {
           {pending > 0 && <span className="count">{pending}</span>}
         </NavLink>
         <NavLink to={`${base}/dashboard`} className={cls}>Dashboard</NavLink>
+        </>}
         <button className="btn btn-soft btn-small" onClick={onLogout}>ออกจากระบบ</button>
       </nav>
     </header>
@@ -86,11 +88,11 @@ function TopBar({ projects, onLogout }) {
 }
 
 // หน้าทั้งหมดที่ผูกกับโครงการหนึ่ง (key ทำให้หน้าเริ่มใหม่ทุกครั้งที่เปลี่ยนโครงการ)
-function ProjectArea({ projects }) {
+function ProjectArea({ projects, onProjectsChanged }) {
   const { projectId } = useParams();
   const project = projects.find((p) => p.project_id === projectId);
   if (!project) return <Navigate to="/portfolio" replace />;
-  const props = { projectId, boardId: project.boards[0].board_id, project, projects };
+  const props = { projectId, boardId: project.boards[0].board_id, project, projects, onProjectsChanged };
   return (
     <Fragment key={projectId}>
       <Routes>
@@ -109,9 +111,11 @@ function Shell({ onLogout }) {
   const [projects, setProjects] = useState(null);
   const [error, setError] = useState(null);
 
+  // หน้าอื่นเรียกซ้ำหลังสร้าง แก้ไข ลบ หรือยืนยันเสร็จ
+  const reload = useCallback(() => getProjects().then(setProjects), []);
   useEffect(() => {
-    getProjects().then(setProjects).catch((e) => setError(e.message));
-  }, []);
+    reload().catch((e) => setError(e.message));
+  }, [reload]);
 
   if (error) return <div className="page"><div className="banner banner-danger">โหลดรายการโครงการไม่สำเร็จ: {error}</div></div>;
   if (!projects) return <div className="page muted">กำลังโหลด...</div>;
@@ -120,8 +124,8 @@ function Shell({ onLogout }) {
     <>
       <TopBar projects={projects} onLogout={onLogout} />
       <Routes>
-        <Route path="/portfolio" element={<PortfolioPage projects={projects} />} />
-        <Route path="/p/:projectId/*" element={<ProjectArea projects={projects} />} />
+        <Route path="/portfolio" element={<PortfolioPage projects={projects} onProjectsChanged={reload} />} />
+        <Route path="/p/:projectId/*" element={<ProjectArea projects={projects} onProjectsChanged={reload} />} />
         <Route path="*" element={<Navigate to="/portfolio" replace />} />
       </Routes>
     </>

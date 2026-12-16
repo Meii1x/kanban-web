@@ -1,6 +1,8 @@
 // src/pages/ReviewPage.jsx  หน้าให้คนยืนยัน event ที่ระบบไม่แน่ใจ (status = proposed)
 import { useCallback, useEffect, useState } from "react";
 import CardForm from "../components/CardForm";
+import CompletedBanner from "../components/CompletedBanner";
+import { isCompleted } from "../projectInfo";
 import { columnNamer, columnsOf } from "../columns";
 import { correctEvent, effectiveEvents, getBoardState, getEvents, mergeNewIntoCard, reviewEvent } from "../api";
 
@@ -40,7 +42,7 @@ function Cue({ label, value }) {
   );
 }
 
-export default function ReviewPage({ projectId, boardId, project }) {
+export default function ReviewPage({ projectId, boardId, project, onProjectsChanged }) {
   const [board, setBoard] = useState(null);
   const [items, setItems] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
@@ -50,6 +52,7 @@ export default function ReviewPage({ projectId, boardId, project }) {
   const [error, setError] = useState(null);
   const [actionError, setActionError] = useState(null);
   const colName = columnNamer(project);
+  const locked = isCompleted(project);
 
   const load = useCallback(async () => {
     const [b, all] = await Promise.all([getBoardState(projectId, boardId), getEvents(projectId)]);
@@ -93,6 +96,7 @@ export default function ReviewPage({ projectId, boardId, project }) {
         <div className="page-sub">เฉพาะรายการที่ระบบไม่แน่ใจ ที่เหลือผ่านอัตโนมัติ</div>
       </div>
 
+      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} />
       {actionError && <div className="banner banner-danger" role="alert">บันทึกไม่สำเร็จ: {actionError}</div>}
 
       {!ev ? (
@@ -130,7 +134,7 @@ export default function ReviewPage({ projectId, boardId, project }) {
                   key={ev.event_id}
                   columns={columnsOf(project)}
                   initial={{ text: card?.text ?? titleOf(ev), columnId: card?.column_id ?? ev.to_column_id }}
-                  busy={busy}
+                  busy={locked || busy}
                   submitLabel="บันทึกผลที่แก้"
                   onSubmit={(v) => run(() => correctEvent(ev.event_id, v))}
                   onCancel={() => setMode(null)}
@@ -148,10 +152,10 @@ export default function ReviewPage({ projectId, boardId, project }) {
                   </div>
                 )}
                 <div className="btn-row">
-                  <button className="btn btn-primary" disabled={busy}
+                  <button className="btn btn-primary" disabled={locked || busy}
                     onClick={() => run(() => reviewEvent(ev.event_id, "confirm"))}>ยืนยัน</button>
-                  <button className="btn" disabled={busy} onClick={() => setMode("correct")}>แก้เป็นอย่างอื่น</button>
-                  <button className="btn" disabled={busy}
+                  <button className="btn" disabled={locked || busy} onClick={() => setMode("correct")}>แก้เป็นอย่างอื่น</button>
+                  <button className="btn" disabled={locked || busy}
                     onClick={() => {
                       if (ev.type === "NEW") { setMode("merge"); setTarget(ev.match?.runner_up_card_id ?? null); }
                       else run(() => reviewEvent(ev.event_id, "reject"));
@@ -174,7 +178,7 @@ export default function ReviewPage({ projectId, boardId, project }) {
                   <input type="radio" name="target" checked={target === NEW_CARD} onChange={() => setTarget(NEW_CARD)} />
                 </label>
                 <div className="btn-row">
-                  <button className="btn btn-primary" disabled={busy || !target}
+                  <button className="btn btn-primary" disabled={locked || busy || !target}
                     onClick={() => run(() => target === NEW_CARD
                       ? reviewEvent(ev.event_id, "confirm")
                       : mergeNewIntoCard(ev.event_id, target))}>

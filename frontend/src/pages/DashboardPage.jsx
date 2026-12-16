@@ -4,6 +4,8 @@
 import { useEffect, useState } from "react";
 import { columnNamer } from "../columns";
 import { getMetrics } from "../api";
+import { exportPdf, printedOn } from "../exportPdf";
+import { dueInfo } from "../projectInfo";
 
 const fmt = (d) => new Date(`${d}T00:00:00+07:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" });
 const num = (v, unit) => (v === null || v === undefined ? "-" : v);
@@ -76,6 +78,22 @@ function BarRows({ rows, max }) {
   ));
 }
 
+// ตารางข้อมูลของกราฟ cumulative flow
+function FlowTable({ cfd, colName }) {
+  return (
+    <table>
+      <thead>
+        <tr><th>วัน</th>{cfd.columns.map((c) => <th key={c.column_id}>{colName(c.column_id)}</th>)}</tr>
+      </thead>
+      <tbody>
+        {cfd.days.map((d, i) => (
+          <tr key={d}><td>{fmt(d)}</td>{cfd.columns.map((c) => <td key={c.column_id}>{c.counts[i]}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export default function DashboardPage({ projectId, project }) {
   const [m, setM] = useState(null);
   const [error, setError] = useState(null);
@@ -105,14 +123,22 @@ export default function DashboardPage({ projectId, project }) {
   }));
   const bn = m.bottleneck_column_id;
   const shownStuck = m.stuck.slice(0, 8);
+  const due = dueInfo(project);
 
   return (
-    <div className="page">
-      <div>
-        <h1>Dashboard · {project?.name ?? projectId}</h1>
+    <div className="page report">
+      <div className="page-head">
+        <div>
+        <h1 className="wrap-any">Dashboard · {project?.name ?? projectId}</h1>
         <div className="page-sub">
           ข้อมูล ณ {fmt(m.as_of_date)} · นับเฉพาะ event ที่ applied{m.is_mock ? " · ข้อมูลจำลอง" : ""}
         </div>
+        <div className="page-sub">
+          กำหนดเสร็จ {due.date}{due.left && <> · <b className={due.cls}>{due.left}</b></>}
+          <span className="print-only"> · {printedOn()}</span>
+        </div>
+        </div>
+        <button type="button" className="btn btn-soft no-print" onClick={() => exportPdf("Dashboard", project?.name ?? projectId, m.as_of_date)}>Export PDF</button>
       </div>
 
       <div className="kpis">
@@ -139,16 +165,7 @@ export default function DashboardPage({ projectId, project }) {
         </div>
         <details className="data-table">
           <summary>ดูเป็นตารางข้อมูล</summary>
-          <table>
-            <thead>
-              <tr><th>วัน</th>{columns.map((c) => <th key={c.column_id}>{colName(c.column_id)}</th>)}</tr>
-            </thead>
-            <tbody>
-              {m.cfd.days.map((d, i) => (
-                <tr key={d}><td>{fmt(d)}</td>{columns.map((c) => <td key={c.column_id}>{c.counts[i]}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
+          <FlowTable cfd={m.cfd} colName={colName} />
         </details>
       </div>
 
@@ -185,7 +202,7 @@ export default function DashboardPage({ projectId, project }) {
             <div className="muted" style={{ margin: "4px 0 8px" }}>อายุงาน = วันที่ตรวจ − วันที่เริ่มทำ</div>
             {m.stuck.length === 0 && <div className="muted">ไม่มี card ค้างนาน</div>}
             {shownStuck.map((s) => (
-              <div key={s.card_id} style={{ borderTop: "1px solid #e6e3dc", padding: "10px 0" }}>
+              <div key={s.card_id} className="stuck-row" style={{ borderTop: "1px solid #e6e3dc", padding: "10px 0" }}>
                 <b style={{ overflowWrap: "anywhere" }}>{s.text}</b>
                 <div className="muted">{s.reason}</div>
               </div>
@@ -198,6 +215,13 @@ export default function DashboardPage({ projectId, project }) {
       <div className="muted">
         เวลาละเอียดแค่ 1 วัน (นับวันที่ถ่ายภาพ) · cycle time นับเฉพาะ card ที่เริ่มหลังภาพแรกของโครงการ จึงรู้วันเริ่มจริง · ข้อมูลที่ยังรอยืนยันไม่ถูกนับ
       </div>
+
+      {/* หน้า 2 ของ PDF */}
+      <section className="panel print-only print-new-page data-print">
+        <h2>ข้อมูล cumulative flow รายวัน · {project?.name ?? projectId}</h2>
+        <div className="page-sub">จำนวน card ในแต่ละคอลัมน์ นับจากภาพที่ส่งถึงวันนั้น</div>
+        <FlowTable cfd={m.cfd} colName={colName} />
+      </section>
     </div>
   );
 }

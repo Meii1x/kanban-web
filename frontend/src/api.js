@@ -4,7 +4,7 @@
 // พอ backend (FastAPI) พร้อม ให้ตั้ง VITE_USE_MOCK=false ใน .env.local (ดู .env.example) ไม่ต้องแก้โค้ด
 // หมายเหตุ: path และรูปแบบข้อมูลเป็นข้อเสนอ ต้องตรงกับที่ตกลงกับ backend
 
-import { projects as mockProjects, REFERENCE_DATE } from "./data/mockData";
+import { COLUMNS, projects as seedProjects, REFERENCE_DATE } from "./data/mockData";
 import * as rules from "./boardRules";
 import { columnNamer, columnsOf } from "./columns";
 import { computeMetrics } from "./metrics";
@@ -34,6 +34,8 @@ const ERROR_TEXT = {
   bad_taken_at: "เวลาถ่ายไม่ถูกต้อง",
   "Not Found": "backend ยังไม่รองรับคำสั่งนี้",
   "Method Not Allowed": "backend ยังไม่รองรับคำสั่งนี้",
+  project_completed: "โครงการนี้เสร็จแล้ว ต้องเปิดโครงการอีกครั้งก่อน",
+  duplicate_name: "มีโครงการชื่อนี้แล้ว",
   no_snapshot: "ต้องส่งภาพแรกก่อน จึงจะแก้กระดานได้",
 };
 export class ApiError extends Error {
@@ -66,11 +68,13 @@ async function http(path, options) {
   });
   if (res.status === 401) window.dispatchEvent(new Event("auth:expired"));
   if (!res.ok) throw await toError(res);
-  return res.json();
+  return res.status === 204 ? null : res.json();
 }
 
 // ---------- ข้อมูลจำลองแยกตามโครงการ (อยู่ในหน่วยความจำ รีเฟรชหน้าแล้วกลับเป็นค่าเริ่มต้น) ----------
 
+// รายการโครงการแก้ได้ (สร้าง แก้ชื่อ ลบ ยืนยันเสร็จ) จึงใช้สำเนา
+let mockProjects = seedProjects.map((p) => ({ ...p }));
 const stores = {};
 function storeOf(projectId) {
   if (!stores[projectId]) {
@@ -121,10 +125,69 @@ export async function getMe() {
 
 // ---------- โครงการ ----------
 
-// รายการโครงการ: [{ project_id, name, boards: [{ board_id, name, columns: [{ column_id, name, role }] }] }]
+// รายการโครงการ: [{ project_id, name, due_date: "YYYY-MM-DD" | null, completed_at: ISO | null, boards: [{ board_id, name, columns: [{ column_id, name, role }] }] }]
 export function getProjects() {
   if (!USE_MOCK) return http("/projects");
-  return delay(mockProjects.map((p) => ({ project_id: p.project_id, name: p.name, boards: p.boards })));
+  return delay(mockProjects.map((p) => ({
+    project_id: p.project_id,
+    name: p.name,
+    due_date: p.due_date ?? null,
+    completed_at: p.completed_at ?? null,
+    boards: p.boards,
+  })));
+}
+
+function changeProject(projectId, values) {
+  const p = mockProjects.find((x) => x.project_id === projectId);
+  if (!p) return Promise.reject(new ApiError("project_not_found"));
+  if (values.name && mockProjects.some((x) => x !== p && x.name === values.name)) return Promise.reject(new ApiError("duplicate_name"));
+  Object.assign(p, values);
+  return delay({ ok: true });
+}
+
+// path ของ 5 คำสั่งนี้เป็นข้อเสนอ backend ยังไม่มี
+// สร้างโครงการ -> ตอบ { project_id, ... } กระดานใหม่ใช้ 5 คอลัมน์มาตรฐาน
+export function createProject({ name, dueDate }) {
+  if (!USE_MOCK) return post("/projects", { name, due_date: dueDate });
+  if (mockProjects.some((x) => x.name === name)) return Promise.reject(new ApiError("duplicate_name"));
+  const project_id = `prj-${Date.now()}`;
+  const board_id = `board-${project_id}`;
+  mockProjects.push({
+    project_id,
+    name,
+    due_date: dueDate,
+    completed_at: null,
+    boards: [{ board_id, name: `กระดาน ${name}`, columns: structuredClone(COLUMNS) }],
+    board_state: { project_id, board_id, as_of_snapshot_id: null, recent_snapshots: [], cards: [] },
+    snapshots: [],
+    events: [],
+    summary: { days_since_snapshot: null, days_since_movement: null, health: "no_data" },
+  });
+  return delay({ project_id, name });
+}
+
+export function updateProject(projectId, { name, dueDate }) {
+  if (!USE_MOCK) return post(`/projects/${projectId}`, { name, due_date: dueDate }, "PATCH");
+  return changeProject(projectId, { name, due_date: dueDate });
+}
+
+// หายจากหน้าเว็บ (แนะนำให้ backend ซ่อนไว้แทนการลบจริง เพราะ event log ใช้ในงานวิจัย)
+export function deleteProject(projectId) {
+  if (!USE_MOCK) return http(`/projects/${projectId}`, { method: "DELETE" });
+  if (!mockProjects.some((p) => p.project_id === projectId)) return Promise.reject(new ApiError("project_not_found"));
+  mockProjects = mockProjects.filter((p) => p.project_id !== projectId);
+  delete stores[projectId];
+  return delay({ ok: true });
+}
+
+export function completeProject(projectId) {
+  if (!USE_MOCK) return post(`/projects/${projectId}/complete`, {});
+  return changeProject(projectId, { completed_at: new Date().toISOString() });
+}
+
+export function reopenProject(projectId) {
+  if (!USE_MOCK) return post(`/projects/${projectId}/reopen`, {});
+  return changeProject(projectId, { completed_at: null });
 }
 
 // ---------- กระดานและ event ----------
@@ -148,6 +211,7 @@ export function getEvents(projectId) {
 // คำสั่งที่แก้ข้อมูลจำลอง: ทำบนสำเนาก่อน ถ้าผิดพลาดจะไม่บันทึกครึ่งเดียว
 function mutate(store, fn) {
   if (!store) return Promise.reject(new ApiError("project_not_found"));
+  if (store.project.completed_at) return Promise.reject(new ApiError("project_completed"));
   const draft = { project: store.project, board: structuredClone(store.board), events: [...store.events] };
   try {
     fn(draft);
@@ -261,7 +325,10 @@ export function uploadSnapshot(projectId, boardId, file, takenAtIso) {
     });
   }
   // ภาพที่ไม่ใหม่กว่าภาพล่าสุดถูกปฏิเสธ (ข้อ 6 รายการที่ 8)
-  const latest = rules.latestTakenAt(storeOf(projectId));
+  const store = storeOf(projectId);
+  if (!store) return Promise.reject(new ApiError("project_not_found"));
+  if (store.project.completed_at) return Promise.reject(new ApiError("project_completed"));
+  const latest = rules.latestTakenAt(store);
   if (latest && Date.parse(takenAtIso) <= Date.parse(latest)) return Promise.reject(new ApiError("stale_base"));
   const snapshot_id = `snap-${Date.now()}`;
   // ตั้งชื่อไฟล์ให้มีคำว่า fail เพื่อทดลองกรณีประมวลผลไม่สำเร็จ

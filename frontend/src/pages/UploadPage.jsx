@@ -1,6 +1,8 @@
 // src/pages/UploadPage.jsx  หน้าส่งภาพกระดาน (อัปโหลดไฟล์ ไม่เปิดกล้องในเว็บ)
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import CompletedBanner from "../components/CompletedBanner";
+import { isCompleted } from "../projectInfo";
 import { getSnapshotStatus, uploadSnapshot } from "../api";
 
 const STEPS = ["อัปโหลดภาพ", "อ่านกระดาน (งาน 1)", "จับคู่ card (งาน 2)", "อัปเดตกระดาน"];
@@ -10,7 +12,7 @@ const STEP_COLOR = { done: "#1b7a43", running: "#1f2328", waiting: "#5b6168", fa
 // แปลงเวลา (ms) เป็นค่าสำหรับช่อง datetime-local (เวลาท้องถิ่น)
 const toInput = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
-export default function UploadPage({ projectId, boardId, project, projects }) {
+export default function UploadPage({ projectId, boardId, project, projects, onProjectsChanged }) {
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [takenAt, setTakenAt] = useState("");
@@ -20,7 +22,8 @@ export default function UploadPage({ projectId, boardId, project, projects }) {
   const [error, setError] = useState(null);
 
   const idx = projects.findIndex((p) => p.project_id === projectId);
-  const next = projects[idx + 1];
+  const next = projects.slice(idx + 1).find((p) => !isCompleted(p));
+  const locked = isCompleted(project);
 
   function pick(f) {
     if (!f) return;
@@ -63,6 +66,7 @@ export default function UploadPage({ projectId, boardId, project, projects }) {
         <div className="page-sub">เลือกโครงการ แล้วอัปโหลดภาพกระดานทั้งแผ่น ระบบประมวลผลทีละภาพต่อกระดาน</div>
       </div>
 
+      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} />
       {status?.state === "failed" && (
         <div className="banner banner-danger" style={{ display: "block" }}>
           <b>ประมวลผลภาพไม่สำเร็จ</b> กระดานยังแสดงสถานะจากภาพก่อนหน้า และไม่มี card ใดถูกนับว่าหายไป
@@ -80,11 +84,8 @@ export default function UploadPage({ projectId, boardId, project, projects }) {
         <div className="panel stack grow">
           <label className="field">โครงการ
             <select value={projectId} onChange={(e) => navigate(`/p/${e.target.value}/upload`)}>
-              {projects.map((p) => <option key={p.project_id} value={p.project_id}>{p.name} · {p.project_id}</option>)}
+              {projects.map((p) => <option key={p.project_id} value={p.project_id}>{p.name}</option>)}
             </select>
-          </label>
-          <label className="field">กระดาน
-            <select disabled><option>{project?.boards[0]?.name ?? boardId}</option></select>
           </label>
 
           <div
@@ -104,7 +105,7 @@ export default function UploadPage({ projectId, boardId, project, projects }) {
 
           <div className="btn-row">
             <button className="btn btn-primary" onClick={submit}
-              disabled={!file || !takenAt || busy || status?.state === "processing"}>
+              disabled={locked || !file || !takenAt || busy || status?.state === "processing"}>
               {busy ? "กำลังอัปโหลด..." : "อัปโหลดและประมวลผล"}
             </button>
             {status?.state === "failed" && <button className="btn" onClick={reset}>ถ่ายใหม่แล้วส่ง</button>}

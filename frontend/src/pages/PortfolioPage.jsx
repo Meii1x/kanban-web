@@ -2,13 +2,17 @@
 // ตัวเลขทั้งหมด (วันที่ไม่ขยับ, สถานะ, done, WIP) ให้ backend คำนวณ หน้านี้แค่แสดงผล กรอง และเรียง
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { getPortfolio } from "../api";
+import { getPortfolio, reopenProject } from "../api";
+import ProjectDialog from "../components/ProjectDialog";
+import { exportPdf, printedOn } from "../exportPdf";
+import { daysLeft, dueInfo, isCompleted } from "../projectInfo";
 
 const HEALTH = {
   red: { label: "แดง", cls: "status status-red", order: 0 },
   no_data: { label: "ไม่มีข้อมูล", cls: "status status-none", order: 1 },
   yellow: { label: "เหลือง", cls: "status status-yellow", order: 2 },
   green: { label: "เขียว", cls: "status status-green", order: 3 },
+  completed: { label: "เสร็จแล้ว", cls: "status status-completed", order: 4 },
 };
 
 const days = (n) => (n === null || n === undefined ? "-" : n === 0 ? "วันนี้" : `${n} วัน`);
@@ -18,6 +22,7 @@ const inDoing = (p) => p.wip_by_column?.find((c) => c.name.trim().toLowerCase() 
 
 const SORTS = {
   risk: { label: "ความเสี่ยงสูงสุดก่อน", fn: (a, b) => HEALTH[a.health].order - HEALTH[b.health].order || worst(b) - worst(a) },
+  due: { label: "กำหนดเสร็จใกล้สุดก่อน", fn: (a, b) => (daysLeft(a) ?? Infinity) - (daysLeft(b) ?? Infinity) || 0 },
   movement: { label: "ไม่ขยับนานสุดก่อน", fn: desc("days_since_movement") },
   snapshot: { label: "ไม่ส่งภาพนานสุดก่อน", fn: desc("days_since_snapshot") },
   doing: { label: "งานค้างใน Doing มากสุด", fn: (a, b) => inDoing(b) - inDoing(a) },
@@ -64,28 +69,73 @@ function WeeklyBars({ values, labels }) {
   );
 }
 
-export default function PortfolioPage() {
+const DONE_TEXT = { create: "สร้าง", edit: "บันทึก", delete: "ลบ", complete: "ยืนยันเสร็จ" };
+
+export default function PortfolioPage({ projects, onProjectsChanged }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState("all");
   const [sort, setSort] = useState("risk");
   const [limit, setLimit] = useState("all");
+  const [dialog, setDialog] = useState(null); // null | { mode, project }
+  const [notice, setNotice] = useState(null); // null | { text, link, bad }
+  const [busy, setBusy] = useState(false);
 
+  // โหลดใหม่ทุกครั้งที่รายการโครงการเปลี่ยน
   useEffect(() => {
     getPortfolio().then(setData).catch((e) => setError(e.message));
-  }, []);
+  }, [projects]);
+
+  // ชื่อ กำหนดเสร็จ และสถานะเสร็จ ใช้จาก GET /projects ส่วนตัวเลขใช้จาก GET /portfolio
+  const items = useMemo(() => {
+    const info = new Map(projects.map((p) => [p.project_id, p]));
+    return (data?.projects ?? [])
+      .filter((p) => info.has(p.project_id))
+      .map((p) => {
+        const { name, due_date, completed_at } = info.get(p.project_id);
+        return { ...p, name, due_date, completed_at, health: isCompleted({ completed_at }) ? "completed" : p.health };
+      });
+  }, [data, projects]);
+
+  const openDialog = (mode, id) => {
+    setNotice(null);
+    setDialog({ mode, project: projects.find((p) => p.project_id === id) });
+  };
+
+  async function finishDialog(mode, project) {
+    setDialog(null);
+    try {
+      await onProjectsChanged();
+      setNotice({ text: `${DONE_TEXT[mode]} ${project.name} แล้ว`, link: mode === "create" ? `/p/${project.project_id}` : null });
+    } catch (e) {
+      setNotice({ text: `โหลดรายการใหม่ไม่สำเร็จ: ${e.message}`, bad: true });
+    }
+  }
+
+  async function reopen(p) {
+    setBusy(true);
+    try {
+      await reopenProject(p.project_id);
+      await onProjectsChanged();
+      setNotice({ text: `เปิด ${p.name} อีกครั้งแล้ว` });
+    } catch (e) {
+      setNotice({ text: `เปิดโครงการไม่สำเร็จ: ${e.message}`, bad: true });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   const rows = useMemo(() => {
-    if (!data) return [];
-    const list = filter === "all" ? data.projects : data.projects.filter((p) => p.health === filter);
-    const sorted = [...list].sort(SORTS[sort].fn);
+    const list = filter === "all" ? items : items.filter((p) => p.health === filter);
+    // โครงการที่เสร็จแล้วอยู่ท้ายเสมอ
+    const sorted = [...list].sort((a, b) => isCompleted(a) - isCompleted(b) || SORTS[sort].fn(a, b));
     return limit === "all" ? sorted : sorted.slice(0, Number(limit));
-  }, [data, filter, sort, limit]);
+  }, [items, filter, sort, limit]);
 
   if (error) return <div className="page"><div className="banner banner-danger">โหลดภาพรวมไม่สำเร็จ: {error}</div></div>;
   if (!data) return <div className="page muted">กำลังโหลด...</div>;
 
-  const attention = [...data.projects].sort(SORTS.risk.fn).map(sentence).filter(Boolean);
+  const attention = items.filter((p) => !isCompleted(p)).sort(SORTS.risk.fn).map(sentence).filter(Boolean);
   const total = data.throughput_weekly_total ?? [];
   // ป้ายสัปดาห์: นับย้อนจากวันที่ข้อมูล ณ (สัปดาห์ล่าสุดคือ 7 วันที่จบที่วันนี้)
   const asOf = new Date(`${data.as_of_date}T00:00:00+07:00`);
@@ -97,15 +147,32 @@ export default function PortfolioPage() {
   });
 
   return (
-    <div className="page">
-      <div>
+    <div className="page report">
+      <div className="page-head">
+        <div>
         <h1>ภาพรวมทุกโครงการ</h1>
         <div className="page-sub">
-          ข้อมูล ณ {asOf.toLocaleDateString("th-TH", { dateStyle: "long" })} · นับเฉพาะ event ที่ applied · {data.projects.length} โครงการ
+          ข้อมูล ณ {asOf.toLocaleDateString("th-TH", { dateStyle: "long" })} · นับเฉพาะ event ที่ applied · {items.length} โครงการ
+        </div>
+        <div className="page-sub print-only">
+          {filter !== "all" && `เฉพาะสถานะ ${HEALTH[filter].label} · `}เรียงตาม{SORTS[sort].label} · แสดง {rows.length} โครงการ · {printedOn()}
+        </div>
+        </div>
+        <div className="btn-row no-print">
+          <button type="button" className="btn btn-soft" onClick={() => exportPdf("ภาพรวมโครงการ", data.as_of_date)}>Export PDF</button>
+          <button type="button" className="btn btn-primary" onClick={() => openDialog("create")}>+ สร้างโครงการ</button>
         </div>
       </div>
 
-      <div className="row">
+      {notice && (
+        <div className={`no-print banner ${notice.bad ? "banner-danger" : "banner-good"}`} role="status">
+          <span className="wrap-any">{notice.text}</span>
+          {notice.link && <Link to={notice.link}><b>ไปหน้ากระดาน →</b></Link>}
+        </div>
+      )}
+      {dialog && <ProjectDialog {...dialog} projects={projects} onClose={() => setDialog(null)} onDone={finishDialog} />}
+
+      <div className="row no-print">
         <label className="field">กรองตามสถานะ
           <select value={filter} onChange={(e) => setFilter(e.target.value)}>
             <option value="all">ทุกสถานะ</option>
@@ -113,6 +180,7 @@ export default function PortfolioPage() {
             <option value="yellow">เหลือง</option>
             <option value="green">เขียว</option>
             <option value="no_data">ไม่มีข้อมูล</option>
+            <option value="completed">เสร็จแล้ว</option>
           </select>
         </label>
         <label className="field">เรียงตาม
@@ -129,13 +197,13 @@ export default function PortfolioPage() {
         </label>
       </div>
 
-      <div className="panel flush-mobile" style={{ padding: "12px 20px" }}>
+      <div className="panel flush-mobile" style={{ padding: "12px 20px", overflowX: "auto" }}>
         <table className="table responsive">
           <thead>
             <tr>
-              <th>โครงการ</th><th>สถานะ</th>
+              <th>โครงการ</th><th>สถานะ</th><th>กำหนดเสร็จ</th>
               <th className="num">กำลังทำ (WIP)</th><th className="num">เสร็จรวม</th><th className="num">เสร็จ 7 วัน</th>
-              <th>ส่งภาพล่าสุด</th><th>ไม่ขยับมา</th><th className="num">รอยืนยัน</th><th />
+              <th>ส่งภาพล่าสุด</th><th>ไม่ขยับมา</th><th className="num">รอยืนยัน</th><th className="no-print">จัดการ</th>
             </tr>
           </thead>
           <tbody>
@@ -143,6 +211,7 @@ export default function PortfolioPage() {
               <tr key={p.project_id}>
                 <td className="title"><Link to={`/p/${p.project_id}`}><b>{p.name}</b></Link></td>
                 <td data-label="สถานะ"><span className={HEALTH[p.health].cls}>{HEALTH[p.health].label}</span></td>
+                <td data-label="กำหนดเสร็จ"><span>{dueInfo(p).date}</span>{!isCompleted(p) && dueInfo(p).left && <div className={`due-left ${dueInfo(p).cls}`}>{dueInfo(p).left}</div>}</td>
                 <td data-label="กำลังทำ (WIP)" className="num">
                   {p.wip}
                   {p.wip > 0 && p.wip_by_column && <div className="muted">{p.wip_by_column.map((c) => `${c.name} ${c.count}`).join(" · ")}</div>}
@@ -152,17 +221,19 @@ export default function PortfolioPage() {
                 <td data-label="ส่งภาพล่าสุด">{days(p.days_since_snapshot)}</td>
                 <td data-label="ไม่ขยับมา">{days(p.days_since_movement)}</td>
                 <td data-label="รอยืนยัน" className="num">{p.pending_review_count}</td>
-                <td className="actions">
-                  <span className="links">
-                    <Link className="btn btn-soft btn-small" to={`/p/${p.project_id}`}>กระดาน</Link>
-                    <Link className="btn btn-soft btn-small" to={`/p/${p.project_id}/dashboard`}>Dashboard</Link>
-                    <Link className="btn btn-soft btn-small" to={`/p/${p.project_id}/upload`}>ส่งภาพ</Link>
+                <td className="actions no-print">
+                  <span className="links links-manage">
+                    <button type="button" className="btn btn-soft btn-small" onClick={() => openDialog("edit", p.project_id)}>แก้ไข</button>
+                    <button type="button" className="btn btn-small btn-danger-soft" onClick={() => openDialog("delete", p.project_id)}>ลบ</button>
+                    {isCompleted(p)
+                      ? <button type="button" className="btn btn-soft btn-small" disabled={busy} onClick={() => reopen(p)}>เปิดอีกครั้ง</button>
+                      : <button type="button" className="btn btn-small btn-good-soft" onClick={() => openDialog("complete", p.project_id)}>ยืนยันเสร็จ</button>}
                   </span>
                 </td>
               </tr>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={9} className="muted">ไม่มีโครงการในสถานะนี้</td></tr>
+              <tr><td colSpan={10} className="muted">ไม่มีโครงการในสถานะนี้</td></tr>
             )}
           </tbody>
         </table>
