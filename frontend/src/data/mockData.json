@@ -1,5 +1,5 @@
 {
- "_readme": "ข้อมูลจำลองหลายโครงการ ใช้ได้ทั้งหน้าเว็บและ backend (seed/ทดสอบ) ฟิลด์อ้างอิงเอกสาร v0.7 ของงาน 2 ที่ยังไม่ได้ตรวจกับ schemas/*.json จริง ส่วน summary เป็นค่าที่คำนวณไว้เพื่อเทียบ backend ต้องคำนวณใหม่จาก events เอง",
+ "_readme": "ข้อมูลจำลองหลายโครงการ ใช้ได้ทั้งหน้าเว็บและ backend (seed/ทดสอบ) events ตรงตาม event.schema.json ในคู่มือวิจัย v1.0 แล้ว ส่วน board_state ใช้ฟิลด์ตามข้อเสนอ v0.7 แต่ยังไม่ได้ตรวจกับ board-state.schema.json จริง ส่วน summary เป็นค่าที่คำนวณไว้เพื่อเทียบ backend ต้องคำนวณใหม่จาก events เอง",
  "generated_for_date": "2026-12-15",
  "timezone": "+07:00",
  "definitions": {
@@ -7,20 +7,34 @@
   "days_since_movement": "จำนวนวันจากวันที่ของ movement ล่าสุดถึง generated_for_date",
   "days_since_snapshot": "จำนวนวันจากภาพล่าสุดที่ส่งถึง generated_for_date",
   "health": "no_data = ยังไม่เคยส่งภาพ / red = วันที่ไม่ส่งภาพหรือไม่ขยับ >= 6 / yellow = >= 3 / green = น้อยกว่านั้น",
-  "placeholders": "bbox เป็นสัดส่วน 0-1 รูปแบบ {x,y,w,h} และ embedding.uri เป็น path สมมติ ต้องเทียบกับ schema จริง"
+  "placeholders": "bbox เป็น [x, y, กว้าง, สูง] สัดส่วน 0-1 ส่วน embedding (model, dim, uri) และ match ที่ method = mock เป็นค่าสมมติ",
+  "column_role": "waiting = ยังไม่เริ่ม (ไม่นับ WIP) / active = กำลังทำ (นับ WIP) / done = เสร็จ"
  },
  "columns": [
   {
+   "column_id": "col-backlog",
+   "name": "Backlog",
+   "role": "waiting"
+  },
+  {
    "column_id": "col-todo",
-   "name": "To Do"
+   "name": "To Do",
+   "role": "waiting"
   },
   {
    "column_id": "col-doing",
-   "name": "Doing"
+   "name": "Doing",
+   "role": "active"
+  },
+  {
+   "column_id": "col-review",
+   "name": "Review",
+   "role": "active"
   },
   {
    "column_id": "col-done",
-   "name": "Done"
+   "name": "Done",
+   "role": "done"
   }
  ],
  "projects": [
@@ -33,16 +47,29 @@
      "name": "กำแพงห้อง Lab 3",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -64,13 +91,15 @@
       "column_id": "col-todo",
       "text": "เขียน unit test",
       "color": "blue",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-001.npy"
       },
       "state": "active",
@@ -82,13 +111,15 @@
       "column_id": "col-done",
       "text": "ตรวจคำผิด (รอบ 2)",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-002.npy"
       },
       "state": "active",
@@ -100,13 +131,15 @@
       "column_id": "col-done",
       "text": "ทำ dashboard (รอบ 2)",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-003.npy"
       },
       "state": "active",
@@ -118,13 +151,15 @@
       "column_id": "col-done",
       "text": "สรุปประชุมทีม (เพิ่มรายละเอียด)",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-004.npy"
       },
       "state": "active",
@@ -136,13 +171,15 @@
       "column_id": "col-done",
       "text": "ทำวิดีโอสาธิต (รอบ 2)",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-005.npy"
       },
       "state": "active",
@@ -154,13 +191,15 @@
       "column_id": "col-done",
       "text": "ทำ backup ฐานข้อมูล",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.56,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.56,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-006.npy"
       },
       "state": "active",
@@ -172,13 +211,15 @@
       "column_id": "col-done",
       "text": "รายงานบทที่ 2",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.67,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.67,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-007.npy"
       },
       "state": "active",
@@ -190,13 +231,15 @@
       "column_id": "col-done",
       "text": "รายงานบทที่ 1",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.78,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.78,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-008.npy"
       },
       "state": "active",
@@ -208,13 +251,15 @@
       "column_id": "col-done",
       "text": "ปรับ UI ตามฟีดแบ็ก",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.89,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.89,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261202-001.npy"
       },
       "state": "active",
@@ -226,13 +271,15 @@
       "column_id": "col-done",
       "text": "เตรียม demo",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 1.0,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       1.0,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261203-001.npy"
       },
       "state": "active",
@@ -244,13 +291,15 @@
       "column_id": "col-todo",
       "text": "เขียนคู่มือผู้ใช้ (ฉบับแก้)",
       "color": "blue",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261204-001.npy"
       },
       "state": "active",
@@ -262,13 +311,15 @@
       "column_id": "col-todo",
       "text": "สรุปความต้องการ",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261208/card-snap-prj01-20261205-001.npy"
       },
       "state": "removed",
@@ -280,13 +331,15 @@
       "column_id": "col-done",
       "text": "ทำ landing page (เพิ่มรายละเอียด)",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 1.11,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       1.11,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261207-001.npy"
       },
       "state": "active",
@@ -298,13 +351,15 @@
       "column_id": "col-done",
       "text": "รวบรวมข้อมูล",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 1.22,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       1.22,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261208-001.npy"
       },
       "state": "active",
@@ -316,13 +371,15 @@
       "column_id": "col-doing",
       "text": "เขียนหน้า home",
       "color": "blue",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261210-001.npy"
       },
       "state": "active",
@@ -334,13 +391,15 @@
       "column_id": "col-doing",
       "text": "เขียน test",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261211-001.npy"
       },
       "state": "active",
@@ -352,13 +411,15 @@
       "column_id": "col-todo",
       "text": "เขียน API",
       "color": "blue",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261212-001.npy"
       },
       "state": "active",
@@ -370,13 +431,15 @@
       "column_id": "col-todo",
       "text": "จัดรูปแบบเอกสาร",
       "color": "blue",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.56,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.56,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261214-001.npy"
       },
       "state": "active",
@@ -459,7 +522,10 @@
    ],
    "events": [
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-001",
@@ -476,7 +542,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-002",
@@ -493,7 +562,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-003",
@@ -510,7 +582,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-004",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-004",
@@ -527,7 +602,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-005",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-005",
@@ -544,7 +622,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-006",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-006",
@@ -561,7 +642,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-007",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-007",
@@ -578,7 +662,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261201-008",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-008",
@@ -595,7 +682,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261202-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-003",
@@ -610,10 +700,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.97,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261202-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261202-001",
@@ -630,7 +727,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261202-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-005",
@@ -643,10 +743,17 @@
      "recorded_at": "2026-12-02T09:08:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.86,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261203-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-007",
@@ -661,10 +768,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.9,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261203-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-003",
@@ -679,10 +793,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.98,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261203-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-006",
@@ -697,10 +818,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.98,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261203-004",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261203-001",
@@ -717,7 +845,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261204-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261202-001",
@@ -732,10 +863,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261204-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-004",
@@ -750,10 +888,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261204-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-005",
@@ -768,10 +913,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.95,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261204-004",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261204-001",
@@ -788,7 +940,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261204-005",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-004",
@@ -801,10 +956,17 @@
      "recorded_at": "2026-12-04T09:08:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.88,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261205-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-002",
@@ -819,10 +981,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.86,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261205-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261203-001",
@@ -837,10 +1006,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261205-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261205-001",
@@ -857,7 +1033,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261206-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261202-001",
@@ -872,10 +1051,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.96,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261206-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj01-20261201-008",
@@ -904,7 +1090,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261206-002-r",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-008",
@@ -936,7 +1125,10 @@
      "supersedes": "evt-snap-prj01-20261206-002"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261206-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-006",
@@ -951,10 +1143,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.93,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261206-004",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261204-001",
@@ -967,10 +1166,17 @@
      "recorded_at": "2026-12-06T09:08:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.91,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261207-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261207-001",
@@ -987,7 +1193,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261208-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261207-001",
@@ -1002,10 +1211,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.82,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261208-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261208-001",
@@ -1022,7 +1238,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261208-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261207-001",
@@ -1035,10 +1254,17 @@
      "recorded_at": "2026-12-08T09:08:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.93,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261209-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261203-001",
@@ -1053,10 +1279,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.95,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261209-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261207-001",
@@ -1071,10 +1304,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.97,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261209-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-004",
@@ -1089,10 +1329,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261209-004",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-002",
@@ -1105,10 +1352,17 @@
      "recorded_at": "2026-12-09T09:08:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.95,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261210-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-005",
@@ -1123,10 +1377,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.93,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261210-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261210-001",
@@ -1143,7 +1404,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261210-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-003",
@@ -1156,10 +1420,17 @@
      "recorded_at": "2026-12-10T09:08:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.9,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261210-004",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "REMOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261205-001",
@@ -1176,7 +1447,10 @@
      "from_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261211-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj01-20261208-001",
@@ -1205,7 +1479,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261211-001-r",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261208-001",
@@ -1237,7 +1514,10 @@
      "supersedes": "evt-snap-prj01-20261211-001"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261211-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261211-001",
@@ -1254,7 +1534,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261212-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261210-001",
@@ -1269,10 +1552,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261212-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261212-001",
@@ -1289,7 +1579,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261213-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261208-001",
@@ -1304,10 +1597,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.83,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261213-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-008",
@@ -1322,10 +1622,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.89,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261213-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261201-002",
@@ -1340,10 +1647,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.93,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261214-001",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj01-20261211-001",
@@ -1358,10 +1672,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.9,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261214-002",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "NEW",
      "status": "proposed",
      "card_id": "card-snap-prj01-20261214-001",
@@ -1389,7 +1710,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj01-20261214-003",
+     "project_id": "prj01",
+     "board_id": "board-lab3",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj01-20261201-007",
@@ -1428,8 +1752,10 @@
     "wip": 2,
     "active_cards": 17,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 4,
      "col-doing": 2,
+     "col-review": 0,
      "col-done": 11
     },
     "health": "green"
@@ -1444,16 +1770,29 @@
      "name": "กระดาน ทีม B",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -1475,13 +1814,15 @@
       "column_id": "col-todo",
       "text": "ตั้งค่า server",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261210/card-snap-prj02-20261201-001.npy"
       },
       "state": "active",
@@ -1493,13 +1834,15 @@
       "column_id": "col-done",
       "text": "เก็บแบบสอบถาม",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261201-002.npy"
       },
       "state": "active",
@@ -1511,13 +1854,15 @@
       "column_id": "col-done",
       "text": "ออกแบบ DB",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261201-003.npy"
       },
       "state": "active",
@@ -1529,13 +1874,15 @@
       "column_id": "col-done",
       "text": "ทำหน้า admin",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261201-004.npy"
       },
       "state": "active",
@@ -1547,13 +1894,15 @@
       "column_id": "col-todo",
       "text": "เขียน unit test (รอบ 2)",
       "color": "pink",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261207/card-snap-prj02-20261201-005.npy"
       },
       "state": "removed",
@@ -1565,13 +1914,15 @@
       "column_id": "col-doing",
       "text": "รายงานบทที่ 1",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261201-006.npy"
       },
       "state": "active",
@@ -1583,13 +1934,15 @@
       "column_id": "col-done",
       "text": "วาด ER",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261201-007.npy"
       },
       "state": "active",
@@ -1601,13 +1954,15 @@
       "column_id": "col-todo",
       "text": "เขียน README",
       "color": "pink",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261207-001.npy"
       },
       "state": "active",
@@ -1619,13 +1974,15 @@
       "column_id": "col-todo",
       "text": "เขียน test",
       "color": "blue",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261204/card-snap-prj02-20261208-001.npy"
       },
       "state": "removed",
@@ -1637,13 +1994,15 @@
       "column_id": "col-todo",
       "text": "ติดต่ออาจารย์ที่ปรึกษา",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.56,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.56,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj02-20261209/card-snap-prj02-20261210-001.npy"
       },
       "state": "removed",
@@ -1701,7 +2060,10 @@
    ],
    "events": [
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261201-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-001",
@@ -1718,7 +2080,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261201-002",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-002",
@@ -1735,7 +2100,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261201-003",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-003",
@@ -1752,7 +2120,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261201-004",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-004",
@@ -1769,7 +2140,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261201-005",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-005",
@@ -1786,7 +2160,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261201-006",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-006",
@@ -1803,7 +2180,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261201-007",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-007",
@@ -1820,7 +2200,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261203-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-002",
@@ -1835,10 +2218,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.85,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261203-002",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-003",
@@ -1853,10 +2243,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.85,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261203-003",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-004",
@@ -1871,10 +2268,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.85,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261204-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-004",
@@ -1889,10 +2293,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.95,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261207-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-002",
@@ -1907,10 +2318,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261207-002",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-003",
@@ -1925,10 +2343,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.89,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261207-003",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-007",
@@ -1943,10 +2368,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261207-004",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261207-001",
@@ -1963,7 +2395,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261207-005",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "REMOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-001",
@@ -1980,7 +2415,10 @@
      "from_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261208-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-007",
@@ -1995,10 +2433,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.9,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261208-002",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261208-001",
@@ -2015,7 +2460,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261208-003",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-005",
@@ -2028,10 +2476,17 @@
      "recorded_at": "2026-12-08T09:06:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.93,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261208-004",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "REMOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261208-001",
@@ -2048,7 +2503,10 @@
      "from_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261209-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-006",
@@ -2063,10 +2521,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.97,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261209-002",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "REMOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-005",
@@ -2083,7 +2548,10 @@
      "from_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261210-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261210-001",
@@ -2100,7 +2568,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261211-001",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "REMOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261210-001",
@@ -2117,7 +2588,10 @@
      "from_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj02-20261211-002",
+     "project_id": "prj02",
+     "board_id": "board-prj02",
      "type": "RESTORED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261201-001",
@@ -2131,7 +2605,11 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "col-todo",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     }
    ],
    "summary": {
@@ -2144,8 +2622,10 @@
     "wip": 1,
     "active_cards": 7,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 2,
      "col-doing": 1,
+     "col-review": 0,
      "col-done": 4
     },
     "health": "yellow"
@@ -2160,16 +2640,29 @@
      "name": "กระดาน ทีม C",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -2191,13 +2684,15 @@
       "column_id": "col-done",
       "text": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj03-20261206/card-snap-prj03-20261201-001.npy"
       },
       "state": "active",
@@ -2209,13 +2704,15 @@
       "column_id": "col-doing",
       "text": "ทำ logo",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj03-20261206/card-snap-prj03-20261201-002.npy"
       },
       "state": "active",
@@ -2227,13 +2724,15 @@
       "column_id": "col-doing",
       "text": "เขียนคู่มือผู้ใช้",
       "color": "blue",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj03-20261206/card-snap-prj03-20261201-003.npy"
       },
       "state": "active",
@@ -2245,13 +2744,15 @@
       "column_id": "col-doing",
       "text": "ติดต่ออาจารย์ที่ปรึกษา",
       "color": "yellow",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj03-20261206/card-snap-prj03-20261201-004.npy"
       },
       "state": "active",
@@ -2263,13 +2764,15 @@
       "column_id": "col-todo",
       "text": "แปลงเอกสาร",
       "color": "pink",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj03-20261206/card-snap-prj03-20261201-005.npy"
       },
       "state": "active",
@@ -2281,13 +2784,15 @@
       "column_id": "col-todo",
       "text": "เตรียม demo",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj03-20261206/card-snap-prj03-20261201-006.npy"
       },
       "state": "active",
@@ -2299,13 +2804,15 @@
       "column_id": "col-todo",
       "text": "นัดสัมภาษณ์ผู้ใช้",
       "color": "pink",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj03-20261206/card-snap-prj03-20261201-007.npy"
       },
       "state": "active",
@@ -2348,7 +2855,10 @@
    ],
    "events": [
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261201-001",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-001",
@@ -2365,7 +2875,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261201-002",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-002",
@@ -2382,7 +2895,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261201-003",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-003",
@@ -2399,7 +2915,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261201-004",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-004",
@@ -2416,7 +2935,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261201-005",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-005",
@@ -2433,7 +2955,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261201-006",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-006",
@@ -2450,7 +2975,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261201-007",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-007",
@@ -2467,7 +2995,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261203-001",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-003",
@@ -2482,10 +3013,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261205-001",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-001",
@@ -2500,10 +3038,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.97,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj03-20261206-001",
+     "project_id": "prj03",
+     "board_id": "board-prj03",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj03-20261201-004",
@@ -2518,7 +3063,11 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.94,
+      "method": "mock"
+     }
     }
    ],
    "summary": {
@@ -2531,8 +3080,10 @@
     "wip": 3,
     "active_cards": 7,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 3,
      "col-doing": 3,
+     "col-review": 0,
      "col-done": 1
     },
     "health": "red"
@@ -2547,16 +3098,29 @@
      "name": "กระดาน ทีม D",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -2578,13 +3142,15 @@
       "column_id": "col-done",
       "text": "ทำหน้า profile",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-001.npy"
       },
       "state": "active",
@@ -2596,13 +3162,15 @@
       "column_id": "col-done",
       "text": "สรุปผลทดลอง",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-002.npy"
       },
       "state": "active",
@@ -2614,13 +3182,15 @@
       "column_id": "col-done",
       "text": "จัดรูปแบบเอกสาร",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-003.npy"
       },
       "state": "active",
@@ -2632,13 +3202,15 @@
       "column_id": "col-doing",
       "text": "ทำ landing page",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-004.npy"
       },
       "state": "active",
@@ -2650,13 +3222,15 @@
       "column_id": "col-done",
       "text": "วาด ER",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-005.npy"
       },
       "state": "active",
@@ -2668,13 +3242,15 @@
       "column_id": "col-done",
       "text": "รายงานบทที่ 1",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.56,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.56,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-006.npy"
       },
       "state": "active",
@@ -2686,13 +3262,15 @@
       "column_id": "col-done",
       "text": "รีวิวโค้ด",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.67,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.67,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-007.npy"
       },
       "state": "active",
@@ -2704,13 +3282,15 @@
       "column_id": "col-todo",
       "text": "ติดต่ออาจารย์ที่ปรึกษา",
       "color": "blue",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261203-001.npy"
       },
       "state": "active",
@@ -2722,13 +3302,15 @@
       "column_id": "col-done",
       "text": "ออกแบบ poster",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.78,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.78,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261206-001.npy"
       },
       "state": "active",
@@ -2740,13 +3322,15 @@
       "column_id": "col-doing",
       "text": "ออกแบบ DB",
       "color": "yellow",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261208-001.npy"
       },
       "state": "active",
@@ -2829,7 +3413,10 @@
    ],
    "events": [
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261201-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-001",
@@ -2846,7 +3433,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261201-002",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-002",
@@ -2863,7 +3453,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261201-003",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-003",
@@ -2880,7 +3473,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261201-004",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-004",
@@ -2897,7 +3493,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261201-005",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-005",
@@ -2914,7 +3513,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261201-006",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-006",
@@ -2931,7 +3533,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261201-007",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-007",
@@ -2948,7 +3553,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261202-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-006",
@@ -2963,10 +3571,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.94,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261203-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-006",
@@ -2981,10 +3596,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.91,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261203-002",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261203-001",
@@ -3001,7 +3623,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261204-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-005",
@@ -3016,10 +3641,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.94,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261204-002",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-007",
@@ -3034,10 +3666,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.97,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261204-003",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj04-20261201-002",
@@ -3066,7 +3705,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261204-003-r",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-002",
@@ -3098,7 +3740,10 @@
      "supersedes": "evt-snap-prj04-20261204-003"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261205-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-007",
@@ -3113,10 +3758,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261206-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-004",
@@ -3131,10 +3783,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261206-002",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-001",
@@ -3149,10 +3808,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.94,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261206-003",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-002",
@@ -3167,10 +3833,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.95,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261206-004",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261206-001",
@@ -3187,7 +3860,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261207-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-003",
@@ -3202,10 +3878,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261207-002",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-005",
@@ -3220,10 +3903,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.97,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261207-003",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj04-20261206-001",
@@ -3252,7 +3942,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261207-003-r",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261206-001",
@@ -3284,7 +3977,10 @@
      "supersedes": "evt-snap-prj04-20261207-003"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261208-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261201-003",
@@ -3299,10 +3995,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.84,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261208-002",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261206-001",
@@ -3317,10 +4020,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261208-003",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj04-20261208-001",
@@ -3337,7 +4047,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj04-20261209-001",
+     "project_id": "prj04",
+     "board_id": "board-prj04",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj04-20261208-001",
@@ -3352,7 +4065,11 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     }
    ],
    "summary": {
@@ -3365,8 +4082,10 @@
     "wip": 2,
     "active_cards": 10,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 1,
      "col-doing": 2,
+     "col-review": 0,
      "col-done": 7
     },
     "health": "red"
@@ -3381,16 +4100,29 @@
      "name": "กระดาน ทีม E",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -3414,8 +4146,10 @@
     "wip": 0,
     "active_cards": 0,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 0,
      "col-doing": 0,
+     "col-review": 0,
      "col-done": 0
     },
     "health": "no_data"
@@ -3430,16 +4164,29 @@
      "name": "กระดาน ทีม F",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -3461,13 +4208,15 @@
       "column_id": "col-done",
       "text": "ทดสอบ API",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-001.npy"
       },
       "state": "active",
@@ -3479,13 +4228,15 @@
       "column_id": "col-todo",
       "text": "รวบรวมข้อมูล",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-002.npy"
       },
       "state": "active",
@@ -3497,13 +4248,15 @@
       "column_id": "col-done",
       "text": "เชื่อมต่อ payment",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-003.npy"
       },
       "state": "active",
@@ -3515,13 +4268,15 @@
       "column_id": "col-doing",
       "text": "เก็บแบบสอบถาม",
       "color": "blue",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-004.npy"
       },
       "state": "active",
@@ -3533,13 +4288,15 @@
       "column_id": "col-done",
       "text": "เขียน unit test",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-005.npy"
       },
       "state": "active",
@@ -3551,13 +4308,15 @@
       "column_id": "col-doing",
       "text": "ออกแบบ poster",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-006.npy"
       },
       "state": "active",
@@ -3569,13 +4328,15 @@
       "column_id": "col-doing",
       "text": "วิเคราะห์ข้อมูล",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-007.npy"
       },
       "state": "active",
@@ -3587,13 +4348,15 @@
       "column_id": "col-doing",
       "text": "ตรวจคำผิด",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261201-008.npy"
       },
       "state": "active",
@@ -3605,13 +4368,15 @@
       "column_id": "col-doing",
       "text": "สรุปความต้องการ",
       "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.56,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.56,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261202-001.npy"
       },
       "state": "active",
@@ -3623,13 +4388,15 @@
       "column_id": "col-doing",
       "text": "ซ้อมพรีเซนต์",
       "color": "yellow",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.67,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.67,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261203-001.npy"
       },
       "state": "active",
@@ -3641,13 +4408,15 @@
       "column_id": "col-done",
       "text": "รายงานบทที่ 1",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261204-001.npy"
       },
       "state": "active",
@@ -3659,13 +4428,15 @@
       "column_id": "col-doing",
       "text": "ทำ dashboard (รอบ 2)",
       "color": "blue",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.78,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.78,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261207-001.npy"
       },
       "state": "active",
@@ -3677,13 +4448,15 @@
       "column_id": "col-todo",
       "text": "สรุปผลทดลอง",
       "color": "blue",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261211-001.npy"
       },
       "state": "active",
@@ -3695,13 +4468,15 @@
       "column_id": "col-todo",
       "text": "ตั้งค่า server",
       "color": "pink",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261214-001.npy"
       },
       "state": "active",
@@ -3713,13 +4488,15 @@
       "column_id": "col-todo",
       "text": "สรุปประชุมทีม",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261214-002.npy"
       },
       "state": "active",
@@ -3782,7 +4559,10 @@
    ],
    "events": [
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-001",
@@ -3799,7 +4579,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-002",
@@ -3816,7 +4599,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-003",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-003",
@@ -3833,7 +4619,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-004",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-004",
@@ -3850,7 +4639,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-005",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-005",
@@ -3867,7 +4659,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-006",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-006",
@@ -3884,7 +4679,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-007",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-007",
@@ -3901,7 +4699,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261201-008",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-008",
@@ -3918,7 +4719,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261202-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-006",
@@ -3933,10 +4737,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.93,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261202-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261202-001",
@@ -3953,7 +4764,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261203-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj06-20261201-008",
@@ -3982,7 +4796,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261203-001-r",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-008",
@@ -4014,7 +4831,10 @@
      "supersedes": "evt-snap-prj06-20261203-001"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261203-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj06-20261201-005",
@@ -4043,7 +4863,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261203-002-r",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-005",
@@ -4075,7 +4898,10 @@
      "supersedes": "evt-snap-prj06-20261203-002"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261203-003",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261203-001",
@@ -4092,7 +4918,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261204-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261202-001",
@@ -4107,10 +4936,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.83,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261204-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261203-001",
@@ -4125,10 +4961,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.9,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261204-003",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-003",
@@ -4143,10 +4986,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.93,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261204-004",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261204-001",
@@ -4163,7 +5013,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261207-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261207-001",
@@ -4180,7 +5033,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261207-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261207-001",
@@ -4193,10 +5049,17 @@
      "recorded_at": "2026-12-07T09:12:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.91,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261208-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-003",
@@ -4211,10 +5074,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.87,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261210-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261207-001",
@@ -4229,10 +5099,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.96,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261210-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj06-20261204-001",
@@ -4261,7 +5138,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261210-002-r",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261204-001",
@@ -4293,7 +5173,10 @@
      "supersedes": "evt-snap-prj06-20261210-002"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261211-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-004",
@@ -4308,10 +5191,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.95,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261211-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-001",
@@ -4326,10 +5216,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.95,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261211-003",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261211-001",
@@ -4346,7 +5243,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261214-001",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261204-001",
@@ -4361,10 +5261,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261214-002",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-007",
@@ -4379,10 +5286,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261214-003",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-001",
@@ -4397,10 +5311,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.87,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261214-004",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261214-001",
@@ -4417,7 +5338,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj06-20261214-005",
+     "project_id": "prj06",
+     "board_id": "board-prj06",
      "type": "NEW",
      "status": "proposed",
      "card_id": "card-snap-prj06-20261214-002",
@@ -4455,8 +5379,10 @@
     "wip": 7,
     "active_cards": 15,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 4,
      "col-doing": 7,
+     "col-review": 0,
      "col-done": 4
     },
     "health": "green"
@@ -4471,16 +5397,29 @@
      "name": "กระดาน ทีม G",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -4502,13 +5441,15 @@
       "column_id": "col-done",
       "text": "วิเคราะห์ข้อมูล",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-001.npy"
       },
       "state": "active",
@@ -4520,13 +5461,15 @@
       "column_id": "col-done",
       "text": "ทำ wireframe",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-002.npy"
       },
       "state": "active",
@@ -4538,13 +5481,15 @@
       "column_id": "col-done",
       "text": "รายงานบทที่ 2 (ฉบับแก้)",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-003.npy"
       },
       "state": "active",
@@ -4556,13 +5501,15 @@
       "column_id": "col-doing",
       "text": "เก็บแบบสอบถาม",
       "color": "yellow",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-004.npy"
       },
       "state": "active",
@@ -4574,13 +5521,15 @@
       "column_id": "col-done",
       "text": "ตั้งโดเมน (ฉบับแก้)",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.45,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.45,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-005.npy"
       },
       "state": "active",
@@ -4592,13 +5541,15 @@
       "column_id": "col-done",
       "text": "วาด ER",
       "color": "blue",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.56,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.56,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-006.npy"
       },
       "state": "active",
@@ -4610,13 +5561,15 @@
       "column_id": "col-todo",
       "text": "ออกแบบ poster",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-007.npy"
       },
       "state": "active",
@@ -4628,13 +5581,15 @@
       "column_id": "col-done",
       "text": "เตรียม demo",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.67,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.67,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261204-001.npy"
       },
       "state": "active",
@@ -4646,13 +5601,15 @@
       "column_id": "col-todo",
       "text": "ตรวจคำผิด",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261206-001.npy"
       },
       "state": "active",
@@ -4725,7 +5682,10 @@
    ],
    "events": [
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261201-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-001",
@@ -4742,7 +5702,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261201-002",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-002",
@@ -4759,7 +5722,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261201-003",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-003",
@@ -4776,7 +5742,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261201-004",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-004",
@@ -4793,7 +5762,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261201-005",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-005",
@@ -4810,7 +5782,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261201-006",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-006",
@@ -4827,7 +5802,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261201-007",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-007",
@@ -4844,7 +5822,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261203-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-004",
@@ -4859,10 +5840,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.82,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261203-002",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-002",
@@ -4877,10 +5865,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.94,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261204-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-003",
@@ -4895,10 +5890,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.88,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261204-002",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-002",
@@ -4913,10 +5915,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.84,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261204-003",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261204-001",
@@ -4933,7 +5942,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261205-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-005",
@@ -4948,10 +5960,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.85,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261205-002",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "proposed",
      "card_id": "card-snap-prj07-20261204-001",
@@ -4980,7 +5999,10 @@
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261205-002-r",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261204-001",
@@ -5012,7 +6034,10 @@
      "supersedes": "evt-snap-prj07-20261205-002"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261206-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj07-20261206-001",
@@ -5029,7 +6054,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261206-002",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-003",
@@ -5042,10 +6070,17 @@
      "recorded_at": "2026-12-06T09:07:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.86,
+      "method": "mock"
      }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261207-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-006",
@@ -5060,10 +6095,17 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.87,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261209-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261204-001",
@@ -5078,10 +6120,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.97,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261209-002",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-006",
@@ -5096,10 +6145,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261210-001",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-001",
@@ -5114,10 +6170,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.92,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj07-20261210-002",
+     "project_id": "prj07",
+     "board_id": "board-prj07",
      "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-005",
@@ -5130,6 +6193,10 @@
      "recorded_at": "2026-12-10T09:07:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "match": {
+      "score": 0.89,
+      "method": "mock"
      }
     }
    ],
@@ -5143,8 +6210,10 @@
     "wip": 1,
     "active_cards": 9,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 2,
      "col-doing": 1,
+     "col-review": 0,
      "col-done": 6
     },
     "health": "yellow"
@@ -5159,16 +6228,29 @@
      "name": "กระดาน ทีม H",
      "columns": [
       {
+       "column_id": "col-backlog",
+       "name": "Backlog",
+       "role": "waiting"
+      },
+      {
        "column_id": "col-todo",
-       "name": "To Do"
+       "name": "To Do",
+       "role": "waiting"
       },
       {
        "column_id": "col-doing",
-       "name": "Doing"
+       "name": "Doing",
+       "role": "active"
+      },
+      {
+       "column_id": "col-review",
+       "name": "Review",
+       "role": "active"
       },
       {
        "column_id": "col-done",
-       "name": "Done"
+       "name": "Done",
+       "role": "done"
       }
      ]
     }
@@ -5188,13 +6270,15 @@
       "column_id": "col-todo",
       "text": "แก้บั๊กหน้า cart",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-001.npy"
       },
       "state": "active",
@@ -5206,13 +6290,15 @@
       "column_id": "col-done",
       "text": "รายงานบทที่ 2",
       "color": "pink",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-002.npy"
       },
       "state": "active",
@@ -5224,13 +6310,15 @@
       "column_id": "col-doing",
       "text": "เลือกสี theme",
       "color": "yellow",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.37,
+       0.12,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-003.npy"
       },
       "state": "active",
@@ -5242,13 +6330,15 @@
       "column_id": "col-done",
       "text": "รายงานบทที่ 1",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-004.npy"
       },
       "state": "active",
@@ -5260,13 +6350,15 @@
       "column_id": "col-todo",
       "text": "เขียนคู่มือผู้ใช้",
       "color": "yellow",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.04,
+       0.23,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-005.npy"
       },
       "state": "active",
@@ -5278,13 +6370,15 @@
       "column_id": "col-done",
       "text": "หน้า login",
       "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 0.34,
-       "w": 0.26,
-       "h": 0.09
-      },
+      "bbox": [
+       0.7,
+       0.34,
+       0.26,
+       0.09
+      ],
       "embedding": {
+       "model": "note-emb-v0.1",
+       "dim": 512,
        "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-006.npy"
       },
       "state": "active",
@@ -5312,7 +6406,10 @@
    ],
    "events": [
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261201-001",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-001",
@@ -5329,7 +6426,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261201-002",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-002",
@@ -5346,7 +6446,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261201-003",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-003",
@@ -5363,7 +6466,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261201-004",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-004",
@@ -5380,7 +6486,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261201-005",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-005",
@@ -5397,7 +6506,10 @@
      "to_column_id": "col-todo"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261201-006",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-006",
@@ -5414,7 +6526,10 @@
      "to_column_id": "col-doing"
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261202-001",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-002",
@@ -5429,10 +6544,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.87,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261202-002",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-006",
@@ -5447,10 +6569,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.91,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261202-003",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-004",
@@ -5465,10 +6594,17 @@
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-done",
+     "match": {
+      "score": 0.93,
+      "method": "mock"
+     }
     },
     {
+     "schema_version": "1.0",
      "event_id": "evt-snap-prj08-20261203-001",
+     "project_id": "prj08",
+     "board_id": "board-prj08",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-003",
@@ -5483,7 +6619,11 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.9,
+      "method": "mock"
+     }
     }
    ],
    "summary": {
@@ -5496,8 +6636,10 @@
     "wip": 1,
     "active_cards": 6,
     "cards_by_column": {
+     "col-backlog": 0,
      "col-todo": 2,
      "col-doing": 1,
+     "col-review": 0,
      "col-done": 3
     },
     "health": "red"

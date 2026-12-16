@@ -18,11 +18,15 @@
   --note-yellow: #fbe38b;
   --note-pink: #f9bfd0;
   --note-blue: #b9d8f7;
+  --note-green: #c5e8b7;
+  --note-orange: #fccb9b;
+  --note-purple: #dccbf5;
   /* สีกราฟ (ลำดับคงที่ตามคอลัมน์) */
   --series-1: #257de0;
   --series-2: #f47230;
   --series-3: #00b894;
   --series-4: #f2a600;
+  --series-5: #7c4dcc;
 }
 
 * { box-sizing: border-box; }
@@ -54,7 +58,7 @@ select, input, button, textarea { font: inherit; }
 .btn-soft { border-color: var(--line); }
 .btn-small { padding: 6px 12px; min-height: 36px; font-size: 14px; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn:focus-visible, .nav a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, .note:focus-visible, textarea:focus-visible, .nav a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ---------- กล่องและแบนเนอร์ ---------- */
@@ -64,14 +68,22 @@ select, input, button, textarea { font: inherit; }
 
 /* ---------- กระดาน ---------- */
 .board { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
-.column { flex: 1 0 260px; min-height: 360px; background: var(--column); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; }
+.column { flex: 1 0 200px; min-width: 0; min-height: 360px; background: var(--column); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; }
 .column-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
-.note { border-radius: 4px; padding: 12px 14px; font-size: 15px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); overflow-wrap: anywhere; }
+.note { display: block; width: 100%; border: 2px solid transparent; background: #fff; color: var(--ink); text-align: left; cursor: pointer; border-radius: 4px; padding: 12px 14px; font-size: 15px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); overflow-wrap: anywhere; }
 .note--yellow { background: var(--note-yellow); }
 .note--pink { background: var(--note-pink); }
 .note--blue { background: var(--note-blue); }
+.note--green { background: var(--note-green); }
+.note--orange { background: var(--note-orange); }
+.note--purple { background: var(--note-purple); }
+.note--other { background: #dedbd4; }
 .note--missing { border: 2px dashed #c2410c; }
 .note-tag { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--warn-ink); }
+
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dialog { width: min(440px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 12px; padding: 20px; color: var(--ink); background: var(--panel); }
+.dialog::backdrop { background: rgba(31, 35, 40, 0.45); }
 
 /* ---------- KPI ---------- */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -101,6 +113,7 @@ select, input, button, textarea { font: inherit; }
 .list-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; cursor: pointer; text-align: left; width: 100%; }
 .list-item.selected { border: 2px solid var(--ink); }
 .conf { background: var(--warn-bg); color: var(--warn-ink); border-radius: 999px; font-size: 13px; font-weight: 600; padding: 4px 10px; }
+.conf-low { background: var(--danger-bg); color: var(--danger-ink); }
 .cue { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .cue-label { width: 72px; }
 .cue-track { flex: 1; height: 10px; background: #e6e3dc; border-radius: 5px; }
@@ -152,6 +165,7 @@ details.data-table th:first-child, details.data-table td:first-child { text-alig
 }
 
 @media (max-width: 640px) {
+  .column { flex-basis: 260px; }
   .brand { font-size: 15px; }
   .btn-row .btn { flex: 1 1 140px; }
   .row > .field { flex: 1 1 140px; }

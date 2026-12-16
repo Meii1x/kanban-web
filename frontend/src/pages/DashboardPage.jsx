@@ -2,10 +2,9 @@
 // ตัวชี้วัดคำนวณที่ backend (นับเฉพาะ event ที่ applied) หน้านี้แค่แสดงผล
 // นิยามตามเอกสารของอาจารย์: https://plearnjai.com/pm269/08-kanban.html
 import { useEffect, useState } from "react";
-import { COLUMNS } from "../data/mockData";
+import { columnNamer } from "../columns";
 import { getMetrics } from "../api";
 
-const colName = (id) => COLUMNS.find((c) => c.column_id === id)?.name ?? id;
 const fmt = (d) => new Date(`${d}T00:00:00+07:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short" });
 const num = (v, unit) => (v === null || v === undefined ? "-" : v);
 
@@ -23,7 +22,7 @@ function Kpi({ label, value, unit, note }) {
 }
 
 // cumulative flow: ซ้อนแถบ คอลัมน์แรกอยู่บนสุด คอลัมน์สุดท้าย (เสร็จ) อยู่ล่างสุด
-function FlowChart({ cfd }) {
+function FlowChart({ cfd, colName }) {
   const W = 600, H = 240, L = 30, R = 8, T = 10, B = 24;
   const n = cfd.days.length;
   const totals = cfd.days.map((_, i) => cfd.columns.reduce((s, c) => s + c.counts[i], 0));
@@ -52,7 +51,7 @@ function FlowChart({ cfd }) {
         </g>
       ))}
       {cum.map((l) => (
-        <polygon key={l.column_id} points={poly(l)} style={{ fill: `var(--series-${(l.idx % 4) + 1})` }} stroke="#fff" strokeWidth="1.5" />
+        <polygon key={l.column_id} points={poly(l)} style={{ fill: `var(--series-${(l.idx % 5) + 1})` }} stroke="#fff" strokeWidth="1.5" />
       ))}
       <text x={L} y={H - 6} fontSize="11" fill="#5b6168">{fmt(cfd.days[0])}</text>
       <text x={W - R} y={H - 6} fontSize="11" fill="#5b6168" textAnchor="end">{fmt(cfd.days[n - 1])}</text>
@@ -88,13 +87,15 @@ export default function DashboardPage({ projectId, project }) {
   if (error) return <div className="page"><div className="banner banner-danger">โหลดตัวชี้วัดไม่สำเร็จ: {error}</div></div>;
   if (!m) return <div className="page muted">กำลังโหลด...</div>;
 
+  const colName = columnNamer(project);
   const columns = m.cfd.columns;
+  const wipNames = m.wip_by_column.map((c) => colName(c.column_id));
   const wipIds = new Set(m.wip_by_column.map((c) => c.column_id));
   const colRows = columns.map((c, i) => ({
     key: c.column_id,
     label: colName(c.column_id) + (wipIds.has(c.column_id) ? " (WIP)" : ""),
     value: m.cards_by_column[c.column_id] ?? 0,
-    color: `var(--series-${(i % 4) + 1})`,
+    color: `var(--series-${(i % 5) + 1})`,
   }));
   const weekRows = m.throughput_weekly.map((w, i) => ({
     key: w.start,
@@ -128,12 +129,12 @@ export default function DashboardPage({ projectId, project }) {
       <div className="panel">
         <h2>Cumulative flow ({m.cfd.days.length} วันล่าสุด)</h2>
         <div className="page-sub" style={{ marginBottom: 8 }}>
-          ระยะแนวตั้งของแถบกลาง (กำลังทำ) คือ WIP · ความชันของแถบ “เสร็จ” คือ throughput · แถบกลางที่หนาขึ้นเรื่อย ๆ คือสัญญาณงานสะสม
+          ระยะแนวตั้งของแถบ {wipNames.join(" รวมกับ ")} คือ WIP · ความชันของแถบ “เสร็จ” คือ throughput · แถบ {wipNames.join(" หรือ ")} ที่หนาขึ้นเรื่อย ๆ คือสัญญาณงานสะสม
         </div>
-        <FlowChart cfd={m.cfd} />
+        <FlowChart cfd={m.cfd} colName={colName} />
         <div className="legend">
           {columns.map((c, i) => (
-            <span key={c.column_id}><i style={{ background: `var(--series-${(i % 4) + 1})` }} />{colName(c.column_id)}</span>
+            <span key={c.column_id}><i style={{ background: `var(--series-${(i % 5) + 1})` }} />{colName(c.column_id)}</span>
           ))}
         </div>
         <details className="data-table">
@@ -156,7 +157,7 @@ export default function DashboardPage({ projectId, project }) {
           <div className="panel stack">
             <h2>card ในแต่ละคอลัมน์ตอนนี้</h2>
             <BarRows rows={colRows} max={Math.max(...colRows.map((r) => r.value))} />
-            <div className="muted">WIP คือ card ที่เริ่มแล้วแต่ยังไม่ถึงคอลัมน์สุดท้าย</div>
+            <div className="muted">WIP คือ card ที่เริ่มแล้วแต่ยังไม่เสร็จ ({wipNames.join(" + ")})</div>
           </div>
           <div className="panel stack">
             <h2>Throughput รายสัปดาห์</h2>

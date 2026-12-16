@@ -1,14 +1,43 @@
 // src/api.js
 // ชั้นเรียกข้อมูลของหน้าเว็บ ทุกหน้าเรียกผ่านไฟล์นี้เท่านั้น
 // ตอนนี้ USE_MOCK = true ใช้ข้อมูลจาก data/mockData.json (หลายโครงการ)
-// พอ backend (FastAPI) พร้อม ให้ตั้ง USE_MOCK = false แล้วตรวจ path ให้ตรงกับ backend
+// พอ backend (FastAPI) พร้อม ให้ตั้ง VITE_USE_MOCK=false ใน .env.local (ดู .env.example) ไม่ต้องแก้โค้ด
 // หมายเหตุ: path และรูปแบบข้อมูลเป็นข้อเสนอ ต้องตรงกับที่ตกลงกับ backend
 
 import { projects as mockProjects, REFERENCE_DATE } from "./data/mockData";
+import * as rules from "./boardRules";
+import { columnNamer, columnsOf } from "./columns";
 import { computeMetrics } from "./metrics";
 
-export const USE_MOCK = true;
-const BASE_URL = "http://localhost:8000/api"; // ปรับตามที่ backend รัน
+export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api";
+
+// รหัสข้อผิดพลาดตามข้อเสนอ v0.7 (ข้อ 5) และที่ backend ใช้
+const ERROR_TEXT = {
+  invalid_request: "ข้อมูลที่ส่งไม่ถูกต้อง",
+  stale_base: "ภาพนี้เก่ากว่าหรือเท่ากับภาพล่าสุดของกระดาน หรือกระดานเพิ่งเปลี่ยน ให้ตรวจเวลาถ่ายแล้วลองใหม่",
+  conflicting_result: "ภาพนี้เคยส่งแล้วแต่เนื้อหาไม่ตรงกับครั้งก่อน",
+  unknown_card: "ไม่พบ card นี้",
+  unknown_event: "ไม่พบรายการนี้",
+  unknown_snapshot: "ไม่พบภาพนี้",
+  unknown_note: "ไม่พบ note นี้ในภาพ",
+  event_already_reviewed: "รายการนี้ถูกตัดสินไปแล้ว",
+  project_not_found: "ไม่พบโครงการนี้",
+  board_not_found: "ไม่พบกระดานนี้",
+  no_snapshot: "ต้องส่งภาพแรกก่อน จึงจะแก้กระดานได้",
+};
+export class ApiError extends Error {
+  constructor(code, status = null) {
+    super(ERROR_TEXT[code] ?? code);
+    this.code = code;
+    this.status = status; // HTTP status ถ้ามาจาก backend
+  }
+}
+// backend ส่งรหัสมาใน { detail: "..." }
+async function toError(res) {
+  const body = await res.json().catch(() => null);
+  return new ApiError(typeof body?.detail === "string" ? body.detail : `${res.status} ${res.statusText}`, res.status);
+}
 
 // บัญชีตัวอย่างของโหมดทดลองเท่านั้น (ของจริงตรวจที่ backend ห้ามใช้รหัสนี้จริง)
 const MOCK_ACCOUNT = { email: "admin@example.com", password: "admin1234" };
@@ -26,7 +55,7 @@ async function http(path, options) {
     ...options,
   });
   if (res.status === 401) window.dispatchEvent(new Event("auth:expired"));
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  if (!res.ok) throw await toError(res);
   return res.json();
 }
 
@@ -48,7 +77,6 @@ function storeOfEvent(eventId) {
   }
   return null;
 }
-const columnsOf = (project) => project.boards[0].columns;
 
 // ---------- เข้าสู่ระบบ ----------
 
@@ -83,7 +111,7 @@ export async function getMe() {
 
 // ---------- โครงการ ----------
 
-// รายการโครงการ: [{ project_id, name, boards: [{ board_id, name, columns: [{ column_id, name }] }] }]
+// รายการโครงการ: [{ project_id, name, boards: [{ board_id, name, columns: [{ column_id, name, role }] }] }]
 export function getProjects() {
   if (!USE_MOCK) return http("/projects");
   return delay(mockProjects.map((p) => ({ project_id: p.project_id, name: p.name, boards: p.boards })));
@@ -95,7 +123,7 @@ export function getProjects() {
 export function getBoardState(projectId, boardId) {
   if (!USE_MOCK) return http(`/projects/${projectId}/boards/${boardId}/state`);
   const s = storeOf(projectId);
-  if (!s) return Promise.reject(new Error("project_not_found"));
+  if (!s) return Promise.reject(new ApiError("project_not_found"));
   return delay(structuredClone(s.board));
 }
 
@@ -103,69 +131,58 @@ export function getBoardState(projectId, boardId) {
 export function getEvents(projectId) {
   if (!USE_MOCK) return http(`/projects/${projectId}/events`);
   const s = storeOf(projectId);
-  if (!s) return Promise.reject(new Error("project_not_found"));
+  if (!s) return Promise.reject(new ApiError("project_not_found"));
   return delay(structuredClone(s.events));
 }
+
+// คำสั่งที่แก้ข้อมูลจำลอง: ทำบนสำเนาก่อน ถ้าผิดพลาดจะไม่บันทึกครึ่งเดียว
+function mutate(store, fn) {
+  if (!store) return Promise.reject(new ApiError("project_not_found"));
+  const draft = { project: store.project, board: structuredClone(store.board), events: [...store.events] };
+  try {
+    fn(draft);
+  } catch (e) {
+    return Promise.reject(new ApiError(e.message));
+  }
+  store.board = draft.board;
+  store.events = draft.events;
+  return delay({ ok: true });
+}
+const mutateEvent = (eventId, fn) => {
+  const s = storeOfEvent(eventId);
+  return s ? mutate(s, fn) : Promise.reject(new ApiError("unknown_event"));
+};
+const post = (path, body, method = "POST") => http(path, { method, body: JSON.stringify(body) });
 
 // คนยืนยัน/ปฏิเสธ event -> เขียนบรรทัดใหม่ที่ supersedes ของเดิม ไม่แก้ของเก่า
 // decision = "confirm" | "reject"
 export function reviewEvent(eventId, decision, reviewer = "me") {
-  if (!USE_MOCK) {
-    return http(`/events/${eventId}/decision`, {
-      method: "POST",
-      body: JSON.stringify({ decision, reviewer }),
-    });
-  }
-  const s = storeOfEvent(eventId);
-  if (!s) return Promise.reject(new Error("unknown_event"));
-  const old = s.events.find((e) => e.event_id === eventId);
-  if (s.events.some((e) => e.supersedes === eventId)) return Promise.reject(new Error("409 event_already_reviewed"));
-  const now = new Date().toISOString();
-  s.events.push({
-    ...old,
-    event_id: `${eventId}-r`,
-    status: decision === "confirm" ? "applied" : "rejected",
-    supersedes: eventId,
-    recorded_at: now,
-    decision: { source: decision === "confirm" ? "human_confirmed" : "human_rejected", reviewer, reviewed_at: now },
-  });
-  // ตัวอย่างการย้อนสถานะเมื่อปฏิเสธ (กฎจริงอยู่ที่ backend)
-  if (decision === "reject") {
-    const card = s.board.cards.find((c) => c.card_id === old.card_id);
-    if (card && old.type === "MOVED") card.column_id = old.from_column_id;
-    if (card && old.type === "REMOVED") card.state = "active";
-  }
-  return delay({ ok: true });
+  if (!USE_MOCK) return post(`/events/${eventId}/decision`, { decision, reviewer });
+  return mutateEvent(eventId, (s) => rules.decide(s, eventId, decision, reviewer));
 }
 
-// คนปฏิเสธ NEW แล้วเลือกว่าเป็น card เดิมใบไหน
+// คนปฏิเสธ NEW แล้วเลือกว่าเป็น card เดิมใบไหน (path เป็นข้อเสนอ backend ยังไม่มี)
 export function mergeNewIntoCard(eventId, targetCardId, reviewer = "me") {
-  if (!USE_MOCK) {
-    return http(`/events/${eventId}/merge`, {
-      method: "POST",
-      body: JSON.stringify({ target_card_id: targetCardId, reviewer }),
-    });
-  }
-  const s = storeOfEvent(eventId);
-  if (!s) return Promise.reject(new Error("unknown_event"));
-  const old = s.events.find((e) => e.event_id === eventId);
-  const now = new Date().toISOString();
-  s.events.push({
-    ...old,
-    event_id: `${eventId}-r`,
-    status: "rejected",
-    supersedes: eventId,
-    recorded_at: now,
-    decision: { source: "human_confirmed", reviewer, reviewed_at: now },
-  });
-  // เอา card ที่เกิดจาก NEW ออก และอัปเดต "เห็นล่าสุด" ของ card เดิม
-  s.board.cards = s.board.cards.filter((c) => c.card_id !== old.card_id);
-  const target = s.board.cards.find((c) => c.card_id === targetCardId);
-  if (target) {
-    target.last_seen_snapshot_id = old.snapshot_id;
-    target.last_seen_at = old.occurred_at;
-  }
-  return delay({ ok: true });
+  if (!USE_MOCK) return post(`/events/${eventId}/merge`, { target_card_id: targetCardId, reviewer });
+  return mutateEvent(eventId, (s) => rules.merge(s, eventId, targetCardId, reviewer));
+}
+
+// คนแก้ผลที่ระบบเสนอเป็นอย่างอื่น (path เป็นข้อเสนอ backend ยังไม่มี)
+export function correctEvent(eventId, { columnId, text }, reviewer = "me") {
+  if (!USE_MOCK) return post(`/events/${eventId}/correct`, { column_id: columnId, text, reviewer });
+  return mutateEvent(eventId, (s) => rules.correct(s, eventId, { columnId, text }, reviewer));
+}
+
+// คนแก้ card บนกระดานเอง (path เป็นข้อเสนอ backend ยังไม่มี)
+export function editCard(projectId, boardId, cardId, { columnId, text }, reviewer = "me") {
+  if (!USE_MOCK) return post(`/projects/${projectId}/boards/${boardId}/cards/${cardId}`, { column_id: columnId, text, reviewer }, "PATCH");
+  return mutate(storeOf(projectId), (s) => rules.editCard(s, cardId, { columnId, text }, reviewer));
+}
+
+// คนเพิ่ม card เอง (path เป็นข้อเสนอ backend ยังไม่มี)
+export function addCard(projectId, boardId, { columnId, text, color }, reviewer = "me") {
+  if (!USE_MOCK) return post(`/projects/${projectId}/boards/${boardId}/cards`, { column_id: columnId, text, color, reviewer });
+  return mutate(storeOf(projectId), (s) => rules.addCard(s, { columnId, text, color }, reviewer));
 }
 
 // event log เป็นแบบเพิ่มบรรทัด จึงต้องตัดบรรทัดเก่าที่ถูก supersede ออกก่อนแสดง/นับ
@@ -181,14 +198,14 @@ export function effectiveEvents(events) {
 export function getMetrics(projectId) {
   if (!USE_MOCK) return http(`/projects/${projectId}/metrics`);
   const s = storeOf(projectId);
-  if (!s) return Promise.reject(new Error("project_not_found"));
+  if (!s) return Promise.reject(new ApiError("project_not_found"));
   const m = computeMetrics({ events: s.events, columns: columnsOf(s.project), asOf: REFERENCE_DATE, boardState: s.board });
   return delay({ ...m, is_mock: true });
 }
 
 // ภาพรวมทุกโครงการ
 // แต่ละโครงการ: project_id, name, health, days_since_snapshot, days_since_movement, pending_review_count,
-// wip, done_total, done_last_7d, throughput_weekly (เก่า -> ใหม่), stuck_count
+// wip, wip_by_column: [{ column_id, name, count }], done_total, done_last_7d, throughput_weekly (เก่า -> ใหม่), stuck_count
 export function getPortfolio() {
   if (!USE_MOCK) return http(`/portfolio`);
   const projects = mockProjects.map((p) => {
@@ -201,6 +218,7 @@ export function getPortfolio() {
       ...p.summary,
       pending_review_count: pending,
       wip: m.wip_total,
+      wip_by_column: m.wip_by_column.map((c) => ({ ...c, name: columnNamer(p)(c.column_id) })),
       done_total: m.done_total,
       done_last_7d: m.throughput_per_week,
       throughput_weekly: m.throughput_weekly.map((w) => w.count),
@@ -226,12 +244,15 @@ export function uploadSnapshot(projectId, boardId, file, takenAtIso) {
       method: "POST",
       body: form,
       credentials: "include",
-    }).then((r) => {
+    }).then(async (r) => {
       if (r.status === 401) window.dispatchEvent(new Event("auth:expired"));
-      if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+      if (!r.ok) throw await toError(r);
       return r.json(); // คาดหวัง { snapshot_id }
     });
   }
+  // ภาพที่ไม่ใหม่กว่าภาพล่าสุดถูกปฏิเสธ (ข้อ 6 รายการที่ 8)
+  const latest = rules.latestTakenAt(storeOf(projectId));
+  if (latest && Date.parse(takenAtIso) <= Date.parse(latest)) return Promise.reject(new ApiError("stale_base"));
   const snapshot_id = `snap-${Date.now()}`;
   // ตั้งชื่อไฟล์ให้มีคำว่า fail เพื่อทดลองกรณีประมวลผลไม่สำเร็จ
   snapshots[snapshot_id] = { startedAt: Date.now(), willFail: /fail/i.test(file.name) };

@@ -14,12 +14,14 @@ const HEALTH = {
 const days = (n) => (n === null || n === undefined ? "-" : n === 0 ? "วันนี้" : `${n} วัน`);
 const worst = (p) => Math.max(p.days_since_movement ?? 0, p.days_since_snapshot ?? 0);
 const desc = (key) => (a, b) => (b[key] ?? -1) - (a[key] ?? -1);
+const inDoing = (p) => p.wip_by_column?.find((c) => c.name.trim().toLowerCase() === "doing")?.count ?? 0;
 
 const SORTS = {
   risk: { label: "ความเสี่ยงสูงสุดก่อน", fn: (a, b) => HEALTH[a.health].order - HEALTH[b.health].order || worst(b) - worst(a) },
   movement: { label: "ไม่ขยับนานสุดก่อน", fn: desc("days_since_movement") },
   snapshot: { label: "ไม่ส่งภาพนานสุดก่อน", fn: desc("days_since_snapshot") },
-  wip: { label: "งานค้างใน Doing มากสุด", fn: desc("wip") },
+  doing: { label: "งานค้างใน Doing มากสุด", fn: (a, b) => inDoing(b) - inDoing(a) },
+  wip: { label: "งานกำลังทำ (WIP) มากสุด", fn: desc("wip") },
   done: { label: "เสร็จสะสมมากสุด", fn: desc("done_total") },
   done7: { label: "เสร็จใน 7 วันมากสุด", fn: desc("done_last_7d") },
   name: { label: "ชื่อโครงการ", fn: (a, b) => a.name.localeCompare(b.name, "th") },
@@ -34,7 +36,7 @@ function sentence(p) {
   } else if ((p.days_since_movement ?? 0) >= 3) {
     parts.push(`ส่งภาพแต่ไม่มี card ขยับมา ${p.days_since_movement} วัน`);
   }
-  if (p.wip >= 4) parts.push(`มีงานค้างใน Doing ${p.wip} card`);
+  if (p.wip >= 4) parts.push(`มีงานกำลังทำค้าง ${p.wip} card`);
   if (p.stuck_count > 0) parts.push(`มี card ค้างนาน ${p.stuck_count} ใบ`);
   return parts.length ? `${p.name} ${parts.join(" · ")}` : null;
 }
@@ -132,7 +134,7 @@ export default function PortfolioPage() {
           <thead>
             <tr>
               <th>โครงการ</th><th>สถานะ</th>
-              <th className="num">Doing (WIP)</th><th className="num">เสร็จรวม</th><th className="num">เสร็จ 7 วัน</th>
+              <th className="num">กำลังทำ (WIP)</th><th className="num">เสร็จรวม</th><th className="num">เสร็จ 7 วัน</th>
               <th>ส่งภาพล่าสุด</th><th>ไม่ขยับมา</th><th className="num">รอยืนยัน</th><th />
             </tr>
           </thead>
@@ -141,7 +143,10 @@ export default function PortfolioPage() {
               <tr key={p.project_id}>
                 <td className="title"><Link to={`/p/${p.project_id}`}><b>{p.name}</b></Link></td>
                 <td data-label="สถานะ"><span className={HEALTH[p.health].cls}>{HEALTH[p.health].label}</span></td>
-                <td data-label="Doing (WIP)" className="num">{p.wip}</td>
+                <td data-label="กำลังทำ (WIP)" className="num">
+                  {p.wip}
+                  {p.wip > 0 && p.wip_by_column && <div className="muted">{p.wip_by_column.map((c) => `${c.name} ${c.count}`).join(" · ")}</div>}
+                </td>
                 <td data-label="เสร็จรวม" className="num">{p.done_total}</td>
                 <td data-label="เสร็จ 7 วัน" className="num">{p.done_last_7d}</td>
                 <td data-label="ส่งภาพล่าสุด">{days(p.days_since_snapshot)}</td>

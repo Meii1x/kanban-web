@@ -1,9 +1,8 @@
 // src/pages/HistoryPage.jsx  ประวัติการเปลี่ยนแปลงของ card ในโครงการ (จาก event log)
 import { useEffect, useMemo, useState } from "react";
-import { COLUMNS } from "../data/mockData";
+import { columnNamer } from "../columns";
 import { effectiveEvents, getEvents } from "../api";
 
-const colName = (id) => COLUMNS.find((c) => c.column_id === id)?.name ?? id;
 
 const TYPES = {
   NEW: { label: "ใหม่", cls: "chip-new" },
@@ -13,7 +12,7 @@ const TYPES = {
   RESTORED: { label: "กลับมา", cls: "chip-restored" },
 };
 
-function detail(e) {
+function detail(e, colName) {
   switch (e.type) {
     case "NEW": return `สร้างใน ${colName(e.to_column_id)}`;
     case "MOVED": return `${colName(e.from_column_id)} → ${colName(e.to_column_id)}`;
@@ -29,6 +28,7 @@ function origin(e) {
   if (e.status === "proposed") return { text: "รอยืนยัน", cls: "chip chip-pending" };
   if (e.status === "rejected") return { text: "ปฏิเสธแล้ว", cls: "chip chip-removed" };
   const src = e.decision?.source ?? "auto";
+  if (src === "human_corrected") return { text: "คนแก้", cls: "chip chip-edited" };
   if (src.startsWith("human")) return { text: "คนยืนยัน", cls: "chip" };
   return { text: "ระบบ", cls: "chip" };
 }
@@ -37,11 +37,12 @@ const dayLabel = (d) =>
   new Date(`${d}T00:00:00+07:00`).toLocaleDateString("th-TH", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const timeLabel = (iso) => iso.slice(11, 16);
 
-export default function HistoryPage({ projectId }) {
+export default function HistoryPage({ projectId, project }) {
   const [events, setEvents] = useState(null);
   const [error, setError] = useState(null);
   const [cardId, setCardId] = useState("all");
   const [type, setType] = useState("all");
+  const colName = columnNamer(project);
 
   useEffect(() => {
     getEvents(projectId).then(setEvents).catch((e) => setError(e.message));
@@ -49,11 +50,12 @@ export default function HistoryPage({ projectId }) {
 
   // ข้อความล่าสุดของแต่ละ card (ใช้แสดงชื่อ)
   const names = useMemo(() => {
+    const rejected = {};
     const map = {};
-    [...(events ?? [])]
+    effectiveEvents(events ?? [])
       .sort((a, b) => a.occurred_at.localeCompare(b.occurred_at))
-      .forEach((e) => { if (e.text_after) map[e.card_id] = e.text_after; });
-    return map;
+      .forEach((e) => { if (e.text_after) (e.status === "rejected" ? rejected : map)[e.card_id] = e.text_after; });
+    return { ...rejected, ...map }; // ข้อความที่ถูกปฏิเสธใช้เฉพาะเมื่อไม่มีชื่ออื่น
   }, [events]);
 
   const rows = useMemo(() => {
@@ -118,7 +120,7 @@ export default function HistoryPage({ projectId }) {
                       <b style={{ overflowWrap: "anywhere" }}>{names[e.card_id] ?? e.card_id}</b>
                       <span className={o.cls}>{o.text}</span>
                     </div>
-                    <div className="muted" style={{ marginTop: 4 }}>{detail(e)}</div>
+                    <div className="muted" style={{ marginTop: 4 }}>{detail(e, colName)}</div>
                   </div>
                 </div>
               );

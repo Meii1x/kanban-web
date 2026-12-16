@@ -1,10 +1,9 @@
 // src/pages/BoardPage.jsx  หน้ากระดานดิจิทัล
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { COLUMNS } from "../data/mockData";
-import { effectiveEvents, getBoardState, getEvents } from "../api";
-
-const columnName = (id) => COLUMNS.find((c) => c.column_id === id)?.name ?? id;
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { addCard, editCard, effectiveEvents, getBoardState, getEvents } from "../api";
+import { columnNamer, columnsOf } from "../columns";
+import CardForm from "../components/CardForm";
 
 // ป้าย "ไม่พบในภาพล่าสุด": card ที่ active แต่ last_seen ไม่ทันภาพล่าสุด
 // นับจำนวนภาพที่ไม่พบจากตำแหน่งใน recent_snapshots (ใหม่สุดอยู่ก่อน)
@@ -16,7 +15,7 @@ function missingLabel(card, board) {
 }
 
 // ป้ายของ card ที่มี event รอคนยืนยัน
-function pendingLabel(ev) {
+function pendingLabel(ev, columnName) {
   const pct = Math.round((ev.confidence ?? 0) * 100);
   switch (ev.type) {
     case "NEW": return `ใหม่ · รอยืนยัน ${pct}%`;
@@ -28,30 +27,66 @@ function pendingLabel(ev) {
   }
 }
 
-function Note({ card, tags }) {
+function Note({ card, tags, onClick }) {
   const missing = tags.missing;
   return (
-    <div className={`note note--${card.color}${missing ? " note--missing" : ""}`}>
+    <button type="button" title={tags.pending ? "ไปหน้ายืนยัน" : "แก้ card"} onClick={onClick} className={`note note--${card.color}${missing ? " note--missing" : ""}`}>
       {card.text}
       {tags.pending && <div className="note-tag">{tags.pending}</div>}
       {missing && <div className="note-tag">{missing}</div>}
-    </div>
+    </button>
   );
 }
 
-export default function BoardPage({ projectId, boardId }) {
+export default function BoardPage({ projectId, boardId, project }) {
   const [board, setBoard] = useState(null);
   const [events, setEvents] = useState([]);
   const [error, setError] = useState(null);
 
+  const [editing, setEditing] = useState(null); // null | { card } แก้ใบเดิม | { card: null } เพิ่มใหม่
+  const [busy, setBusy] = useState(false);
+  const [saveError, setSaveError] = useState(null);
+  const dialog = useRef(null);
+  const navigate = useNavigate();
+  const columns = columnsOf(project);
+  const columnName = columnNamer(project);
+
+  const load = useCallback(
+    () => Promise.all([getBoardState(projectId, boardId), getEvents(projectId)]).then(([b, e]) => {
+      setBoard(b);
+      setEvents(effectiveEvents(e));
+    }),
+    [projectId, boardId],
+  );
+
   useEffect(() => {
-    Promise.all([getBoardState(projectId, boardId), getEvents(projectId)])
-      .then(([b, e]) => {
-        setBoard(b);
-        setEvents(effectiveEvents(e));
-      })
-      .catch((err) => setError(err.message));
-  }, [projectId, boardId]);
+    load().catch((err) => setError(err.message));
+  }, [load]);
+
+  useEffect(() => {
+    if (editing) dialog.current?.showModal();
+  }, [editing]);
+
+  function open(card) {
+    setSaveError(null);
+    setEditing({ card });
+  }
+
+  // แก้ข้อความ ย้ายคอลัมน์ หรือเพิ่ม card เอง -> event ที่ decision.source = human_corrected
+  async function save(values) {
+    setBusy(true);
+    setSaveError(null);
+    try {
+      if (editing.card) await editCard(projectId, boardId, editing.card.card_id, values);
+      else await addCard(projectId, boardId, values);
+      setEditing(null);
+      await load();
+    } catch (err) {
+      setSaveError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   if (error) return <div className="page"><div className="banner banner-danger">โหลดกระดานไม่สำเร็จ: {error}</div></div>;
   if (!board) return <div className="page muted">กำลังโหลด...</div>;
@@ -66,13 +101,16 @@ export default function BoardPage({ projectId, boardId }) {
 
   return (
     <div className="page">
-      <div>
+      <div className="page-head">
+        <div>
         <h1>กระดานดิจิทัล</h1>
         <div className="page-sub">
           {isEmpty
             ? "ยังไม่มีภาพของกระดานนี้"
             : `อัปเดตจากภาพล่าสุด ${new Date(lastSeen).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" })} · ${cards.length} card`}
         </div>
+        </div>
+        {!isEmpty && <button type="button" className="btn btn-soft btn-small" onClick={() => open(null)}>+ เพิ่ม card</button>}
       </div>
 
       {pendingEvents.length > 0 && (
@@ -83,7 +121,7 @@ export default function BoardPage({ projectId, boardId }) {
       )}
 
       <div className="board">
-        {COLUMNS.map((col) => {
+        {columns.map((col) => {
           const inCol = cards.filter((c) => c.column_id === col.column_id);
           return (
             <section key={col.column_id} className="column" aria-label={col.name}>
@@ -95,8 +133,9 @@ export default function BoardPage({ projectId, boardId }) {
                 <Note
                   key={card.card_id}
                   card={card}
+                  onClick={() => (pendingByCard[card.card_id] ? navigate(`/p/${projectId}/review`) : open(card))}
                   tags={{
-                    pending: pendingByCard[card.card_id] && pendingLabel(pendingByCard[card.card_id]),
+                    pending: pendingByCard[card.card_id] && pendingLabel(pendingByCard[card.card_id], columnName),
                     missing: missingLabel(card, board),
                   }}
                 />
@@ -105,6 +144,23 @@ export default function BoardPage({ projectId, boardId }) {
           );
         })}
       </div>
+
+      {editing && (
+        <dialog ref={dialog} className="dialog" aria-labelledby="card-dialog-title" onClose={() => setEditing(null)}>
+          <h2 id="card-dialog-title">{editing.card ? "แก้ card" : "เพิ่ม card"}</h2>
+          <p className="muted">บันทึกในประวัติว่าคนแก้ · อย่าลืมแก้บนกระดานจริงให้ตรงกัน</p>
+          {saveError && <div className="banner banner-danger" role="alert">บันทึกไม่สำเร็จ: {saveError}</div>}
+          <CardForm
+            columns={columns}
+            initial={editing.card ? { text: editing.card.text, columnId: editing.card.column_id } : { text: "", columnId: columns[0]?.column_id }}
+            askColor={!editing.card}
+            busy={busy}
+            submitLabel={editing.card ? "บันทึก" : "เพิ่ม card"}
+            onSubmit={save}
+            onCancel={() => setEditing(null)}
+          />
+        </dialog>
+      )}
 
       {isEmpty && (
         <div className="panel" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>

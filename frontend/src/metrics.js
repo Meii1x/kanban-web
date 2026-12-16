@@ -6,10 +6,11 @@
 // ไฟล์นี้จึงเป็นสูตรอ้างอิงให้เพื่อน backend ด้วย
 //
 // นิยาม (ความละเอียดของเวลา = 1 วัน นับวันที่ถ่ายภาพ ไม่ใช่วันที่ย้ายจริง)
-// - คอลัมน์แรก = รอทำ, คอลัมน์สุดท้าย = เสร็จ, คอลัมน์ตรงกลาง = กำลังทำ
-// - เริ่มทำ  = วันที่ card เข้าคอลัมน์ที่ไม่ใช่คอลัมน์แรกครั้งแรก
-// - เสร็จ    = วันที่ card เข้าคอลัมน์สุดท้าย (ถ้าถูกย้ายออกภายหลัง ถือว่ายังไม่เสร็จ)
-// - WIP      = จำนวน card ที่เริ่มแล้วแต่ยังไม่เสร็จ (นับทุกคอลัมน์ตรงกลาง)
+// - แต่ละคอลัมน์มี role: waiting = รอทำ (Backlog, To Do), active = กำลังทำ (Doing, Review), done = เสร็จ (Done)
+//   ถ้าไม่มี role ให้ถือว่าคอลัมน์แรก = waiting, คอลัมน์สุดท้าย = done, ที่เหลือ = active
+// - เริ่มทำ  = วันที่ card เข้าคอลัมน์ที่ไม่ใช่ waiting ครั้งแรก
+// - เสร็จ    = วันที่ card เข้าคอลัมน์ done (ถ้าถูกย้ายออกภายหลัง ถือว่ายังไม่เสร็จ)
+// - WIP      = จำนวน card ที่เริ่มแล้วแต่ยังไม่เสร็จ (นับทุกคอลัมน์ที่เป็น active)
 // - Throughput = จำนวน card ที่เสร็จในช่วง 7 วันล่าสุด
 // - Cycle time = วันเสร็จ - วันเริ่มทำ (เฉพาะ card ที่เริ่มหลังภาพแรกของโครงการ จึงรู้วันเริ่มจริง)
 // - SLE      = cycle time ที่ 85% ของงานเสร็จภายใน (นับตำแหน่ง nearest-rank)
@@ -30,15 +31,27 @@ export const addDays = (d, n) => new Date(utc(d) + n * DAY_MS).toISOString().sli
 
 export function effectiveApplied(events) {
   const superseded = new Set(events.filter((e) => e.supersedes).map((e) => e.supersedes));
+  // เวลาถ่ายเท่ากัน เรียงตามลำดับใน log โดยบรรทัดคำตัดสินใช้ตำแหน่งของ event เดิมที่มันมาแทน
+  const byId = new Map(events.map((e, i) => [e.event_id, { e, i }]));
+  const position = (e) => {
+    let x = byId.get(e.event_id);
+    while (x.e.supersedes && byId.has(x.e.supersedes)) x = byId.get(x.e.supersedes);
+    return x.i;
+  };
   return events
     .filter((e) => !superseded.has(e.event_id) && e.status === "applied")
-    .sort((a, b) => a.occurred_at.localeCompare(b.occurred_at) || a.event_id.localeCompare(b.event_id));
+    .sort((a, b) => a.occurred_at.localeCompare(b.occurred_at) || position(a) - position(b));
 }
+
+// role ของคอลัมน์ (ดูนิยามด้านบน)
+const roleOf = (columns, i) =>
+  columns[i].role ?? (i === 0 ? "waiting" : i === columns.length - 1 ? "done" : "active");
+const idsByRole = (columns, role) => columns.filter((_, i) => roleOf(columns, i) === role).map((c) => c.column_id);
 
 // เล่นซ้ำ event ทีละบรรทัด เก็บประวัติรายวันของแต่ละ card
 function replay(events, columns, asOf) {
-  const first = columns[0].column_id;
-  const last = columns[columns.length - 1].column_id;
+  const waiting = new Set(idsByRole(columns, "waiting"));
+  const finished = new Set(idsByRole(columns, "done"));
   const applied = effectiveApplied(events).filter((e) => dateOf(e.occurred_at) <= asOf);
   const firstDay = applied.length ? dateOf(applied[0].occurred_at) : null;
   const cards = new Map();
@@ -48,8 +61,8 @@ function replay(events, columns, asOf) {
     let c = cards.get(e.card_id);
     if (e.type === "NEW") {
       c = { id: e.card_id, text: e.text_after ?? "", col: e.to_column_id, state: "active", start: null, done: null, startKnown: true, log: [] };
-      // card ที่โผล่มาในคอลัมน์ที่ไม่ใช่คอลัมน์แรกตั้งแต่ภาพแรก ไม่รู้วันเริ่มจริง
-      if (e.to_column_id !== first && d === firstDay) c.startKnown = false;
+      // card ที่โผล่มาในคอลัมน์ที่ไม่ใช่ waiting ตั้งแต่ภาพแรก ไม่รู้วันเริ่มจริง
+      if (!waiting.has(e.to_column_id) && d === firstDay) c.startKnown = false;
       cards.set(e.card_id, c);
     }
     if (!c) continue;
@@ -57,11 +70,11 @@ function replay(events, columns, asOf) {
     if (e.type === "RESTORED") { c.col = e.to_column_id; c.state = "active"; }
     if (e.type === "EDITED") c.text = e.text_after ?? c.text;
     if (e.type === "REMOVED") c.state = "removed";
-    if (c.col !== first && !c.start) c.start = d;
-    c.done = c.col === last && c.state === "active" ? c.done ?? d : null;
+    if (!waiting.has(c.col) && !c.start) c.start = d;
+    c.done = finished.has(c.col) && c.state === "active" ? c.done ?? d : null;
     c.log.push({ d, col: c.col, state: c.state });
   }
-  return { cards: [...cards.values()], first, last };
+  return { cards: [...cards.values()] };
 }
 
 const stateAt = (card, day) => {
@@ -82,7 +95,7 @@ const round1 = (n) => Math.round(n * 10) / 10;
 
 export function computeMetrics({ events, columns, asOf, boardState = null, cfdDays = 14, weeks = 3 }) {
   const { cards } = replay(events, columns, asOf);
-  const wipCols = columns.slice(1, -1).map((c) => c.column_id);
+  const wipCols = idsByRole(columns, "active");
   const active = cards.filter((c) => c.state === "active");
 
   // จำนวน card ในแต่ละคอลัมน์ ณ วันที่ตรวจ

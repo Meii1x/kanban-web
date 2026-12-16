@@ -16,7 +16,7 @@ export default function LoginPage({ onLogin }) {
     try {
       onLogin(await login(email, password));
     } catch (err) {
-      const wrong = err.message === "invalid_credentials" || err.message.startsWith("401");
+      const wrong = err.message === "invalid_credentials" || err.status === 401;
       // ไม่บอกว่าผิดที่อีเมลหรือรหัสผ่าน
       setError(wrong ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง");
     } finally {
