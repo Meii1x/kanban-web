@@ -89,7 +89,7 @@ export default function ReviewPage({ projectId, boardId }) {
         <div className="panel">ไม่มีรายการรอยืนยัน 🎉</div>
       ) : (
         <div className="split">
-          <div className="stack" style={{ width: 360, flex: "none" }}>
+          <div className="stack side-col">
             <b>รอยืนยัน ({items.length})</b>
             {items.map((e) => (
               <button
@@ -106,7 +106,7 @@ export default function ReviewPage({ projectId, boardId }) {
             ))}
           </div>
 
-          <div className="panel stack" style={{ flex: 1 }}>
+          <div className="panel stack grow">
             <div>
               <div className="muted">ระบบเสนอ event ประเภท {ev.type}</div>
               <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4 }}>{titleOf(ev)}</div>

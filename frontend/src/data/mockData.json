@@ -61,11 +61,11 @@
     "cards": [
      {
       "card_id": "card-snap-prj01-20261201-001",
-      "column_id": "col-done",
+      "column_id": "col-todo",
       "text": "เขียน unit test",
       "color": "blue",
       "bbox": {
-       "x": 0.7,
+       "x": 0.04,
        "y": 0.12,
        "w": 0.26,
        "h": 0.09
@@ -80,11 +80,11 @@
      {
       "card_id": "card-snap-prj01-20261201-002",
       "column_id": "col-done",
-      "text": "ตรวจคำผิด (ฉบับแก้)",
+      "text": "ตรวจคำผิด (รอบ 2)",
       "color": "yellow",
       "bbox": {
        "x": 0.7,
-       "y": 0.23,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -98,11 +98,11 @@
      {
       "card_id": "card-snap-prj01-20261201-003",
       "column_id": "col-done",
-      "text": "ทำ dashboard",
+      "text": "ทำ dashboard (รอบ 2)",
       "color": "pink",
       "bbox": {
        "x": 0.7,
-       "y": 0.34,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
@@ -116,11 +116,11 @@
      {
       "card_id": "card-snap-prj01-20261201-004",
       "column_id": "col-done",
-      "text": "สรุปประชุมทีม",
+      "text": "สรุปประชุมทีม (เพิ่มรายละเอียด)",
       "color": "yellow",
       "bbox": {
        "x": 0.7,
-       "y": 0.45,
+       "y": 0.34,
        "w": 0.26,
        "h": 0.09
       },
@@ -134,11 +134,11 @@
      {
       "card_id": "card-snap-prj01-20261201-005",
       "column_id": "col-done",
-      "text": "ทำวิดีโอสาธิต (เพิ่มรายละเอียด) (รอบ 2)",
+      "text": "ทำวิดีโอสาธิต (รอบ 2)",
       "color": "pink",
       "bbox": {
        "x": 0.7,
-       "y": 0.56,
+       "y": 0.45,
        "w": 0.26,
        "h": 0.09
       },
@@ -156,7 +156,7 @@
       "color": "pink",
       "bbox": {
        "x": 0.7,
-       "y": 0.67,
+       "y": 0.56,
        "w": 0.26,
        "h": 0.09
       },
@@ -174,7 +174,7 @@
       "color": "blue",
       "bbox": {
        "x": 0.7,
-       "y": 0.78,
+       "y": 0.67,
        "w": 0.26,
        "h": 0.09
       },
@@ -192,7 +192,7 @@
       "color": "pink",
       "bbox": {
        "x": 0.7,
-       "y": 0.89,
+       "y": 0.78,
        "w": 0.26,
        "h": 0.09
       },
@@ -204,31 +204,13 @@
       "last_seen_at": "2026-12-14T09:05:00+07:00"
      },
      {
-      "card_id": "card-snap-prj01-20261201-009",
-      "column_id": "col-done",
-      "text": "ปรับ UI ตามฟีดแบ็ก",
-      "color": "yellow",
-      "bbox": {
-       "x": 0.7,
-       "y": 1.0,
-       "w": 0.26,
-       "h": 0.09
-      },
-      "embedding": {
-       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261201-009.npy"
-      },
-      "state": "active",
-      "last_seen_snapshot_id": "snap-prj01-20261214",
-      "last_seen_at": "2026-12-14T09:05:00+07:00"
-     },
-     {
       "card_id": "card-snap-prj01-20261202-001",
       "column_id": "col-done",
-      "text": "เตรียม demo",
-      "color": "yellow",
+      "text": "ปรับ UI ตามฟีดแบ็ก",
+      "color": "blue",
       "bbox": {
        "x": 0.7,
-       "y": 1.11,
+       "y": 0.89,
        "w": 0.26,
        "h": 0.09
       },
@@ -242,11 +224,11 @@
      {
       "card_id": "card-snap-prj01-20261203-001",
       "column_id": "col-done",
-      "text": "เขียนคู่มือผู้ใช้",
-      "color": "blue",
+      "text": "เตรียม demo",
+      "color": "yellow",
       "bbox": {
        "x": 0.7,
-       "y": 1.22,
+       "y": 1.0,
        "w": 0.26,
        "h": 0.09
       },
@@ -259,12 +241,12 @@
      },
      {
       "card_id": "card-snap-prj01-20261204-001",
-      "column_id": "col-done",
-      "text": "สรุปความต้องการ",
+      "column_id": "col-todo",
+      "text": "เขียนคู่มือผู้ใช้ (ฉบับแก้)",
       "color": "blue",
       "bbox": {
-       "x": 0.7,
-       "y": 1.33,
+       "x": 0.04,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
@@ -276,36 +258,90 @@
       "last_seen_at": "2026-12-14T09:05:00+07:00"
      },
      {
-      "card_id": "card-snap-prj01-20261206-001",
-      "column_id": "col-done",
-      "text": "ทำ landing page",
-      "color": "blue",
+      "card_id": "card-snap-prj01-20261205-001",
+      "column_id": "col-todo",
+      "text": "สรุปความต้องการ",
+      "color": "yellow",
       "bbox": {
-       "x": 0.7,
-       "y": 1.44,
+       "x": 0.04,
+       "y": 0.34,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261206-001.npy"
+       "uri": "embeddings/snap-prj01-20261208/card-snap-prj01-20261205-001.npy"
+      },
+      "state": "removed",
+      "last_seen_snapshot_id": "snap-prj01-20261208",
+      "last_seen_at": "2026-12-08T09:05:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj01-20261207-001",
+      "column_id": "col-done",
+      "text": "ทำ landing page (เพิ่มรายละเอียด)",
+      "color": "pink",
+      "bbox": {
+       "x": 0.7,
+       "y": 1.11,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261207-001.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj01-20261214",
       "last_seen_at": "2026-12-14T09:05:00+07:00"
      },
      {
-      "card_id": "card-snap-prj01-20261209-001",
+      "card_id": "card-snap-prj01-20261208-001",
       "column_id": "col-done",
       "text": "รวบรวมข้อมูล",
-      "color": "pink",
+      "color": "blue",
       "bbox": {
        "x": 0.7,
-       "y": 1.55,
+       "y": 1.22,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261209-001.npy"
+       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261208-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj01-20261214",
+      "last_seen_at": "2026-12-14T09:05:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj01-20261210-001",
+      "column_id": "col-doing",
+      "text": "เขียนหน้า home",
+      "color": "blue",
+      "bbox": {
+       "x": 0.37,
+       "y": 0.12,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261210-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj01-20261214",
+      "last_seen_at": "2026-12-14T09:05:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj01-20261211-001",
+      "column_id": "col-doing",
+      "text": "เขียน test",
+      "color": "pink",
+      "bbox": {
+       "x": 0.37,
+       "y": 0.23,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261211-001.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj01-20261214",
@@ -314,52 +350,34 @@
      {
       "card_id": "card-snap-prj01-20261212-001",
       "column_id": "col-todo",
-      "text": "เขียนหน้า home",
+      "text": "เขียน API",
       "color": "blue",
       "bbox": {
        "x": 0.04,
-       "y": 0.12,
+       "y": 0.45,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj01-20261210/card-snap-prj01-20261212-001.npy"
+       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261212-001.npy"
       },
-      "state": "removed",
-      "last_seen_snapshot_id": "snap-prj01-20261210",
-      "last_seen_at": "2026-12-10T09:05:00+07:00"
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj01-20261214",
+      "last_seen_at": "2026-12-14T09:05:00+07:00"
      },
      {
       "card_id": "card-snap-prj01-20261214-001",
       "column_id": "col-todo",
-      "text": "เขียน test",
+      "text": "จัดรูปแบบเอกสาร",
       "color": "blue",
       "bbox": {
        "x": 0.04,
-       "y": 0.23,
+       "y": 0.56,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj01-20261212/card-snap-prj01-20261214-001.npy"
-      },
-      "state": "removed",
-      "last_seen_snapshot_id": "snap-prj01-20261212",
-      "last_seen_at": "2026-12-12T09:05:00+07:00"
-     },
-     {
-      "card_id": "card-snap-prj01-20261214-002",
-      "column_id": "col-doing",
-      "text": "เขียน API",
-      "color": "pink",
-      "bbox": {
-       "x": 0.37,
-       "y": 0.12,
-       "w": 0.26,
-       "h": 0.09
-      },
-      "embedding": {
-       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261214-002.npy"
+       "uri": "embeddings/snap-prj01-20261214/card-snap-prj01-20261214-001.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj01-20261214",
@@ -577,29 +595,12 @@
      "to_column_id": "col-todo"
     },
     {
-     "event_id": "evt-snap-prj01-20261201-009",
-     "type": "NEW",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-009",
-     "text_before": null,
-     "text_after": "ปรับ UI ตามฟีดแบ็ก",
-     "confidence": 0.9,
-     "snapshot_id": "snap-prj01-20261201",
-     "note_id": "note-09",
-     "occurred_at": "2026-12-01T09:05:00+07:00",
-     "recorded_at": "2026-12-01T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "to_column_id": "col-todo"
-    },
-    {
      "event_id": "evt-snap-prj01-20261202-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-005",
-     "text_before": "ทำวิดีโอสาธิต",
-     "text_after": "ทำวิดีโอสาธิต",
+     "card_id": "card-snap-prj01-20261201-003",
+     "text_before": "ทำ dashboard",
+     "text_after": "ทำ dashboard",
      "confidence": 0.97,
      "snapshot_id": "snap-prj01-20261202",
      "note_id": "note-01",
@@ -613,93 +614,14 @@
     },
     {
      "event_id": "evt-snap-prj01-20261202-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-001",
-     "text_before": "เขียน unit test",
-     "text_after": "เขียน unit test",
-     "confidence": 0.94,
-     "snapshot_id": "snap-prj01-20261202",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-02T09:05:00+07:00",
-     "recorded_at": "2026-12-02T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261202-003",
-     "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj01-20261201-004",
-     "text_before": "สรุปประชุมทีม",
-     "text_after": "สรุปประชุมทีม",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj01-20261202",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-02T09:05:00+07:00",
-     "recorded_at": "2026-12-02T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj01-20261202-003-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-004",
-     "text_before": "สรุปประชุมทีม",
-     "text_after": "สรุปประชุมทีม",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj01-20261202",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-02T09:05:00+07:00",
-     "recorded_at": "2026-12-02T09:45:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-02T18:30:00+07:00"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj01-20261202-003"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261202-004",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj01-20261202-001",
      "text_before": null,
-     "text_after": "เตรียม demo",
-     "confidence": 0.97,
+     "text_after": "ปรับ UI ตามฟีดแบ็ก",
+     "confidence": 0.83,
      "snapshot_id": "snap-prj01-20261202",
-     "note_id": "note-04",
+     "note_id": "note-02",
      "occurred_at": "2026-12-02T09:05:00+07:00",
      "recorded_at": "2026-12-02T09:08:00+07:00",
      "decision": {
@@ -708,15 +630,15 @@
      "to_column_id": "col-todo"
     },
     {
-     "event_id": "evt-snap-prj01-20261202-005",
+     "event_id": "evt-snap-prj01-20261202-003",
      "type": "EDITED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-002",
-     "text_before": "ตรวจคำผิด",
-     "text_after": "ตรวจคำผิด (ฉบับแก้)",
+     "card_id": "card-snap-prj01-20261201-005",
+     "text_before": "ทำวิดีโอสาธิต",
+     "text_after": "ทำวิดีโอสาธิต (รอบ 2)",
      "confidence": 0.86,
      "snapshot_id": "snap-prj01-20261202",
-     "note_id": "note-05",
+     "note_id": "note-03",
      "occurred_at": "2026-12-02T09:05:00+07:00",
      "recorded_at": "2026-12-02T09:08:00+07:00",
      "decision": {
@@ -727,30 +649,12 @@
      "event_id": "evt-snap-prj01-20261203-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-001",
-     "text_before": "เขียน unit test",
-     "text_after": "เขียน unit test",
-     "confidence": 0.85,
+     "card_id": "card-snap-prj01-20261201-007",
+     "text_before": "รายงานบทที่ 2",
+     "text_after": "รายงานบทที่ 2",
+     "confidence": 0.9,
      "snapshot_id": "snap-prj01-20261203",
      "note_id": "note-01",
-     "occurred_at": "2026-12-03T09:05:00+07:00",
-     "recorded_at": "2026-12-03T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261203-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-009",
-     "text_before": "ปรับ UI ตามฟีดแบ็ก",
-     "text_after": "ปรับ UI ตามฟีดแบ็ก",
-     "confidence": 0.95,
-     "snapshot_id": "snap-prj01-20261203",
-     "note_id": "note-02",
      "occurred_at": "2026-12-03T09:05:00+07:00",
      "recorded_at": "2026-12-03T09:08:00+07:00",
      "decision": {
@@ -760,13 +664,31 @@
      "to_column_id": "col-doing"
     },
     {
+     "event_id": "evt-snap-prj01-20261203-002",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261201-003",
+     "text_before": "ทำ dashboard",
+     "text_after": "ทำ dashboard",
+     "confidence": 0.98,
+     "snapshot_id": "snap-prj01-20261203",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-03T09:05:00+07:00",
+     "recorded_at": "2026-12-03T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
      "event_id": "evt-snap-prj01-20261203-003",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-007",
-     "text_before": "รายงานบทที่ 2",
-     "text_after": "รายงานบทที่ 2",
-     "confidence": 0.85,
+     "card_id": "card-snap-prj01-20261201-006",
+     "text_before": "ทำ backup ฐานข้อมูล",
+     "text_after": "ทำ backup ฐานข้อมูล",
+     "confidence": 0.98,
      "snapshot_id": "snap-prj01-20261203",
      "note_id": "note-03",
      "occurred_at": "2026-12-03T09:05:00+07:00",
@@ -783,8 +705,8 @@
      "status": "applied",
      "card_id": "card-snap-prj01-20261203-001",
      "text_before": null,
-     "text_after": "เขียนคู่มือผู้ใช้",
-     "confidence": 0.96,
+     "text_after": "เตรียม demo",
+     "confidence": 0.98,
      "snapshot_id": "snap-prj01-20261203",
      "note_id": "note-04",
      "occurred_at": "2026-12-03T09:05:00+07:00",
@@ -795,29 +717,12 @@
      "to_column_id": "col-todo"
     },
     {
-     "event_id": "evt-snap-prj01-20261203-005",
-     "type": "REMOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-003",
-     "text_before": "ทำ dashboard",
-     "text_after": "ทำ dashboard",
-     "confidence": 0.87,
-     "snapshot_id": "snap-prj01-20261203",
-     "note_id": "note-05",
-     "occurred_at": "2026-12-03T09:05:00+07:00",
-     "recorded_at": "2026-12-03T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo"
-    },
-    {
      "event_id": "evt-snap-prj01-20261204-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-006",
-     "text_before": "ทำ backup ฐานข้อมูล",
-     "text_after": "ทำ backup ฐานข้อมูล",
+     "card_id": "card-snap-prj01-20261202-001",
+     "text_before": "ปรับ UI ตามฟีดแบ็ก",
+     "text_after": "ปรับ UI ตามฟีดแบ็ก",
      "confidence": 0.92,
      "snapshot_id": "snap-prj01-20261204",
      "note_id": "note-01",
@@ -833,9 +738,9 @@
      "event_id": "evt-snap-prj01-20261204-002",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261202-001",
-     "text_before": "เตรียม demo",
-     "text_after": "เตรียม demo",
+     "card_id": "card-snap-prj01-20261201-004",
+     "text_before": "สรุปประชุมทีม",
+     "text_after": "สรุปประชุมทีม",
      "confidence": 0.92,
      "snapshot_id": "snap-prj01-20261204",
      "note_id": "note-02",
@@ -851,9 +756,9 @@
      "event_id": "evt-snap-prj01-20261204-003",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-004",
-     "text_before": "สรุปประชุมทีม",
-     "text_after": "สรุปประชุมทีม",
+     "card_id": "card-snap-prj01-20261201-005",
+     "text_before": "ทำวิดีโอสาธิต (รอบ 2)",
+     "text_after": "ทำวิดีโอสาธิต (รอบ 2)",
      "confidence": 0.95,
      "snapshot_id": "snap-prj01-20261204",
      "note_id": "note-03",
@@ -862,8 +767,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj01-20261204-004",
@@ -871,7 +776,7 @@
      "status": "applied",
      "card_id": "card-snap-prj01-20261204-001",
      "text_before": null,
-     "text_after": "สรุปความต้องการ",
+     "text_after": "เขียนคู่มือผู้ใช้",
      "confidence": 0.88,
      "snapshot_id": "snap-prj01-20261204",
      "note_id": "note-04",
@@ -886,9 +791,9 @@
      "event_id": "evt-snap-prj01-20261204-005",
      "type": "EDITED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-005",
-     "text_before": "ทำวิดีโอสาธิต",
-     "text_after": "ทำวิดีโอสาธิต (เพิ่มรายละเอียด)",
+     "card_id": "card-snap-prj01-20261201-004",
+     "text_before": "สรุปประชุมทีม",
+     "text_after": "สรุปประชุมทีม (เพิ่มรายละเอียด)",
      "confidence": 0.88,
      "snapshot_id": "snap-prj01-20261204",
      "note_id": "note-05",
@@ -901,11 +806,11 @@
     {
      "event_id": "evt-snap-prj01-20261205-001",
      "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj01-20261201-006",
-     "text_before": "ทำ backup ฐานข้อมูล",
-     "text_after": "ทำ backup ฐานข้อมูล",
-     "confidence": 0.6,
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261201-002",
+     "text_before": "ตรวจคำผิด",
+     "text_after": "ตรวจคำผิด",
+     "confidence": 0.86,
      "snapshot_id": "snap-prj01-20261205",
      "note_id": "note-01",
      "occurred_at": "2026-12-05T09:05:00+07:00",
@@ -913,60 +818,17 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj01-20261205-001-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-006",
-     "text_before": "ทำ backup ฐานข้อมูล",
-     "text_after": "ทำ backup ฐานข้อมูล",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj01-20261205",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-05T09:05:00+07:00",
-     "recorded_at": "2026-12-05T09:45:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-05T18:30:00+07:00"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj01-20261205-001"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj01-20261205-002",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-005",
-     "text_before": "ทำวิดีโอสาธิต (เพิ่มรายละเอียด)",
-     "text_after": "ทำวิดีโอสาธิต (เพิ่มรายละเอียด)",
-     "confidence": 0.86,
+     "card_id": "card-snap-prj01-20261203-001",
+     "text_before": "เตรียม demo",
+     "text_after": "เตรียม demo",
+     "confidence": 0.92,
      "snapshot_id": "snap-prj01-20261205",
      "note_id": "note-02",
      "occurred_at": "2026-12-05T09:05:00+07:00",
@@ -974,17 +836,17 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj01-20261205-003",
-     "type": "MOVED",
+     "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261202-001",
-     "text_before": "เตรียม demo",
-     "text_after": "เตรียม demo",
-     "confidence": 0.85,
+     "card_id": "card-snap-prj01-20261205-001",
+     "text_before": null,
+     "text_after": "สรุปความต้องการ",
+     "confidence": 0.83,
      "snapshot_id": "snap-prj01-20261205",
      "note_id": "note-03",
      "occurred_at": "2026-12-05T09:05:00+07:00",
@@ -992,33 +854,16 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261205-004",
-     "type": "EDITED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-005",
-     "text_before": "ทำวิดีโอสาธิต (เพิ่มรายละเอียด)",
-     "text_after": "ทำวิดีโอสาธิต (เพิ่มรายละเอียด) (รอบ 2)",
-     "confidence": 0.92,
-     "snapshot_id": "snap-prj01-20261205",
-     "note_id": "note-04",
-     "occurred_at": "2026-12-05T09:05:00+07:00",
-     "recorded_at": "2026-12-05T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     }
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj01-20261206-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-009",
+     "card_id": "card-snap-prj01-20261202-001",
      "text_before": "ปรับ UI ตามฟีดแบ็ก",
      "text_after": "ปรับ UI ตามฟีดแบ็ก",
-     "confidence": 0.86,
+     "confidence": 0.96,
      "snapshot_id": "snap-prj01-20261206",
      "note_id": "note-01",
      "occurred_at": "2026-12-06T09:05:00+07:00",
@@ -1032,11 +877,11 @@
     {
      "event_id": "evt-snap-prj01-20261206-002",
      "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261204-001",
-     "text_before": "สรุปความต้องการ",
-     "text_after": "สรุปความต้องการ",
-     "confidence": 0.9,
+     "status": "proposed",
+     "card_id": "card-snap-prj01-20261201-008",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.6,
      "snapshot_id": "snap-prj01-20261206",
      "note_id": "note-02",
      "occurred_at": "2026-12-06T09:05:00+07:00",
@@ -1045,16 +890,59 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj01-20261201-001",
+      "runner_up_score": 0.53
+     }
+    },
+    {
+     "event_id": "evt-snap-prj01-20261206-002-r",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261201-008",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.6,
+     "snapshot_id": "snap-prj01-20261206",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-06T09:05:00+07:00",
+     "recorded_at": "2026-12-06T09:45:00+07:00",
+     "decision": {
+      "source": "human_confirmed",
+      "reviewer": "admin@example.com",
+      "reviewed_at": "2026-12-06T18:30:00+07:00"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj01-20261201-001",
+      "runner_up_score": 0.53
+     },
+     "supersedes": "evt-snap-prj01-20261206-002"
     },
     {
      "event_id": "evt-snap-prj01-20261206-003",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-002",
-     "text_before": "ตรวจคำผิด (ฉบับแก้)",
-     "text_after": "ตรวจคำผิด (ฉบับแก้)",
-     "confidence": 0.89,
+     "card_id": "card-snap-prj01-20261201-006",
+     "text_before": "ทำ backup ฐานข้อมูล",
+     "text_after": "ทำ backup ฐานข้อมูล",
+     "confidence": 0.93,
      "snapshot_id": "snap-prj01-20261206",
      "note_id": "note-03",
      "occurred_at": "2026-12-06T09:05:00+07:00",
@@ -1062,51 +950,33 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
      "event_id": "evt-snap-prj01-20261206-004",
-     "type": "NEW",
+     "type": "EDITED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261206-001",
-     "text_before": null,
-     "text_after": "ทำ landing page",
-     "confidence": 0.94,
+     "card_id": "card-snap-prj01-20261204-001",
+     "text_before": "เขียนคู่มือผู้ใช้",
+     "text_after": "เขียนคู่มือผู้ใช้ (ฉบับแก้)",
+     "confidence": 0.91,
      "snapshot_id": "snap-prj01-20261206",
      "note_id": "note-04",
      "occurred_at": "2026-12-06T09:05:00+07:00",
      "recorded_at": "2026-12-06T09:08:00+07:00",
      "decision": {
       "source": "auto"
-     },
-     "to_column_id": "col-todo"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261206-005",
-     "type": "RESTORED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-003",
-     "text_before": "ทำ dashboard",
-     "text_after": "ทำ dashboard",
-     "confidence": 0.8,
-     "snapshot_id": "snap-prj01-20261206",
-     "note_id": "note-05",
-     "occurred_at": "2026-12-06T09:05:00+07:00",
-     "recorded_at": "2026-12-06T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "to_column_id": "col-todo"
+     }
     },
     {
      "event_id": "evt-snap-prj01-20261207-001",
-     "type": "MOVED",
+     "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-008",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.83,
+     "card_id": "card-snap-prj01-20261207-001",
+     "text_before": null,
+     "text_after": "ทำ landing page",
+     "confidence": 0.95,
      "snapshot_id": "snap-prj01-20261207",
      "note_id": "note-01",
      "occurred_at": "2026-12-07T09:05:00+07:00",
@@ -1114,136 +984,20 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261207-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-002",
-     "text_before": "ตรวจคำผิด (ฉบับแก้)",
-     "text_after": "ตรวจคำผิด (ฉบับแก้)",
-     "confidence": 0.96,
-     "snapshot_id": "snap-prj01-20261207",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-07T09:05:00+07:00",
-     "recorded_at": "2026-12-07T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj01-20261208-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261204-001",
-     "text_before": "สรุปความต้องการ",
-     "text_after": "สรุปความต้องการ",
-     "confidence": 0.92,
-     "snapshot_id": "snap-prj01-20261208",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-08T09:05:00+07:00",
-     "recorded_at": "2026-12-08T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261208-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-007",
-     "text_before": "รายงานบทที่ 2",
-     "text_after": "รายงานบทที่ 2",
-     "confidence": 0.98,
-     "snapshot_id": "snap-prj01-20261208",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-08T09:05:00+07:00",
-     "recorded_at": "2026-12-08T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261209-001",
-     "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj01-20261201-008",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj01-20261209",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-09T09:05:00+07:00",
-     "recorded_at": "2026-12-09T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj01-20261209-001-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261201-008",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj01-20261209",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-09T09:05:00+07:00",
-     "recorded_at": "2026-12-09T09:45:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-09T18:30:00+07:00"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj01-20261209-001"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261209-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261206-001",
+     "card_id": "card-snap-prj01-20261207-001",
      "text_before": "ทำ landing page",
      "text_after": "ทำ landing page",
-     "confidence": 0.84,
-     "snapshot_id": "snap-prj01-20261209",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-09T09:05:00+07:00",
-     "recorded_at": "2026-12-09T09:08:00+07:00",
+     "confidence": 0.82,
+     "snapshot_id": "snap-prj01-20261208",
+     "note_id": "note-01",
+     "occurred_at": "2026-12-08T09:05:00+07:00",
+     "recorded_at": "2026-12-08T09:08:00+07:00",
      "decision": {
       "source": "auto"
      },
@@ -1251,50 +1005,118 @@
      "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj01-20261209-003",
+     "event_id": "evt-snap-prj01-20261208-002",
      "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261209-001",
+     "card_id": "card-snap-prj01-20261208-001",
      "text_before": null,
      "text_after": "รวบรวมข้อมูล",
-     "confidence": 0.96,
-     "snapshot_id": "snap-prj01-20261209",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-09T09:05:00+07:00",
-     "recorded_at": "2026-12-09T09:08:00+07:00",
+     "confidence": 0.86,
+     "snapshot_id": "snap-prj01-20261208",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-08T09:05:00+07:00",
+     "recorded_at": "2026-12-08T09:08:00+07:00",
      "decision": {
       "source": "auto"
      },
      "to_column_id": "col-todo"
     },
     {
-     "event_id": "evt-snap-prj01-20261210-001",
+     "event_id": "evt-snap-prj01-20261208-003",
+     "type": "EDITED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261207-001",
+     "text_before": "ทำ landing page",
+     "text_after": "ทำ landing page (เพิ่มรายละเอียด)",
+     "confidence": 0.93,
+     "snapshot_id": "snap-prj01-20261208",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-08T09:05:00+07:00",
+     "recorded_at": "2026-12-08T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     }
+    },
+    {
+     "event_id": "evt-snap-prj01-20261209-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-003",
-     "text_before": "ทำ dashboard",
-     "text_after": "ทำ dashboard",
-     "confidence": 0.9,
-     "snapshot_id": "snap-prj01-20261210",
+     "card_id": "card-snap-prj01-20261203-001",
+     "text_before": "เตรียม demo",
+     "text_after": "เตรียม demo",
+     "confidence": 0.95,
+     "snapshot_id": "snap-prj01-20261209",
      "note_id": "note-01",
-     "occurred_at": "2026-12-10T09:05:00+07:00",
-     "recorded_at": "2026-12-10T09:08:00+07:00",
+     "occurred_at": "2026-12-09T09:05:00+07:00",
+     "recorded_at": "2026-12-09T09:08:00+07:00",
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj01-20261210-002",
+     "event_id": "evt-snap-prj01-20261209-002",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261206-001",
-     "text_before": "ทำ landing page",
-     "text_after": "ทำ landing page",
-     "confidence": 0.86,
-     "snapshot_id": "snap-prj01-20261210",
+     "card_id": "card-snap-prj01-20261207-001",
+     "text_before": "ทำ landing page (เพิ่มรายละเอียด)",
+     "text_after": "ทำ landing page (เพิ่มรายละเอียด)",
+     "confidence": 0.97,
+     "snapshot_id": "snap-prj01-20261209",
      "note_id": "note-02",
+     "occurred_at": "2026-12-09T09:05:00+07:00",
+     "recorded_at": "2026-12-09T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj01-20261209-003",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261201-004",
+     "text_before": "สรุปประชุมทีม (เพิ่มรายละเอียด)",
+     "text_after": "สรุปประชุมทีม (เพิ่มรายละเอียด)",
+     "confidence": 0.88,
+     "snapshot_id": "snap-prj01-20261209",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-09T09:05:00+07:00",
+     "recorded_at": "2026-12-09T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj01-20261209-004",
+     "type": "EDITED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261201-002",
+     "text_before": "ตรวจคำผิด",
+     "text_after": "ตรวจคำผิด (รอบ 2)",
+     "confidence": 0.95,
+     "snapshot_id": "snap-prj01-20261209",
+     "note_id": "note-04",
+     "occurred_at": "2026-12-09T09:05:00+07:00",
+     "recorded_at": "2026-12-09T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     }
+    },
+    {
+     "event_id": "evt-snap-prj01-20261210-001",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261201-005",
+     "text_before": "ทำวิดีโอสาธิต (รอบ 2)",
+     "text_after": "ทำวิดีโอสาธิต (รอบ 2)",
+     "confidence": 0.93,
+     "snapshot_id": "snap-prj01-20261210",
+     "note_id": "note-01",
      "occurred_at": "2026-12-10T09:05:00+07:00",
      "recorded_at": "2026-12-10T09:08:00+07:00",
      "decision": {
@@ -1304,13 +1126,63 @@
      "to_column_id": "col-done"
     },
     {
+     "event_id": "evt-snap-prj01-20261210-002",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261210-001",
+     "text_before": null,
+     "text_after": "เขียนหน้า home",
+     "confidence": 0.92,
+     "snapshot_id": "snap-prj01-20261210",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-10T09:05:00+07:00",
+     "recorded_at": "2026-12-10T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj01-20261210-003",
+     "type": "EDITED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261201-003",
+     "text_before": "ทำ dashboard",
+     "text_after": "ทำ dashboard (รอบ 2)",
+     "confidence": 0.9,
+     "snapshot_id": "snap-prj01-20261210",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-10T09:05:00+07:00",
+     "recorded_at": "2026-12-10T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     }
+    },
+    {
+     "event_id": "evt-snap-prj01-20261210-004",
+     "type": "REMOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261205-001",
+     "text_before": "สรุปความต้องการ",
+     "text_after": "สรุปความต้องการ",
+     "confidence": 0.87,
+     "snapshot_id": "snap-prj01-20261210",
+     "note_id": "note-04",
+     "occurred_at": "2026-12-10T09:05:00+07:00",
+     "recorded_at": "2026-12-10T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo"
+    },
+    {
      "event_id": "evt-snap-prj01-20261211-001",
      "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261209-001",
+     "status": "proposed",
+     "card_id": "card-snap-prj01-20261208-001",
      "text_before": "รวบรวมข้อมูล",
      "text_after": "รวบรวมข้อมูล",
-     "confidence": 0.85,
+     "confidence": 0.6,
      "snapshot_id": "snap-prj01-20261211",
      "note_id": "note-01",
      "occurred_at": "2026-12-11T09:05:00+07:00",
@@ -1319,43 +1191,7 @@
       "source": "auto"
      },
      "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261211-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261203-001",
-     "text_before": "เขียนคู่มือผู้ใช้",
-     "text_after": "เขียนคู่มือผู้ใช้",
-     "confidence": 0.96,
-     "snapshot_id": "snap-prj01-20261211",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-11T09:05:00+07:00",
-     "recorded_at": "2026-12-11T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261211-003",
-     "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj01-20261201-003",
-     "text_before": "ทำ dashboard",
-     "text_after": "ทำ dashboard",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj01-20261211",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-11T09:05:00+07:00",
-     "recorded_at": "2026-12-11T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "to_column_id": "col-doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -1369,15 +1205,15 @@
      }
     },
     {
-     "event_id": "evt-snap-prj01-20261211-003-r",
+     "event_id": "evt-snap-prj01-20261211-001-r",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261201-003",
-     "text_before": "ทำ dashboard",
-     "text_after": "ทำ dashboard",
+     "card_id": "card-snap-prj01-20261208-001",
+     "text_before": "รวบรวมข้อมูล",
+     "text_after": "รวบรวมข้อมูล",
      "confidence": 0.6,
      "snapshot_id": "snap-prj01-20261211",
-     "note_id": "note-03",
+     "note_id": "note-01",
      "occurred_at": "2026-12-11T09:05:00+07:00",
      "recorded_at": "2026-12-11T09:45:00+07:00",
      "decision": {
@@ -1385,8 +1221,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-11T18:30:00+07:00"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -1398,16 +1234,33 @@
       "runner_up_card_id": "card-snap-prj01-20261201-001",
       "runner_up_score": 0.53
      },
-     "supersedes": "evt-snap-prj01-20261211-003"
+     "supersedes": "evt-snap-prj01-20261211-001"
+    },
+    {
+     "event_id": "evt-snap-prj01-20261211-002",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261211-001",
+     "text_before": null,
+     "text_after": "เขียน test",
+     "confidence": 0.86,
+     "snapshot_id": "snap-prj01-20261211",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-11T09:05:00+07:00",
+     "recorded_at": "2026-12-11T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj01-20261212-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261209-001",
-     "text_before": "รวบรวมข้อมูล",
-     "text_after": "รวบรวมข้อมูล",
-     "confidence": 0.85,
+     "card_id": "card-snap-prj01-20261210-001",
+     "text_before": "เขียนหน้า home",
+     "text_after": "เขียนหน้า home",
+     "confidence": 0.92,
      "snapshot_id": "snap-prj01-20261212",
      "note_id": "note-01",
      "occurred_at": "2026-12-12T09:05:00+07:00",
@@ -1415,21 +1268,38 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj01-20261212-002",
-     "type": "MOVED",
+     "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261203-001",
-     "text_before": "เขียนคู่มือผู้ใช้",
-     "text_after": "เขียนคู่มือผู้ใช้",
-     "confidence": 0.9,
+     "card_id": "card-snap-prj01-20261212-001",
+     "text_before": null,
+     "text_after": "เขียน API",
+     "confidence": 0.85,
      "snapshot_id": "snap-prj01-20261212",
      "note_id": "note-02",
      "occurred_at": "2026-12-12T09:05:00+07:00",
      "recorded_at": "2026-12-12T09:08:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj01-20261213-001",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj01-20261208-001",
+     "text_before": "รวบรวมข้อมูล",
+     "text_after": "รวบรวมข้อมูล",
+     "confidence": 0.83,
+     "snapshot_id": "snap-prj01-20261213",
+     "note_id": "note-01",
+     "occurred_at": "2026-12-13T09:05:00+07:00",
+     "recorded_at": "2026-12-13T09:08:00+07:00",
      "decision": {
       "source": "auto"
      },
@@ -1437,47 +1307,49 @@
      "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj01-20261212-003",
-     "type": "NEW",
+     "event_id": "evt-snap-prj01-20261213-002",
+     "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261212-001",
-     "text_before": null,
-     "text_after": "เขียนหน้า home",
-     "confidence": 0.95,
-     "snapshot_id": "snap-prj01-20261212",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-12T09:05:00+07:00",
-     "recorded_at": "2026-12-12T09:08:00+07:00",
+     "card_id": "card-snap-prj01-20261201-008",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.89,
+     "snapshot_id": "snap-prj01-20261213",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-13T09:05:00+07:00",
+     "recorded_at": "2026-12-13T09:08:00+07:00",
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj01-20261212-004",
-     "type": "REMOVED",
+     "event_id": "evt-snap-prj01-20261213-003",
+     "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261212-001",
-     "text_before": "เขียนหน้า home",
-     "text_after": "เขียนหน้า home",
-     "confidence": 0.88,
-     "snapshot_id": "snap-prj01-20261212",
-     "note_id": "note-04",
-     "occurred_at": "2026-12-12T09:05:00+07:00",
-     "recorded_at": "2026-12-12T09:08:00+07:00",
+     "card_id": "card-snap-prj01-20261201-002",
+     "text_before": "ตรวจคำผิด (รอบ 2)",
+     "text_after": "ตรวจคำผิด (รอบ 2)",
+     "confidence": 0.93,
+     "snapshot_id": "snap-prj01-20261213",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-13T09:05:00+07:00",
+     "recorded_at": "2026-12-13T09:08:00+07:00",
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo"
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
      "event_id": "evt-snap-prj01-20261214-001",
-     "type": "NEW",
+     "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj01-20261214-001",
-     "text_before": null,
+     "card_id": "card-snap-prj01-20261211-001",
+     "text_before": "เขียน test",
      "text_after": "เขียน test",
-     "confidence": 0.88,
+     "confidence": 0.9,
      "snapshot_id": "snap-prj01-20261214",
      "note_id": "note-01",
      "occurred_at": "2026-12-14T09:05:00+07:00",
@@ -1485,35 +1357,19 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj01-20261214-002",
-     "type": "REMOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj01-20261214-001",
-     "text_before": "เขียน test",
-     "text_after": "เขียน test",
-     "confidence": 0.89,
-     "snapshot_id": "snap-prj01-20261214",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-14T09:05:00+07:00",
-     "recorded_at": "2026-12-14T09:08:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo"
-    },
-    {
-     "event_id": "evt-snap-prj01-20261214-003",
      "type": "NEW",
      "status": "proposed",
-     "card_id": "card-snap-prj01-20261214-002",
+     "card_id": "card-snap-prj01-20261214-001",
      "text_before": null,
-     "text_after": "เขียน API",
-     "confidence": 0.55,
+     "text_after": "จัดรูปแบบเอกสาร",
+     "confidence": 0.66,
      "snapshot_id": "snap-prj01-20261214",
-     "note_id": "note-03",
+     "note_id": "note-02",
      "occurred_at": "2026-12-14T09:05:00+07:00",
      "recorded_at": "2026-12-14T09:08:00+07:00",
      "decision": {
@@ -1521,44 +1377,44 @@
      },
      "to_column_id": "col-todo",
      "match": {
-      "score": 0.55,
+      "score": 0.66,
       "cues": {
-       "text": 0.59,
-       "visual": 0.52,
+       "text": 0.7,
+       "visual": 0.63,
        "color": 1.0,
-       "position": 0.27
+       "position": 0.38
       },
       "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.48
+      "runner_up_score": 0.59
      }
     },
     {
-     "event_id": "evt-snap-prj01-20261214-004",
+     "event_id": "evt-snap-prj01-20261214-003",
      "type": "MOVED",
      "status": "proposed",
-     "card_id": "card-snap-prj01-20261214-002",
-     "text_before": "เขียน API",
-     "text_after": "เขียน API",
-     "confidence": 0.64,
+     "card_id": "card-snap-prj01-20261201-007",
+     "text_before": "รายงานบทที่ 2",
+     "text_after": "รายงานบทที่ 2",
+     "confidence": 0.57,
      "snapshot_id": "snap-prj01-20261214",
-     "note_id": "note-04",
+     "note_id": "note-03",
      "occurred_at": "2026-12-14T09:05:00+07:00",
      "recorded_at": "2026-12-14T09:08:00+07:00",
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done",
      "match": {
-      "score": 0.64,
+      "score": 0.57,
       "cues": {
-       "text": 0.68,
-       "visual": 0.61,
+       "text": 0.61,
+       "visual": 0.54,
        "color": 1.0,
-       "position": 0.36
+       "position": 0.29
       },
       "runner_up_card_id": "card-snap-prj01-20261201-001",
-      "runner_up_score": 0.57
+      "runner_up_score": 0.5
      }
     }
    ],
@@ -1567,14 +1423,14 @@
     "days_since_snapshot": 1,
     "last_movement_date": "2026-12-14",
     "days_since_movement": 1,
-    "last_column_move_date": "2026-12-12",
+    "last_column_move_date": "2026-12-14",
     "pending_review_count": 2,
-    "wip": 1,
-    "active_cards": 15,
+    "wip": 2,
+    "active_cards": 17,
     "cards_by_column": {
-     "col-todo": 0,
-     "col-doing": 1,
-     "col-done": 14
+     "col-todo": 4,
+     "col-doing": 2,
+     "col-done": 11
     },
     "health": "green"
    }
@@ -1616,11 +1472,11 @@
     "cards": [
      {
       "card_id": "card-snap-prj02-20261201-001",
-      "column_id": "col-done",
+      "column_id": "col-todo",
       "text": "ตั้งค่า server",
       "color": "yellow",
       "bbox": {
-       "x": 0.7,
+       "x": 0.04,
        "y": 0.12,
        "w": 0.26,
        "h": 0.09
@@ -1639,7 +1495,7 @@
       "color": "blue",
       "bbox": {
        "x": 0.7,
-       "y": 0.23,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -1652,12 +1508,12 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-003",
-      "column_id": "col-doing",
+      "column_id": "col-done",
       "text": "ออกแบบ DB",
       "color": "pink",
       "bbox": {
-       "x": 0.37,
-       "y": 0.12,
+       "x": 0.7,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
@@ -1688,30 +1544,30 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-005",
-      "column_id": "col-done",
-      "text": "เขียน unit test",
+      "column_id": "col-todo",
+      "text": "เขียน unit test (รอบ 2)",
       "color": "pink",
       "bbox": {
-       "x": 0.7,
-       "y": 0.45,
+       "x": 0.04,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261201-005.npy"
+       "uri": "embeddings/snap-prj02-20261207/card-snap-prj02-20261201-005.npy"
       },
-      "state": "active",
-      "last_seen_snapshot_id": "snap-prj02-20261211",
-      "last_seen_at": "2026-12-11T09:03:00+07:00"
+      "state": "removed",
+      "last_seen_snapshot_id": "snap-prj02-20261207",
+      "last_seen_at": "2026-12-07T09:03:00+07:00"
      },
      {
       "card_id": "card-snap-prj02-20261201-006",
-      "column_id": "col-done",
+      "column_id": "col-doing",
       "text": "รายงานบทที่ 1",
       "color": "pink",
       "bbox": {
-       "x": 0.7,
-       "y": 0.56,
+       "x": 0.37,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -1724,12 +1580,12 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-007",
-      "column_id": "col-todo",
+      "column_id": "col-done",
       "text": "วาด ER",
       "color": "pink",
       "bbox": {
-       "x": 0.04,
-       "y": 0.12,
+       "x": 0.7,
+       "y": 0.45,
        "w": 0.26,
        "h": 0.09
       },
@@ -1741,28 +1597,10 @@
       "last_seen_at": "2026-12-11T09:03:00+07:00"
      },
      {
-      "card_id": "card-snap-prj02-20261210-001",
+      "card_id": "card-snap-prj02-20261207-001",
       "column_id": "col-todo",
-      "text": "เขียน README (เพิ่มรายละเอียด)",
+      "text": "เขียน README",
       "color": "pink",
-      "bbox": {
-       "x": 0.04,
-       "y": 0.23,
-       "w": 0.26,
-       "h": 0.09
-      },
-      "embedding": {
-       "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261210-001.npy"
-      },
-      "state": "active",
-      "last_seen_snapshot_id": "snap-prj02-20261211",
-      "last_seen_at": "2026-12-11T09:03:00+07:00"
-     },
-     {
-      "card_id": "card-snap-prj02-20261211-001",
-      "column_id": "col-todo",
-      "text": "เขียน test",
-      "color": "yellow",
       "bbox": {
        "x": 0.04,
        "y": 0.34,
@@ -1770,11 +1608,47 @@
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261211-001.npy"
+       "uri": "embeddings/snap-prj02-20261211/card-snap-prj02-20261207-001.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj02-20261211",
       "last_seen_at": "2026-12-11T09:03:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj02-20261208-001",
+      "column_id": "col-todo",
+      "text": "เขียน test",
+      "color": "blue",
+      "bbox": {
+       "x": 0.04,
+       "y": 0.45,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj02-20261204/card-snap-prj02-20261208-001.npy"
+      },
+      "state": "removed",
+      "last_seen_snapshot_id": "snap-prj02-20261204",
+      "last_seen_at": "2026-12-04T09:03:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj02-20261210-001",
+      "column_id": "col-todo",
+      "text": "ติดต่ออาจารย์ที่ปรึกษา",
+      "color": "yellow",
+      "bbox": {
+       "x": 0.04,
+       "y": 0.56,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj02-20261209/card-snap-prj02-20261210-001.npy"
+      },
+      "state": "removed",
+      "last_seen_snapshot_id": "snap-prj02-20261209",
+      "last_seen_at": "2026-12-09T09:03:00+07:00"
      }
     ]
    },
@@ -1966,137 +1840,15 @@
     {
      "event_id": "evt-snap-prj02-20261203-002",
      "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj02-20261201-006",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.6,
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-003",
+     "text_before": "ออกแบบ DB",
+     "text_after": "ออกแบบ DB",
+     "confidence": 0.85,
      "snapshot_id": "snap-prj02-20261203",
      "note_id": "note-02",
      "occurred_at": "2026-12-03T09:03:00+07:00",
      "recorded_at": "2026-12-03T09:06:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj02-20261201-001",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj02-20261203-002-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj02-20261201-006",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj02-20261203",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-03T09:03:00+07:00",
-     "recorded_at": "2026-12-03T09:43:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-03T18:30:00+07:00"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj02-20261201-001",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj02-20261203-002"
-    },
-    {
-     "event_id": "evt-snap-prj02-20261203-003",
-     "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj02-20261201-004",
-     "text_before": "ทำหน้า admin",
-     "text_after": "ทำหน้า admin",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj02-20261203",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-03T09:03:00+07:00",
-     "recorded_at": "2026-12-03T09:06:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj02-20261201-001",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj02-20261203-003-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj02-20261201-004",
-     "text_before": "ทำหน้า admin",
-     "text_after": "ทำหน้า admin",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj02-20261203",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-03T09:03:00+07:00",
-     "recorded_at": "2026-12-03T09:43:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-03T18:30:00+07:00"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj02-20261201-001",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj02-20261203-003"
-    },
-    {
-     "event_id": "evt-snap-prj02-20261204-001",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj02-20261201-005",
-     "text_before": "เขียน unit test",
-     "text_after": "เขียน unit test",
-     "confidence": 0.83,
-     "snapshot_id": "snap-prj02-20261204",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-04T09:03:00+07:00",
-     "recorded_at": "2026-12-04T09:06:00+07:00",
      "decision": {
       "source": "auto"
      },
@@ -2104,12 +1856,48 @@
      "to_column_id": "col-doing"
     },
     {
+     "event_id": "evt-snap-prj02-20261203-003",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-004",
+     "text_before": "ทำหน้า admin",
+     "text_after": "ทำหน้า admin",
+     "confidence": 0.85,
+     "snapshot_id": "snap-prj02-20261203",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-03T09:03:00+07:00",
+     "recorded_at": "2026-12-03T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj02-20261204-001",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-004",
+     "text_before": "ทำหน้า admin",
+     "text_after": "ทำหน้า admin",
+     "confidence": 0.95,
+     "snapshot_id": "snap-prj02-20261204",
+     "note_id": "note-01",
+     "occurred_at": "2026-12-04T09:03:00+07:00",
+     "recorded_at": "2026-12-04T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
      "event_id": "evt-snap-prj02-20261207-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj02-20261201-005",
-     "text_before": "เขียน unit test",
-     "text_after": "เขียน unit test",
+     "card_id": "card-snap-prj02-20261201-002",
+     "text_before": "เก็บแบบสอบถาม",
+     "text_after": "เก็บแบบสอบถาม",
      "confidence": 0.92,
      "snapshot_id": "snap-prj02-20261207",
      "note_id": "note-01",
@@ -2122,78 +1910,35 @@
      "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj02-20261208-001",
+     "event_id": "evt-snap-prj02-20261207-002",
      "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj02-20261201-006",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj02-20261208",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-08T09:03:00+07:00",
-     "recorded_at": "2026-12-08T09:06:00+07:00",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-003",
+     "text_before": "ออกแบบ DB",
+     "text_after": "ออกแบบ DB",
+     "confidence": 0.89,
+     "snapshot_id": "snap-prj02-20261207",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-07T09:03:00+07:00",
+     "recorded_at": "2026-12-07T09:06:00+07:00",
      "decision": {
       "source": "auto"
      },
      "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj02-20261201-001",
-      "runner_up_score": 0.53
-     }
+     "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj02-20261208-001-r",
+     "event_id": "evt-snap-prj02-20261207-003",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj02-20261201-006",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj02-20261208",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-08T09:03:00+07:00",
-     "recorded_at": "2026-12-08T09:43:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-08T18:30:00+07:00"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj02-20261201-001",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj02-20261208-001"
-    },
-    {
-     "event_id": "evt-snap-prj02-20261208-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj02-20261201-001",
-     "text_before": "ตั้งค่า server",
-     "text_after": "ตั้งค่า server",
-     "confidence": 0.96,
-     "snapshot_id": "snap-prj02-20261208",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-08T09:03:00+07:00",
-     "recorded_at": "2026-12-08T09:06:00+07:00",
+     "card_id": "card-snap-prj02-20261201-007",
+     "text_before": "วาด ER",
+     "text_after": "วาด ER",
+     "confidence": 0.88,
+     "snapshot_id": "snap-prj02-20261207",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-07T09:03:00+07:00",
+     "recorded_at": "2026-12-07T09:06:00+07:00",
      "decision": {
       "source": "auto"
      },
@@ -2201,15 +1946,49 @@
      "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj02-20261208-003",
+     "event_id": "evt-snap-prj02-20261207-004",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261207-001",
+     "text_before": null,
+     "text_after": "เขียน README",
+     "confidence": 0.85,
+     "snapshot_id": "snap-prj02-20261207",
+     "note_id": "note-04",
+     "occurred_at": "2026-12-07T09:03:00+07:00",
+     "recorded_at": "2026-12-07T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj02-20261207-005",
+     "type": "REMOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-001",
+     "text_before": "ตั้งค่า server",
+     "text_after": "ตั้งค่า server",
+     "confidence": 0.88,
+     "snapshot_id": "snap-prj02-20261207",
+     "note_id": "note-05",
+     "occurred_at": "2026-12-07T09:03:00+07:00",
+     "recorded_at": "2026-12-07T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj02-20261208-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj02-20261201-002",
-     "text_before": "เก็บแบบสอบถาม",
-     "text_after": "เก็บแบบสอบถาม",
-     "confidence": 0.84,
+     "card_id": "card-snap-prj02-20261201-007",
+     "text_before": "วาด ER",
+     "text_after": "วาด ER",
+     "confidence": 0.9,
      "snapshot_id": "snap-prj02-20261208",
-     "note_id": "note-03",
+     "note_id": "note-01",
      "occurred_at": "2026-12-08T09:03:00+07:00",
      "recorded_at": "2026-12-08T09:06:00+07:00",
      "decision": {
@@ -2219,13 +1998,63 @@
      "to_column_id": "col-done"
     },
     {
+     "event_id": "evt-snap-prj02-20261208-002",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261208-001",
+     "text_before": null,
+     "text_after": "เขียน test",
+     "confidence": 0.95,
+     "snapshot_id": "snap-prj02-20261208",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-08T09:03:00+07:00",
+     "recorded_at": "2026-12-08T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj02-20261208-003",
+     "type": "EDITED",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-005",
+     "text_before": "เขียน unit test",
+     "text_after": "เขียน unit test (รอบ 2)",
+     "confidence": 0.93,
+     "snapshot_id": "snap-prj02-20261208",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-08T09:03:00+07:00",
+     "recorded_at": "2026-12-08T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     }
+    },
+    {
+     "event_id": "evt-snap-prj02-20261208-004",
+     "type": "REMOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261208-001",
+     "text_before": "เขียน test",
+     "text_after": "เขียน test",
+     "confidence": 0.9,
+     "snapshot_id": "snap-prj02-20261208",
+     "note_id": "note-04",
+     "occurred_at": "2026-12-08T09:03:00+07:00",
+     "recorded_at": "2026-12-08T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo"
+    },
+    {
      "event_id": "evt-snap-prj02-20261209-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj02-20261201-001",
-     "text_before": "ตั้งค่า server",
-     "text_after": "ตั้งค่า server",
-     "confidence": 0.9,
+     "card_id": "card-snap-prj02-20261201-006",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.97,
      "snapshot_id": "snap-prj02-20261209",
      "note_id": "note-01",
      "occurred_at": "2026-12-09T09:03:00+07:00",
@@ -2233,55 +2062,36 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj02-20261210-001",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj02-20261201-004",
-     "text_before": "ทำหน้า admin",
-     "text_after": "ทำหน้า admin",
-     "confidence": 0.97,
-     "snapshot_id": "snap-prj02-20261210",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-10T09:03:00+07:00",
-     "recorded_at": "2026-12-10T09:06:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj02-20261210-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj02-20261201-003",
-     "text_before": "ออกแบบ DB",
-     "text_after": "ออกแบบ DB",
-     "confidence": 0.87,
-     "snapshot_id": "snap-prj02-20261210",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-10T09:03:00+07:00",
-     "recorded_at": "2026-12-10T09:06:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
      "from_column_id": "col-todo",
      "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj02-20261210-003",
+     "event_id": "evt-snap-prj02-20261209-002",
+     "type": "REMOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-005",
+     "text_before": "เขียน unit test (รอบ 2)",
+     "text_after": "เขียน unit test (รอบ 2)",
+     "confidence": 0.91,
+     "snapshot_id": "snap-prj02-20261209",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-09T09:03:00+07:00",
+     "recorded_at": "2026-12-09T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj02-20261210-001",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj02-20261210-001",
      "text_before": null,
-     "text_after": "เขียน README",
-     "confidence": 0.85,
+     "text_after": "ติดต่ออาจารย์ที่ปรึกษา",
+     "confidence": 0.94,
      "snapshot_id": "snap-prj02-20261210",
-     "note_id": "note-03",
+     "note_id": "note-01",
      "occurred_at": "2026-12-10T09:03:00+07:00",
      "recorded_at": "2026-12-10T09:06:00+07:00",
      "decision": {
@@ -2290,31 +2100,32 @@
      "to_column_id": "col-todo"
     },
     {
-     "event_id": "evt-snap-prj02-20261210-004",
-     "type": "EDITED",
+     "event_id": "evt-snap-prj02-20261211-001",
+     "type": "REMOVED",
      "status": "applied",
      "card_id": "card-snap-prj02-20261210-001",
-     "text_before": "เขียน README",
-     "text_after": "เขียน README (เพิ่มรายละเอียด)",
-     "confidence": 0.85,
-     "snapshot_id": "snap-prj02-20261210",
-     "note_id": "note-04",
-     "occurred_at": "2026-12-10T09:03:00+07:00",
-     "recorded_at": "2026-12-10T09:06:00+07:00",
-     "decision": {
-      "source": "auto"
-     }
-    },
-    {
-     "event_id": "evt-snap-prj02-20261211-001",
-     "type": "NEW",
-     "status": "applied",
-     "card_id": "card-snap-prj02-20261211-001",
-     "text_before": null,
-     "text_after": "เขียน test",
+     "text_before": "ติดต่ออาจารย์ที่ปรึกษา",
+     "text_after": "ติดต่ออาจารย์ที่ปรึกษา",
      "confidence": 0.91,
      "snapshot_id": "snap-prj02-20261211",
      "note_id": "note-01",
+     "occurred_at": "2026-12-11T09:03:00+07:00",
+     "recorded_at": "2026-12-11T09:06:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj02-20261211-002",
+     "type": "RESTORED",
+     "status": "applied",
+     "card_id": "card-snap-prj02-20261201-001",
+     "text_before": "ตั้งค่า server",
+     "text_after": "ตั้งค่า server",
+     "confidence": 0.88,
+     "snapshot_id": "snap-prj02-20261211",
+     "note_id": "note-02",
      "occurred_at": "2026-12-11T09:03:00+07:00",
      "recorded_at": "2026-12-11T09:06:00+07:00",
      "decision": {
@@ -2328,14 +2139,14 @@
     "days_since_snapshot": 4,
     "last_movement_date": "2026-12-11",
     "days_since_movement": 4,
-    "last_column_move_date": "2026-12-10",
+    "last_column_move_date": "2026-12-09",
     "pending_review_count": 0,
     "wip": 1,
-    "active_cards": 9,
+    "active_cards": 7,
     "cards_by_column": {
-     "col-todo": 3,
+     "col-todo": 2,
      "col-doing": 1,
-     "col-done": 5
+     "col-done": 4
     },
     "health": "yellow"
    }
@@ -2395,12 +2206,12 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-002",
-      "column_id": "col-done",
+      "column_id": "col-doing",
       "text": "ทำ logo",
       "color": "pink",
       "bbox": {
-       "x": 0.7,
-       "y": 0.23,
+       "x": 0.37,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -2413,12 +2224,12 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-003",
-      "column_id": "col-done",
+      "column_id": "col-doing",
       "text": "เขียนคู่มือผู้ใช้",
       "color": "blue",
       "bbox": {
-       "x": 0.7,
-       "y": 0.34,
+       "x": 0.37,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
@@ -2431,12 +2242,12 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-004",
-      "column_id": "col-todo",
+      "column_id": "col-doing",
       "text": "ติดต่ออาจารย์ที่ปรึกษา",
       "color": "yellow",
       "bbox": {
-       "x": 0.04,
-       "y": 0.12,
+       "x": 0.37,
+       "y": 0.34,
        "w": 0.26,
        "h": 0.09
       },
@@ -2454,7 +2265,7 @@
       "color": "pink",
       "bbox": {
        "x": 0.04,
-       "y": 0.23,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -2472,7 +2283,7 @@
       "color": "yellow",
       "bbox": {
        "x": 0.04,
-       "y": 0.34,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
@@ -2485,12 +2296,12 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-007",
-      "column_id": "col-doing",
+      "column_id": "col-todo",
       "text": "นัดสัมภาษณ์ผู้ใช้",
       "color": "pink",
       "bbox": {
-       "x": 0.37,
-       "y": 0.12,
+       "x": 0.04,
+       "y": 0.34,
        "w": 0.26,
        "h": 0.09
       },
@@ -2674,31 +2485,13 @@
      "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj03-20261204-001",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj03-20261201-003",
-     "text_before": "เขียนคู่มือผู้ใช้",
-     "text_after": "เขียนคู่มือผู้ใช้",
-     "confidence": 0.86,
-     "snapshot_id": "snap-prj03-20261204",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-04T09:07:00+07:00",
-     "recorded_at": "2026-12-04T09:10:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
      "event_id": "evt-snap-prj03-20261205-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj03-20261201-002",
-     "text_before": "ทำ logo",
-     "text_after": "ทำ logo",
-     "confidence": 0.86,
+     "card_id": "card-snap-prj03-20261201-001",
+     "text_before": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
+     "text_after": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
+     "confidence": 0.97,
      "snapshot_id": "snap-prj03-20261205",
      "note_id": "note-01",
      "occurred_at": "2026-12-05T09:07:00+07:00",
@@ -2708,76 +2501,15 @@
      },
      "from_column_id": "col-doing",
      "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj03-20261205-002",
-     "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj03-20261201-001",
-     "text_before": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
-     "text_after": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj03-20261205",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-05T09:07:00+07:00",
-     "recorded_at": "2026-12-05T09:10:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj03-20261201-002",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj03-20261205-002-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj03-20261201-001",
-     "text_before": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
-     "text_after": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj03-20261205",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-05T09:07:00+07:00",
-     "recorded_at": "2026-12-05T09:47:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-05T18:30:00+07:00"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj03-20261201-002",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj03-20261205-002"
     },
     {
      "event_id": "evt-snap-prj03-20261206-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj03-20261201-007",
-     "text_before": "นัดสัมภาษณ์ผู้ใช้",
-     "text_after": "นัดสัมภาษณ์ผู้ใช้",
-     "confidence": 0.92,
+     "card_id": "card-snap-prj03-20261201-004",
+     "text_before": "ติดต่ออาจารย์ที่ปรึกษา",
+     "text_after": "ติดต่ออาจารย์ที่ปรึกษา",
+     "confidence": 0.94,
      "snapshot_id": "snap-prj03-20261206",
      "note_id": "note-01",
      "occurred_at": "2026-12-06T09:07:00+07:00",
@@ -2796,12 +2528,12 @@
     "days_since_movement": 9,
     "last_column_move_date": "2026-12-06",
     "pending_review_count": 0,
-    "wip": 1,
+    "wip": 3,
     "active_cards": 7,
     "cards_by_column": {
      "col-todo": 3,
-     "col-doing": 1,
-     "col-done": 3
+     "col-doing": 3,
+     "col-done": 1
     },
     "health": "red"
    }
@@ -2897,12 +2629,12 @@
      },
      {
       "card_id": "card-snap-prj04-20261201-004",
-      "column_id": "col-done",
-      "text": "ทำ landing page (รอบ 2)",
+      "column_id": "col-doing",
+      "text": "ทำ landing page",
       "color": "pink",
       "bbox": {
-       "x": 0.7,
-       "y": 0.45,
+       "x": 0.37,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -2916,11 +2648,11 @@
      {
       "card_id": "card-snap-prj04-20261201-005",
       "column_id": "col-done",
-      "text": "วาด ER (เพิ่มรายละเอียด)",
+      "text": "วาด ER",
       "color": "blue",
       "bbox": {
        "x": 0.7,
-       "y": 0.56,
+       "y": 0.45,
        "w": 0.26,
        "h": 0.09
       },
@@ -2938,7 +2670,7 @@
       "color": "pink",
       "bbox": {
        "x": 0.7,
-       "y": 0.67,
+       "y": 0.56,
        "w": 0.26,
        "h": 0.09
       },
@@ -2950,10 +2682,28 @@
       "last_seen_at": "2026-12-14T09:02:00+07:00"
      },
      {
-      "card_id": "card-snap-prj04-20261209-001",
-      "column_id": "col-todo",
+      "card_id": "card-snap-prj04-20261201-007",
+      "column_id": "col-done",
       "text": "รีวิวโค้ด",
       "color": "yellow",
+      "bbox": {
+       "x": 0.7,
+       "y": 0.67,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261201-007.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj04-20261214",
+      "last_seen_at": "2026-12-14T09:02:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj04-20261203-001",
+      "column_id": "col-todo",
+      "text": "ติดต่ออาจารย์ที่ปรึกษา",
+      "color": "blue",
       "bbox": {
        "x": 0.04,
        "y": 0.12,
@@ -2961,7 +2711,43 @@
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261209-001.npy"
+       "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261203-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj04-20261214",
+      "last_seen_at": "2026-12-14T09:02:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj04-20261206-001",
+      "column_id": "col-done",
+      "text": "ออกแบบ poster",
+      "color": "blue",
+      "bbox": {
+       "x": 0.7,
+       "y": 0.78,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261206-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj04-20261214",
+      "last_seen_at": "2026-12-14T09:02:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj04-20261208-001",
+      "column_id": "col-doing",
+      "text": "ออกแบบ DB",
+      "color": "yellow",
+      "bbox": {
+       "x": 0.37,
+       "y": 0.23,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj04-20261214/card-snap-prj04-20261208-001.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj04-20261214",
@@ -3145,12 +2931,29 @@
      "to_column_id": "col-todo"
     },
     {
+     "event_id": "evt-snap-prj04-20261201-007",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261201-007",
+     "text_before": null,
+     "text_after": "รีวิวโค้ด",
+     "confidence": 0.9,
+     "snapshot_id": "snap-prj04-20261201",
+     "note_id": "note-07",
+     "occurred_at": "2026-12-01T09:02:00+07:00",
+     "recorded_at": "2026-12-01T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
      "event_id": "evt-snap-prj04-20261202-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-002",
-     "text_before": "สรุปผลทดลอง",
-     "text_after": "สรุปผลทดลอง",
+     "card_id": "card-snap-prj04-20261201-006",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
      "confidence": 0.94,
      "snapshot_id": "snap-prj04-20261202",
      "note_id": "note-01",
@@ -3163,31 +2966,13 @@
      "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj04-20261202-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj04-20261201-003",
-     "text_before": "จัดรูปแบบเอกสาร",
-     "text_after": "จัดรูปแบบเอกสาร",
-     "confidence": 0.93,
-     "snapshot_id": "snap-prj04-20261202",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-02T09:02:00+07:00",
-     "recorded_at": "2026-12-02T09:05:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
      "event_id": "evt-snap-prj04-20261203-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-003",
-     "text_before": "จัดรูปแบบเอกสาร",
-     "text_after": "จัดรูปแบบเอกสาร",
-     "confidence": 0.93,
+     "card_id": "card-snap-prj04-20261201-006",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.91,
      "snapshot_id": "snap-prj04-20261203",
      "note_id": "note-01",
      "occurred_at": "2026-12-03T09:02:00+07:00",
@@ -3200,12 +2985,12 @@
     },
     {
      "event_id": "evt-snap-prj04-20261203-002",
-     "type": "MOVED",
+     "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-006",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.86,
+     "card_id": "card-snap-prj04-20261203-001",
+     "text_before": null,
+     "text_after": "ติดต่ออาจารย์ที่ปรึกษา",
+     "confidence": 0.97,
      "snapshot_id": "snap-prj04-20261203",
      "note_id": "note-02",
      "occurred_at": "2026-12-03T09:02:00+07:00",
@@ -3213,73 +2998,18 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj04-20261203-003",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj04-20261201-004",
-     "text_before": "ทำ landing page",
-     "text_after": "ทำ landing page",
-     "confidence": 0.92,
-     "snapshot_id": "snap-prj04-20261203",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-03T09:02:00+07:00",
-     "recorded_at": "2026-12-03T09:05:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj04-20261204-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-004",
-     "text_before": "ทำ landing page",
-     "text_after": "ทำ landing page",
-     "confidence": 0.92,
-     "snapshot_id": "snap-prj04-20261204",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-04T09:02:00+07:00",
-     "recorded_at": "2026-12-04T09:05:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj04-20261204-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj04-20261201-006",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.83,
-     "snapshot_id": "snap-prj04-20261204",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-04T09:02:00+07:00",
-     "recorded_at": "2026-12-04T09:05:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj04-20261204-003",
-     "type": "MOVED",
-     "status": "applied",
      "card_id": "card-snap-prj04-20261201-005",
      "text_before": "วาด ER",
      "text_after": "วาด ER",
-     "confidence": 0.92,
+     "confidence": 0.94,
      "snapshot_id": "snap-prj04-20261204",
-     "note_id": "note-03",
+     "note_id": "note-01",
      "occurred_at": "2026-12-04T09:02:00+07:00",
      "recorded_at": "2026-12-04T09:05:00+07:00",
      "decision": {
@@ -3289,22 +3019,40 @@
      "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj04-20261205-001",
+     "event_id": "evt-snap-prj04-20261204-002",
      "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj04-20261201-005",
-     "text_before": "วาด ER",
-     "text_after": "วาด ER",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj04-20261205",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-05T09:02:00+07:00",
-     "recorded_at": "2026-12-05T09:05:00+07:00",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261201-007",
+     "text_before": "รีวิวโค้ด",
+     "text_after": "รีวิวโค้ด",
+     "confidence": 0.97,
+     "snapshot_id": "snap-prj04-20261204",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-04T09:02:00+07:00",
+     "recorded_at": "2026-12-04T09:05:00+07:00",
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261204-003",
+     "type": "MOVED",
+     "status": "proposed",
+     "card_id": "card-snap-prj04-20261201-002",
+     "text_before": "สรุปผลทดลอง",
+     "text_after": "สรุปผลทดลอง",
+     "confidence": 0.6,
+     "snapshot_id": "snap-prj04-20261204",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-04T09:02:00+07:00",
+     "recorded_at": "2026-12-04T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -3318,24 +3066,24 @@
      }
     },
     {
-     "event_id": "evt-snap-prj04-20261205-001-r",
+     "event_id": "evt-snap-prj04-20261204-003-r",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-005",
-     "text_before": "วาด ER",
-     "text_after": "วาด ER",
+     "card_id": "card-snap-prj04-20261201-002",
+     "text_before": "สรุปผลทดลอง",
+     "text_after": "สรุปผลทดลอง",
      "confidence": 0.6,
-     "snapshot_id": "snap-prj04-20261205",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-05T09:02:00+07:00",
-     "recorded_at": "2026-12-05T09:42:00+07:00",
+     "snapshot_id": "snap-prj04-20261204",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-04T09:02:00+07:00",
+     "recorded_at": "2026-12-04T09:42:00+07:00",
      "decision": {
       "source": "human_confirmed",
       "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-05T18:30:00+07:00"
+      "reviewed_at": "2026-12-04T18:30:00+07:00"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -3347,36 +3095,18 @@
       "runner_up_card_id": "card-snap-prj04-20261201-001",
       "runner_up_score": 0.53
      },
-     "supersedes": "evt-snap-prj04-20261205-001"
+     "supersedes": "evt-snap-prj04-20261204-003"
     },
     {
-     "event_id": "evt-snap-prj04-20261205-002",
+     "event_id": "evt-snap-prj04-20261205-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-001",
-     "text_before": "ทำหน้า profile",
-     "text_after": "ทำหน้า profile",
-     "confidence": 0.92,
+     "card_id": "card-snap-prj04-20261201-007",
+     "text_before": "รีวิวโค้ด",
+     "text_after": "รีวิวโค้ด",
+     "confidence": 0.88,
      "snapshot_id": "snap-prj04-20261205",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-05T09:02:00+07:00",
-     "recorded_at": "2026-12-05T09:05:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj04-20261205-003",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj04-20261201-002",
-     "text_before": "สรุปผลทดลอง",
-     "text_after": "สรุปผลทดลอง",
-     "confidence": 0.95,
-     "snapshot_id": "snap-prj04-20261205",
-     "note_id": "note-03",
+     "note_id": "note-01",
      "occurred_at": "2026-12-05T09:02:00+07:00",
      "recorded_at": "2026-12-05T09:05:00+07:00",
      "decision": {
@@ -3387,44 +3117,233 @@
     },
     {
      "event_id": "evt-snap-prj04-20261206-001",
-     "type": "EDITED",
+     "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-005",
-     "text_before": "วาด ER",
-     "text_after": "วาด ER (เพิ่มรายละเอียด)",
-     "confidence": 0.89,
+     "card_id": "card-snap-prj04-20261201-004",
+     "text_before": "ทำ landing page",
+     "text_after": "ทำ landing page",
+     "confidence": 0.92,
      "snapshot_id": "snap-prj04-20261206",
      "note_id": "note-01",
      "occurred_at": "2026-12-06T09:02:00+07:00",
      "recorded_at": "2026-12-06T09:05:00+07:00",
      "decision": {
       "source": "auto"
-     }
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261206-002",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261201-001",
+     "text_before": "ทำหน้า profile",
+     "text_after": "ทำหน้า profile",
+     "confidence": 0.94,
+     "snapshot_id": "snap-prj04-20261206",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-06T09:02:00+07:00",
+     "recorded_at": "2026-12-06T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261206-003",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261201-002",
+     "text_before": "สรุปผลทดลอง",
+     "text_after": "สรุปผลทดลอง",
+     "confidence": 0.95,
+     "snapshot_id": "snap-prj04-20261206",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-06T09:02:00+07:00",
+     "recorded_at": "2026-12-06T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261206-004",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261206-001",
+     "text_before": null,
+     "text_after": "ออกแบบ poster",
+     "confidence": 0.93,
+     "snapshot_id": "snap-prj04-20261206",
+     "note_id": "note-04",
+     "occurred_at": "2026-12-06T09:02:00+07:00",
+     "recorded_at": "2026-12-06T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj04-20261207-001",
-     "type": "EDITED",
+     "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261201-004",
-     "text_before": "ทำ landing page",
-     "text_after": "ทำ landing page (รอบ 2)",
-     "confidence": 0.9,
+     "card_id": "card-snap-prj04-20261201-003",
+     "text_before": "จัดรูปแบบเอกสาร",
+     "text_after": "จัดรูปแบบเอกสาร",
+     "confidence": 0.88,
      "snapshot_id": "snap-prj04-20261207",
      "note_id": "note-01",
      "occurred_at": "2026-12-07T09:02:00+07:00",
      "recorded_at": "2026-12-07T09:05:00+07:00",
      "decision": {
       "source": "auto"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261207-002",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261201-005",
+     "text_before": "วาด ER",
+     "text_after": "วาด ER",
+     "confidence": 0.97,
+     "snapshot_id": "snap-prj04-20261207",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-07T09:02:00+07:00",
+     "recorded_at": "2026-12-07T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261207-003",
+     "type": "MOVED",
+     "status": "proposed",
+     "card_id": "card-snap-prj04-20261206-001",
+     "text_before": "ออกแบบ poster",
+     "text_after": "ออกแบบ poster",
+     "confidence": 0.6,
+     "snapshot_id": "snap-prj04-20261207",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-07T09:02:00+07:00",
+     "recorded_at": "2026-12-07T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj04-20261201-001",
+      "runner_up_score": 0.53
      }
     },
     {
-     "event_id": "evt-snap-prj04-20261209-001",
+     "event_id": "evt-snap-prj04-20261207-003-r",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261206-001",
+     "text_before": "ออกแบบ poster",
+     "text_after": "ออกแบบ poster",
+     "confidence": 0.6,
+     "snapshot_id": "snap-prj04-20261207",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-07T09:02:00+07:00",
+     "recorded_at": "2026-12-07T09:42:00+07:00",
+     "decision": {
+      "source": "human_confirmed",
+      "reviewer": "admin@example.com",
+      "reviewed_at": "2026-12-07T18:30:00+07:00"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj04-20261201-001",
+      "runner_up_score": 0.53
+     },
+     "supersedes": "evt-snap-prj04-20261207-003"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261208-001",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261201-003",
+     "text_before": "จัดรูปแบบเอกสาร",
+     "text_after": "จัดรูปแบบเอกสาร",
+     "confidence": 0.84,
+     "snapshot_id": "snap-prj04-20261208",
+     "note_id": "note-01",
+     "occurred_at": "2026-12-08T09:02:00+07:00",
+     "recorded_at": "2026-12-08T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261208-002",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261206-001",
+     "text_before": "ออกแบบ poster",
+     "text_after": "ออกแบบ poster",
+     "confidence": 0.92,
+     "snapshot_id": "snap-prj04-20261208",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-08T09:02:00+07:00",
+     "recorded_at": "2026-12-08T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261208-003",
      "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj04-20261209-001",
+     "card_id": "card-snap-prj04-20261208-001",
      "text_before": null,
-     "text_after": "รีวิวโค้ด",
-     "confidence": 0.84,
+     "text_after": "ออกแบบ DB",
+     "confidence": 0.91,
+     "snapshot_id": "snap-prj04-20261208",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-08T09:02:00+07:00",
+     "recorded_at": "2026-12-08T09:05:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj04-20261209-001",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj04-20261208-001",
+     "text_before": "ออกแบบ DB",
+     "text_after": "ออกแบบ DB",
+     "confidence": 0.92,
      "snapshot_id": "snap-prj04-20261209",
      "note_id": "note-01",
      "occurred_at": "2026-12-09T09:02:00+07:00",
@@ -3432,7 +3351,8 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     }
    ],
    "summary": {
@@ -3440,14 +3360,14 @@
     "days_since_snapshot": 1,
     "last_movement_date": "2026-12-09",
     "days_since_movement": 6,
-    "last_column_move_date": "2026-12-05",
+    "last_column_move_date": "2026-12-09",
     "pending_review_count": 0,
-    "wip": 0,
-    "active_cards": 7,
+    "wip": 2,
+    "active_cards": 10,
     "cards_by_column": {
      "col-todo": 1,
-     "col-doing": 0,
-     "col-done": 6
+     "col-doing": 2,
+     "col-done": 7
     },
     "health": "red"
    }
@@ -3539,7 +3459,7 @@
      {
       "card_id": "card-snap-prj06-20261201-001",
       "column_id": "col-done",
-      "text": "ทดสอบ API (ฉบับแก้)",
+      "text": "ทดสอบ API",
       "color": "pink",
       "bbox": {
        "x": 0.7,
@@ -3592,12 +3512,12 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-004",
-      "column_id": "col-done",
+      "column_id": "col-doing",
       "text": "เก็บแบบสอบถาม",
       "color": "blue",
       "bbox": {
-       "x": 0.7,
-       "y": 0.34,
+       "x": 0.37,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -3615,7 +3535,7 @@
       "color": "yellow",
       "bbox": {
        "x": 0.7,
-       "y": 0.45,
+       "y": 0.34,
        "w": 0.26,
        "h": 0.09
       },
@@ -3628,12 +3548,12 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-006",
-      "column_id": "col-done",
+      "column_id": "col-doing",
       "text": "ออกแบบ poster",
       "color": "pink",
       "bbox": {
-       "x": 0.7,
-       "y": 0.56,
+       "x": 0.37,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
@@ -3646,12 +3566,12 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-007",
-      "column_id": "col-todo",
-      "text": "วิเคราะห์ข้อมูล (ฉบับแก้)",
+      "column_id": "col-doing",
+      "text": "วิเคราะห์ข้อมูล",
       "color": "pink",
       "bbox": {
-       "x": 0.04,
-       "y": 0.23,
+       "x": 0.37,
+       "y": 0.34,
        "w": 0.26,
        "h": 0.09
       },
@@ -3669,7 +3589,7 @@
       "color": "pink",
       "bbox": {
        "x": 0.37,
-       "y": 0.12,
+       "y": 0.45,
        "w": 0.26,
        "h": 0.09
       },
@@ -3682,12 +3602,12 @@
      },
      {
       "card_id": "card-snap-prj06-20261202-001",
-      "column_id": "col-done",
+      "column_id": "col-doing",
       "text": "สรุปความต้องการ",
-      "color": "yellow",
+      "color": "pink",
       "bbox": {
-       "x": 0.7,
-       "y": 0.67,
+       "x": 0.37,
+       "y": 0.56,
        "w": 0.26,
        "h": 0.09
       },
@@ -3699,18 +3619,72 @@
       "last_seen_at": "2026-12-14T09:09:00+07:00"
      },
      {
-      "card_id": "card-snap-prj06-20261210-001",
-      "column_id": "col-todo",
+      "card_id": "card-snap-prj06-20261203-001",
+      "column_id": "col-doing",
       "text": "ซ้อมพรีเซนต์",
       "color": "yellow",
       "bbox": {
-       "x": 0.04,
-       "y": 0.34,
+       "x": 0.37,
+       "y": 0.67,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261210-001.npy"
+       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261203-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj06-20261214",
+      "last_seen_at": "2026-12-14T09:09:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj06-20261204-001",
+      "column_id": "col-done",
+      "text": "รายงานบทที่ 1",
+      "color": "yellow",
+      "bbox": {
+       "x": 0.7,
+       "y": 0.45,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261204-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj06-20261214",
+      "last_seen_at": "2026-12-14T09:09:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj06-20261207-001",
+      "column_id": "col-doing",
+      "text": "ทำ dashboard (รอบ 2)",
+      "color": "blue",
+      "bbox": {
+       "x": 0.37,
+       "y": 0.78,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261207-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj06-20261214",
+      "last_seen_at": "2026-12-14T09:09:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj06-20261211-001",
+      "column_id": "col-todo",
+      "text": "สรุปผลทดลอง",
+      "color": "blue",
+      "bbox": {
+       "x": 0.04,
+       "y": 0.23,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261211-001.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj06-20261214",
@@ -3719,8 +3693,26 @@
      {
       "card_id": "card-snap-prj06-20261214-001",
       "column_id": "col-todo",
-      "text": "รายงานบทที่ 1",
-      "color": "blue",
+      "text": "ตั้งค่า server",
+      "color": "pink",
+      "bbox": {
+       "x": 0.04,
+       "y": 0.34,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261214-001.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj06-20261214",
+      "last_seen_at": "2026-12-14T09:09:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj06-20261214-002",
+      "column_id": "col-todo",
+      "text": "สรุปประชุมทีม",
+      "color": "yellow",
       "bbox": {
        "x": 0.04,
        "y": 0.45,
@@ -3728,7 +3720,7 @@
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261214-001.npy"
+       "uri": "embeddings/snap-prj06-20261214/card-snap-prj06-20261214-002.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj06-20261214",
@@ -3945,93 +3937,14 @@
     },
     {
      "event_id": "evt-snap-prj06-20261202-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj06-20261201-003",
-     "text_before": "เชื่อมต่อ payment",
-     "text_after": "เชื่อมต่อ payment",
-     "confidence": 0.95,
-     "snapshot_id": "snap-prj06-20261202",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-02T09:09:00+07:00",
-     "recorded_at": "2026-12-02T09:12:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj06-20261202-003",
-     "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj06-20261201-001",
-     "text_before": "ทดสอบ API",
-     "text_after": "ทดสอบ API",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj06-20261202",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-02T09:09:00+07:00",
-     "recorded_at": "2026-12-02T09:12:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj06-20261201-002",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj06-20261202-003-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj06-20261201-001",
-     "text_before": "ทดสอบ API",
-     "text_after": "ทดสอบ API",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj06-20261202",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-02T09:09:00+07:00",
-     "recorded_at": "2026-12-02T09:49:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-02T18:30:00+07:00"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj06-20261201-002",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj06-20261202-003"
-    },
-    {
-     "event_id": "evt-snap-prj06-20261202-004",
      "type": "NEW",
      "status": "applied",
      "card_id": "card-snap-prj06-20261202-001",
      "text_before": null,
      "text_after": "สรุปความต้องการ",
-     "confidence": 0.87,
+     "confidence": 0.82,
      "snapshot_id": "snap-prj06-20261202",
-     "note_id": "note-04",
+     "note_id": "note-02",
      "occurred_at": "2026-12-02T09:09:00+07:00",
      "recorded_at": "2026-12-02T09:12:00+07:00",
      "decision": {
@@ -4043,9 +3956,9 @@
      "event_id": "evt-snap-prj06-20261203-001",
      "type": "MOVED",
      "status": "proposed",
-     "card_id": "card-snap-prj06-20261201-004",
-     "text_before": "เก็บแบบสอบถาม",
-     "text_after": "เก็บแบบสอบถาม",
+     "card_id": "card-snap-prj06-20261201-008",
+     "text_before": "ตรวจคำผิด",
+     "text_after": "ตรวจคำผิด",
      "confidence": 0.6,
      "snapshot_id": "snap-prj06-20261203",
      "note_id": "note-01",
@@ -4072,9 +3985,9 @@
      "event_id": "evt-snap-prj06-20261203-001-r",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261201-004",
-     "text_before": "เก็บแบบสอบถาม",
-     "text_after": "เก็บแบบสอบถาม",
+     "card_id": "card-snap-prj06-20261201-008",
+     "text_before": "ตรวจคำผิด",
+     "text_after": "ตรวจคำผิด",
      "confidence": 0.6,
      "snapshot_id": "snap-prj06-20261203",
      "note_id": "note-01",
@@ -4163,28 +4076,29 @@
     },
     {
      "event_id": "evt-snap-prj06-20261203-003",
-     "type": "EDITED",
+     "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261201-007",
-     "text_before": "วิเคราะห์ข้อมูล",
-     "text_after": "วิเคราะห์ข้อมูล (ฉบับแก้)",
-     "confidence": 0.92,
+     "card_id": "card-snap-prj06-20261203-001",
+     "text_before": null,
+     "text_after": "ซ้อมพรีเซนต์",
+     "confidence": 0.93,
      "snapshot_id": "snap-prj06-20261203",
      "note_id": "note-03",
      "occurred_at": "2026-12-03T09:09:00+07:00",
      "recorded_at": "2026-12-03T09:12:00+07:00",
      "decision": {
       "source": "auto"
-     }
+     },
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj06-20261204-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261201-003",
-     "text_before": "เชื่อมต่อ payment",
-     "text_after": "เชื่อมต่อ payment",
-     "confidence": 0.88,
+     "card_id": "card-snap-prj06-20261202-001",
+     "text_before": "สรุปความต้องการ",
+     "text_after": "สรุปความต้องการ",
+     "confidence": 0.83,
      "snapshot_id": "snap-prj06-20261204",
      "note_id": "note-01",
      "occurred_at": "2026-12-04T09:09:00+07:00",
@@ -4192,17 +4106,17 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj06-20261204-002",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261201-006",
-     "text_before": "ออกแบบ poster",
-     "text_after": "ออกแบบ poster",
-     "confidence": 0.88,
+     "card_id": "card-snap-prj06-20261203-001",
+     "text_before": "ซ้อมพรีเซนต์",
+     "text_after": "ซ้อมพรีเซนต์",
+     "confidence": 0.9,
      "snapshot_id": "snap-prj06-20261204",
      "note_id": "note-02",
      "occurred_at": "2026-12-04T09:09:00+07:00",
@@ -4210,17 +4124,52 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj06-20261204-003",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261201-003",
+     "text_before": "เชื่อมต่อ payment",
+     "text_after": "เชื่อมต่อ payment",
+     "confidence": 0.93,
+     "snapshot_id": "snap-prj06-20261204",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-04T09:09:00+07:00",
+     "recorded_at": "2026-12-04T09:12:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj06-20261204-004",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261204-001",
+     "text_before": null,
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.83,
+     "snapshot_id": "snap-prj06-20261204",
+     "note_id": "note-04",
+     "occurred_at": "2026-12-04T09:09:00+07:00",
+     "recorded_at": "2026-12-04T09:12:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj06-20261207-001",
-     "type": "MOVED",
+     "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261201-001",
-     "text_before": "ทดสอบ API",
-     "text_after": "ทดสอบ API",
-     "confidence": 0.91,
+     "card_id": "card-snap-prj06-20261207-001",
+     "text_before": null,
+     "text_after": "ทำ dashboard",
+     "confidence": 0.97,
      "snapshot_id": "snap-prj06-20261207",
      "note_id": "note-01",
      "occurred_at": "2026-12-07T09:09:00+07:00",
@@ -4228,80 +4177,34 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj06-20261207-002",
+     "type": "EDITED",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261207-001",
+     "text_before": "ทำ dashboard",
+     "text_after": "ทำ dashboard (รอบ 2)",
+     "confidence": 0.91,
+     "snapshot_id": "snap-prj06-20261207",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-07T09:09:00+07:00",
+     "recorded_at": "2026-12-07T09:12:00+07:00",
+     "decision": {
+      "source": "auto"
+     }
     },
     {
      "event_id": "evt-snap-prj06-20261208-001",
      "type": "MOVED",
-     "status": "proposed",
-     "card_id": "card-snap-prj06-20261201-008",
-     "text_before": "ตรวจคำผิด",
-     "text_after": "ตรวจคำผิด",
-     "confidence": 0.6,
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261201-003",
+     "text_before": "เชื่อมต่อ payment",
+     "text_after": "เชื่อมต่อ payment",
+     "confidence": 0.87,
      "snapshot_id": "snap-prj06-20261208",
      "note_id": "note-01",
-     "occurred_at": "2026-12-08T09:09:00+07:00",
-     "recorded_at": "2026-12-08T09:12:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj06-20261201-001",
-      "runner_up_score": 0.53
-     }
-    },
-    {
-     "event_id": "evt-snap-prj06-20261208-001-r",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj06-20261201-008",
-     "text_before": "ตรวจคำผิด",
-     "text_after": "ตรวจคำผิด",
-     "confidence": 0.6,
-     "snapshot_id": "snap-prj06-20261208",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-08T09:09:00+07:00",
-     "recorded_at": "2026-12-08T09:49:00+07:00",
-     "decision": {
-      "source": "human_confirmed",
-      "reviewer": "admin@example.com",
-      "reviewed_at": "2026-12-08T18:30:00+07:00"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
-     "match": {
-      "score": 0.6,
-      "cues": {
-       "text": 0.64,
-       "visual": 0.57,
-       "color": 1.0,
-       "position": 0.32
-      },
-      "runner_up_card_id": "card-snap-prj06-20261201-001",
-      "runner_up_score": 0.53
-     },
-     "supersedes": "evt-snap-prj06-20261208-001"
-    },
-    {
-     "event_id": "evt-snap-prj06-20261208-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj06-20261201-004",
-     "text_before": "เก็บแบบสอบถาม",
-     "text_after": "เก็บแบบสอบถาม",
-     "confidence": 0.9,
-     "snapshot_id": "snap-prj06-20261208",
-     "note_id": "note-02",
      "occurred_at": "2026-12-08T09:09:00+07:00",
      "recorded_at": "2026-12-08T09:12:00+07:00",
      "decision": {
@@ -4309,32 +4212,15 @@
      },
      "from_column_id": "col-doing",
      "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj06-20261209-001",
-     "type": "REMOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj06-20261201-002",
-     "text_before": "รวบรวมข้อมูล",
-     "text_after": "รวบรวมข้อมูล",
-     "confidence": 0.94,
-     "snapshot_id": "snap-prj06-20261209",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-09T09:09:00+07:00",
-     "recorded_at": "2026-12-09T09:12:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj06-20261210-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261202-001",
-     "text_before": "สรุปความต้องการ",
-     "text_after": "สรุปความต้องการ",
-     "confidence": 0.95,
+     "card_id": "card-snap-prj06-20261207-001",
+     "text_before": "ทำ dashboard (รอบ 2)",
+     "text_after": "ทำ dashboard (รอบ 2)",
+     "confidence": 0.96,
      "snapshot_id": "snap-prj06-20261210",
      "note_id": "note-01",
      "occurred_at": "2026-12-10T09:09:00+07:00",
@@ -4347,12 +4233,12 @@
     },
     {
      "event_id": "evt-snap-prj06-20261210-002",
-     "type": "NEW",
-     "status": "applied",
-     "card_id": "card-snap-prj06-20261210-001",
-     "text_before": null,
-     "text_after": "ซ้อมพรีเซนต์",
-     "confidence": 0.93,
+     "type": "MOVED",
+     "status": "proposed",
+     "card_id": "card-snap-prj06-20261204-001",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.6,
      "snapshot_id": "snap-prj06-20261210",
      "note_id": "note-02",
      "occurred_at": "2026-12-10T09:09:00+07:00",
@@ -4360,16 +4246,60 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj06-20261201-001",
+      "runner_up_score": 0.53
+     }
+    },
+    {
+     "event_id": "evt-snap-prj06-20261210-002-r",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261204-001",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.6,
+     "snapshot_id": "snap-prj06-20261210",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-10T09:09:00+07:00",
+     "recorded_at": "2026-12-10T09:49:00+07:00",
+     "decision": {
+      "source": "human_confirmed",
+      "reviewer": "admin@example.com",
+      "reviewed_at": "2026-12-10T18:30:00+07:00"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj06-20261201-001",
+      "runner_up_score": 0.53
+     },
+     "supersedes": "evt-snap-prj06-20261210-002"
     },
     {
      "event_id": "evt-snap-prj06-20261211-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261202-001",
-     "text_before": "สรุปความต้องการ",
-     "text_after": "สรุปความต้องการ",
-     "confidence": 0.98,
+     "card_id": "card-snap-prj06-20261201-004",
+     "text_before": "เก็บแบบสอบถาม",
+     "text_after": "เก็บแบบสอบถาม",
+     "confidence": 0.95,
      "snapshot_id": "snap-prj06-20261211",
      "note_id": "note-01",
      "occurred_at": "2026-12-11T09:09:00+07:00",
@@ -4377,35 +4307,108 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj06-20261214-001",
-     "type": "EDITED",
+     "event_id": "evt-snap-prj06-20261211-002",
+     "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj06-20261201-001",
      "text_before": "ทดสอบ API",
-     "text_after": "ทดสอบ API (ฉบับแก้)",
-     "confidence": 0.91,
+     "text_after": "ทดสอบ API",
+     "confidence": 0.95,
+     "snapshot_id": "snap-prj06-20261211",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-11T09:09:00+07:00",
+     "recorded_at": "2026-12-11T09:12:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj06-20261211-003",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261211-001",
+     "text_before": null,
+     "text_after": "สรุปผลทดลอง",
+     "confidence": 0.94,
+     "snapshot_id": "snap-prj06-20261211",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-11T09:09:00+07:00",
+     "recorded_at": "2026-12-11T09:12:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj06-20261214-001",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261204-001",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.88,
      "snapshot_id": "snap-prj06-20261214",
      "note_id": "note-01",
      "occurred_at": "2026-12-14T09:09:00+07:00",
      "recorded_at": "2026-12-14T09:12:00+07:00",
      "decision": {
       "source": "auto"
-     }
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
      "event_id": "evt-snap-prj06-20261214-002",
-     "type": "RESTORED",
+     "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj06-20261201-002",
-     "text_before": "รวบรวมข้อมูล",
-     "text_after": "รวบรวมข้อมูล",
-     "confidence": 0.88,
+     "card_id": "card-snap-prj06-20261201-007",
+     "text_before": "วิเคราะห์ข้อมูล",
+     "text_after": "วิเคราะห์ข้อมูล",
+     "confidence": 0.92,
      "snapshot_id": "snap-prj06-20261214",
      "note_id": "note-02",
+     "occurred_at": "2026-12-14T09:09:00+07:00",
+     "recorded_at": "2026-12-14T09:12:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
+    },
+    {
+     "event_id": "evt-snap-prj06-20261214-003",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261201-001",
+     "text_before": "ทดสอบ API",
+     "text_after": "ทดสอบ API",
+     "confidence": 0.87,
+     "snapshot_id": "snap-prj06-20261214",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-14T09:09:00+07:00",
+     "recorded_at": "2026-12-14T09:12:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj06-20261214-004",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj06-20261214-001",
+     "text_before": null,
+     "text_after": "ตั้งค่า server",
+     "confidence": 0.92,
+     "snapshot_id": "snap-prj06-20261214",
+     "note_id": "note-04",
      "occurred_at": "2026-12-14T09:09:00+07:00",
      "recorded_at": "2026-12-14T09:12:00+07:00",
      "decision": {
@@ -4414,15 +4417,15 @@
      "to_column_id": "col-todo"
     },
     {
-     "event_id": "evt-snap-prj06-20261214-003",
+     "event_id": "evt-snap-prj06-20261214-005",
      "type": "NEW",
      "status": "proposed",
-     "card_id": "card-snap-prj06-20261214-001",
+     "card_id": "card-snap-prj06-20261214-002",
      "text_before": null,
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.53,
+     "text_after": "สรุปประชุมทีม",
+     "confidence": 0.66,
      "snapshot_id": "snap-prj06-20261214",
-     "note_id": "note-03",
+     "note_id": "note-05",
      "occurred_at": "2026-12-14T09:09:00+07:00",
      "recorded_at": "2026-12-14T09:12:00+07:00",
      "decision": {
@@ -4430,15 +4433,15 @@
      },
      "to_column_id": "col-todo",
      "match": {
-      "score": 0.53,
+      "score": 0.66,
       "cues": {
-       "text": 0.57,
-       "visual": 0.5,
+       "text": 0.7,
+       "visual": 0.63,
        "color": 1.0,
-       "position": 0.25
+       "position": 0.38
       },
       "runner_up_card_id": "card-snap-prj06-20261201-001",
-      "runner_up_score": 0.46
+      "runner_up_score": 0.59
      }
     }
    ],
@@ -4447,14 +4450,14 @@
     "days_since_snapshot": 1,
     "last_movement_date": "2026-12-14",
     "days_since_movement": 1,
-    "last_column_move_date": "2026-12-11",
+    "last_column_move_date": "2026-12-14",
     "pending_review_count": 1,
-    "wip": 1,
-    "active_cards": 11,
+    "wip": 7,
+    "active_cards": 15,
     "cards_by_column": {
      "col-todo": 4,
-     "col-doing": 1,
-     "col-done": 6
+     "col-doing": 7,
+     "col-done": 4
     },
     "health": "green"
    }
@@ -4497,7 +4500,7 @@
      {
       "card_id": "card-snap-prj07-20261201-001",
       "column_id": "col-done",
-      "text": "วิเคราะห์ข้อมูล (เพิ่มรายละเอียด)",
+      "text": "วิเคราะห์ข้อมูล",
       "color": "pink",
       "bbox": {
        "x": 0.7,
@@ -4516,7 +4519,7 @@
       "card_id": "card-snap-prj07-20261201-002",
       "column_id": "col-done",
       "text": "ทำ wireframe",
-      "color": "yellow",
+      "color": "pink",
       "bbox": {
        "x": 0.7,
        "y": 0.23,
@@ -4533,8 +4536,8 @@
      {
       "card_id": "card-snap-prj07-20261201-003",
       "column_id": "col-done",
-      "text": "รายงานบทที่ 2",
-      "color": "pink",
+      "text": "รายงานบทที่ 2 (ฉบับแก้)",
+      "color": "yellow",
       "bbox": {
        "x": 0.7,
        "y": 0.34,
@@ -4550,12 +4553,12 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-004",
-      "column_id": "col-done",
+      "column_id": "col-doing",
       "text": "เก็บแบบสอบถาม",
       "color": "yellow",
       "bbox": {
-       "x": 0.7,
-       "y": 0.45,
+       "x": 0.37,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -4568,12 +4571,12 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-005",
-      "column_id": "col-todo",
-      "text": "ตั้งโดเมน",
-      "color": "yellow",
+      "column_id": "col-done",
+      "text": "ตั้งโดเมน (ฉบับแก้)",
+      "color": "blue",
       "bbox": {
-       "x": 0.04,
-       "y": 0.12,
+       "x": 0.7,
+       "y": 0.45,
        "w": 0.26,
        "h": 0.09
       },
@@ -4603,18 +4606,18 @@
       "last_seen_at": "2026-12-12T09:04:00+07:00"
      },
      {
-      "card_id": "card-snap-prj07-20261202-001",
-      "column_id": "col-done",
+      "card_id": "card-snap-prj07-20261201-007",
+      "column_id": "col-todo",
       "text": "ออกแบบ poster",
       "color": "yellow",
       "bbox": {
-       "x": 0.7,
-       "y": 0.67,
+       "x": 0.04,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261202-001.npy"
+       "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261201-007.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj07-20261212",
@@ -4624,10 +4627,10 @@
       "card_id": "card-snap-prj07-20261204-001",
       "column_id": "col-done",
       "text": "เตรียม demo",
-      "color": "yellow",
+      "color": "pink",
       "bbox": {
        "x": 0.7,
-       "y": 0.78,
+       "y": 0.67,
        "w": 0.26,
        "h": 0.09
       },
@@ -4639,18 +4642,18 @@
       "last_seen_at": "2026-12-12T09:04:00+07:00"
      },
      {
-      "card_id": "card-snap-prj07-20261205-001",
-      "column_id": "col-done",
+      "card_id": "card-snap-prj07-20261206-001",
+      "column_id": "col-todo",
       "text": "ตรวจคำผิด",
       "color": "yellow",
       "bbox": {
-       "x": 0.7,
-       "y": 0.89,
+       "x": 0.04,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
-       "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261205-001.npy"
+       "uri": "embeddings/snap-prj07-20261212/card-snap-prj07-20261206-001.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj07-20261212",
@@ -4728,7 +4731,7 @@
      "card_id": "card-snap-prj07-20261201-001",
      "text_before": null,
      "text_after": "วิเคราะห์ข้อมูล",
-     "confidence": 0.9,
+     "confidence": 0.85,
      "snapshot_id": "snap-prj07-20261201",
      "note_id": "note-01",
      "occurred_at": "2026-12-01T09:04:00+07:00",
@@ -4736,7 +4739,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj07-20261201-002",
@@ -4745,7 +4748,7 @@
      "card_id": "card-snap-prj07-20261201-002",
      "text_before": null,
      "text_after": "ทำ wireframe",
-     "confidence": 0.87,
+     "confidence": 0.83,
      "snapshot_id": "snap-prj07-20261201",
      "note_id": "note-02",
      "occurred_at": "2026-12-01T09:04:00+07:00",
@@ -4762,7 +4765,7 @@
      "card_id": "card-snap-prj07-20261201-003",
      "text_before": null,
      "text_after": "รายงานบทที่ 2",
-     "confidence": 0.91,
+     "confidence": 0.85,
      "snapshot_id": "snap-prj07-20261201",
      "note_id": "note-03",
      "occurred_at": "2026-12-01T09:04:00+07:00",
@@ -4770,7 +4773,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj07-20261201-004",
@@ -4779,26 +4782,9 @@
      "card_id": "card-snap-prj07-20261201-004",
      "text_before": null,
      "text_after": "เก็บแบบสอบถาม",
-     "confidence": 0.85,
-     "snapshot_id": "snap-prj07-20261201",
-     "note_id": "note-04",
-     "occurred_at": "2026-12-01T09:04:00+07:00",
-     "recorded_at": "2026-12-01T09:07:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj07-20261201-005",
-     "type": "NEW",
-     "status": "applied",
-     "card_id": "card-snap-prj07-20261201-005",
-     "text_before": null,
-     "text_after": "ตั้งโดเมน",
      "confidence": 0.83,
      "snapshot_id": "snap-prj07-20261201",
-     "note_id": "note-05",
+     "note_id": "note-04",
      "occurred_at": "2026-12-01T09:04:00+07:00",
      "recorded_at": "2026-12-01T09:07:00+07:00",
      "decision": {
@@ -4807,15 +4793,15 @@
      "to_column_id": "col-todo"
     },
     {
-     "event_id": "evt-snap-prj07-20261201-006",
+     "event_id": "evt-snap-prj07-20261201-005",
      "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261201-006",
+     "card_id": "card-snap-prj07-20261201-005",
      "text_before": null,
-     "text_after": "วาด ER",
+     "text_after": "ตั้งโดเมน",
      "confidence": 0.92,
      "snapshot_id": "snap-prj07-20261201",
-     "note_id": "note-06",
+     "note_id": "note-05",
      "occurred_at": "2026-12-01T09:04:00+07:00",
      "recorded_at": "2026-12-01T09:07:00+07:00",
      "decision": {
@@ -4824,53 +4810,34 @@
      "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj07-20261202-001",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj07-20261201-004",
-     "text_before": "เก็บแบบสอบถาม",
-     "text_after": "เก็บแบบสอบถาม",
-     "confidence": 0.83,
-     "snapshot_id": "snap-prj07-20261202",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-02T09:04:00+07:00",
-     "recorded_at": "2026-12-02T09:07:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj07-20261202-002",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj07-20261201-006",
-     "text_before": "วาด ER",
-     "text_after": "วาด ER",
-     "confidence": 0.94,
-     "snapshot_id": "snap-prj07-20261202",
-     "note_id": "note-02",
-     "occurred_at": "2026-12-02T09:04:00+07:00",
-     "recorded_at": "2026-12-02T09:07:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
-    },
-    {
-     "event_id": "evt-snap-prj07-20261202-003",
+     "event_id": "evt-snap-prj07-20261201-006",
      "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261202-001",
+     "card_id": "card-snap-prj07-20261201-006",
+     "text_before": null,
+     "text_after": "วาด ER",
+     "confidence": 0.84,
+     "snapshot_id": "snap-prj07-20261201",
+     "note_id": "note-06",
+     "occurred_at": "2026-12-01T09:04:00+07:00",
+     "recorded_at": "2026-12-01T09:07:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-todo"
+    },
+    {
+     "event_id": "evt-snap-prj07-20261201-007",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj07-20261201-007",
      "text_before": null,
      "text_after": "ออกแบบ poster",
-     "confidence": 0.97,
-     "snapshot_id": "snap-prj07-20261202",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-02T09:04:00+07:00",
-     "recorded_at": "2026-12-02T09:07:00+07:00",
+     "confidence": 0.94,
+     "snapshot_id": "snap-prj07-20261201",
+     "note_id": "note-07",
+     "occurred_at": "2026-12-01T09:04:00+07:00",
+     "recorded_at": "2026-12-01T09:07:00+07:00",
      "decision": {
       "source": "auto"
      },
@@ -4880,9 +4847,9 @@
      "event_id": "evt-snap-prj07-20261203-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261202-001",
-     "text_before": "ออกแบบ poster",
-     "text_after": "ออกแบบ poster",
+     "card_id": "card-snap-prj07-20261201-004",
+     "text_before": "เก็บแบบสอบถาม",
+     "text_after": "เก็บแบบสอบถาม",
      "confidence": 0.82,
      "snapshot_id": "snap-prj07-20261203",
      "note_id": "note-01",
@@ -4916,10 +4883,10 @@
      "event_id": "evt-snap-prj07-20261204-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261201-001",
-     "text_before": "วิเคราะห์ข้อมูล",
-     "text_after": "วิเคราะห์ข้อมูล",
-     "confidence": 0.82,
+     "card_id": "card-snap-prj07-20261201-003",
+     "text_before": "รายงานบทที่ 2",
+     "text_after": "รายงานบทที่ 2",
+     "confidence": 0.88,
      "snapshot_id": "snap-prj07-20261204",
      "note_id": "note-01",
      "occurred_at": "2026-12-04T09:04:00+07:00",
@@ -4927,17 +4894,17 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
      "event_id": "evt-snap-prj07-20261204-002",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261202-001",
-     "text_before": "ออกแบบ poster",
-     "text_after": "ออกแบบ poster",
-     "confidence": 0.89,
+     "card_id": "card-snap-prj07-20261201-002",
+     "text_before": "ทำ wireframe",
+     "text_after": "ทำ wireframe",
+     "confidence": 0.84,
      "snapshot_id": "snap-prj07-20261204",
      "note_id": "note-02",
      "occurred_at": "2026-12-04T09:04:00+07:00",
@@ -4955,7 +4922,7 @@
      "card_id": "card-snap-prj07-20261204-001",
      "text_before": null,
      "text_after": "เตรียม demo",
-     "confidence": 0.95,
+     "confidence": 0.93,
      "snapshot_id": "snap-prj07-20261204",
      "note_id": "note-03",
      "occurred_at": "2026-12-04T09:04:00+07:00",
@@ -4969,10 +4936,10 @@
      "event_id": "evt-snap-prj07-20261205-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261201-001",
-     "text_before": "วิเคราะห์ข้อมูล",
-     "text_after": "วิเคราะห์ข้อมูล",
-     "confidence": 0.86,
+     "card_id": "card-snap-prj07-20261201-005",
+     "text_before": "ตั้งโดเมน",
+     "text_after": "ตั้งโดเมน",
+     "confidence": 0.85,
      "snapshot_id": "snap-prj07-20261205",
      "note_id": "note-01",
      "occurred_at": "2026-12-05T09:04:00+07:00",
@@ -4985,12 +4952,12 @@
     },
     {
      "event_id": "evt-snap-prj07-20261205-002",
-     "type": "NEW",
-     "status": "applied",
-     "card_id": "card-snap-prj07-20261205-001",
-     "text_before": null,
-     "text_after": "ตรวจคำผิด",
-     "confidence": 0.95,
+     "type": "MOVED",
+     "status": "proposed",
+     "card_id": "card-snap-prj07-20261204-001",
+     "text_before": "เตรียม demo",
+     "text_after": "เตรียม demo",
+     "confidence": 0.6,
      "snapshot_id": "snap-prj07-20261205",
      "note_id": "note-02",
      "occurred_at": "2026-12-05T09:04:00+07:00",
@@ -4998,33 +4965,60 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj07-20261201-001",
+      "runner_up_score": 0.53
+     }
     },
     {
-     "event_id": "evt-snap-prj07-20261205-003",
-     "type": "REMOVED",
+     "event_id": "evt-snap-prj07-20261205-002-r",
+     "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261201-005",
-     "text_before": "ตั้งโดเมน",
-     "text_after": "ตั้งโดเมน",
-     "confidence": 0.92,
+     "card_id": "card-snap-prj07-20261204-001",
+     "text_before": "เตรียม demo",
+     "text_after": "เตรียม demo",
+     "confidence": 0.6,
      "snapshot_id": "snap-prj07-20261205",
-     "note_id": "note-03",
+     "note_id": "note-02",
      "occurred_at": "2026-12-05T09:04:00+07:00",
-     "recorded_at": "2026-12-05T09:07:00+07:00",
+     "recorded_at": "2026-12-05T09:44:00+07:00",
      "decision": {
-      "source": "auto"
+      "source": "human_confirmed",
+      "reviewer": "admin@example.com",
+      "reviewed_at": "2026-12-05T18:30:00+07:00"
      },
-     "from_column_id": "col-todo"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing",
+     "match": {
+      "score": 0.6,
+      "cues": {
+       "text": 0.64,
+       "visual": 0.57,
+       "color": 1.0,
+       "position": 0.32
+      },
+      "runner_up_card_id": "card-snap-prj07-20261201-001",
+      "runner_up_score": 0.53
+     },
+     "supersedes": "evt-snap-prj07-20261205-002"
     },
     {
      "event_id": "evt-snap-prj07-20261206-001",
-     "type": "MOVED",
+     "type": "NEW",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261201-002",
-     "text_before": "ทำ wireframe",
-     "text_after": "ทำ wireframe",
-     "confidence": 0.95,
+     "card_id": "card-snap-prj07-20261206-001",
+     "text_before": null,
+     "text_after": "ตรวจคำผิด",
+     "confidence": 0.9,
      "snapshot_id": "snap-prj07-20261206",
      "note_id": "note-01",
      "occurred_at": "2026-12-06T09:04:00+07:00",
@@ -5032,55 +5026,18 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj07-20261206-002",
-     "type": "MOVED",
+     "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-003",
      "text_before": "รายงานบทที่ 2",
-     "text_after": "รายงานบทที่ 2",
-     "confidence": 0.87,
+     "text_after": "รายงานบทที่ 2 (ฉบับแก้)",
+     "confidence": 0.86,
      "snapshot_id": "snap-prj07-20261206",
      "note_id": "note-02",
-     "occurred_at": "2026-12-06T09:04:00+07:00",
-     "recorded_at": "2026-12-06T09:07:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj07-20261206-003",
-     "type": "MOVED",
-     "status": "applied",
-     "card_id": "card-snap-prj07-20261204-001",
-     "text_before": "เตรียม demo",
-     "text_after": "เตรียม demo",
-     "confidence": 0.85,
-     "snapshot_id": "snap-prj07-20261206",
-     "note_id": "note-03",
-     "occurred_at": "2026-12-06T09:04:00+07:00",
-     "recorded_at": "2026-12-06T09:07:00+07:00",
-     "decision": {
-      "source": "auto"
-     },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
-    },
-    {
-     "event_id": "evt-snap-prj07-20261206-004",
-     "type": "EDITED",
-     "status": "applied",
-     "card_id": "card-snap-prj07-20261201-001",
-     "text_before": "วิเคราะห์ข้อมูล",
-     "text_after": "วิเคราะห์ข้อมูล (เพิ่มรายละเอียด)",
-     "confidence": 0.87,
-     "snapshot_id": "snap-prj07-20261206",
-     "note_id": "note-04",
      "occurred_at": "2026-12-06T09:04:00+07:00",
      "recorded_at": "2026-12-06T09:07:00+07:00",
      "decision": {
@@ -5091,10 +5048,10 @@
      "event_id": "evt-snap-prj07-20261207-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261201-003",
-     "text_before": "รายงานบทที่ 2",
-     "text_after": "รายงานบทที่ 2",
-     "confidence": 0.88,
+     "card_id": "card-snap-prj07-20261201-006",
+     "text_before": "วาด ER",
+     "text_after": "วาด ER",
+     "confidence": 0.87,
      "snapshot_id": "snap-prj07-20261207",
      "note_id": "note-01",
      "occurred_at": "2026-12-07T09:04:00+07:00",
@@ -5102,21 +5059,21 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done"
+     "from_column_id": "col-todo",
+     "to_column_id": "col-doing"
     },
     {
-     "event_id": "evt-snap-prj07-20261208-001",
+     "event_id": "evt-snap-prj07-20261209-001",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261204-001",
      "text_before": "เตรียม demo",
      "text_after": "เตรียม demo",
-     "confidence": 0.89,
-     "snapshot_id": "snap-prj07-20261208",
+     "confidence": 0.97,
+     "snapshot_id": "snap-prj07-20261209",
      "note_id": "note-01",
-     "occurred_at": "2026-12-08T09:04:00+07:00",
-     "recorded_at": "2026-12-08T09:07:00+07:00",
+     "occurred_at": "2026-12-09T09:04:00+07:00",
+     "recorded_at": "2026-12-09T09:07:00+07:00",
      "decision": {
       "source": "auto"
      },
@@ -5124,31 +5081,31 @@
      "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj07-20261208-002",
+     "event_id": "evt-snap-prj07-20261209-002",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261205-001",
-     "text_before": "ตรวจคำผิด",
-     "text_after": "ตรวจคำผิด",
-     "confidence": 0.96,
-     "snapshot_id": "snap-prj07-20261208",
+     "card_id": "card-snap-prj07-20261201-006",
+     "text_before": "วาด ER",
+     "text_after": "วาด ER",
+     "confidence": 0.92,
+     "snapshot_id": "snap-prj07-20261209",
      "note_id": "note-02",
-     "occurred_at": "2026-12-08T09:04:00+07:00",
-     "recorded_at": "2026-12-08T09:07:00+07:00",
+     "occurred_at": "2026-12-09T09:04:00+07:00",
+     "recorded_at": "2026-12-09T09:07:00+07:00",
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
      "event_id": "evt-snap-prj07-20261210-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj07-20261205-001",
-     "text_before": "ตรวจคำผิด",
-     "text_after": "ตรวจคำผิด",
-     "confidence": 0.94,
+     "card_id": "card-snap-prj07-20261201-001",
+     "text_before": "วิเคราะห์ข้อมูล",
+     "text_after": "วิเคราะห์ข้อมูล",
+     "confidence": 0.92,
      "snapshot_id": "snap-prj07-20261210",
      "note_id": "note-01",
      "occurred_at": "2026-12-10T09:04:00+07:00",
@@ -5161,11 +5118,11 @@
     },
     {
      "event_id": "evt-snap-prj07-20261210-002",
-     "type": "RESTORED",
+     "type": "EDITED",
      "status": "applied",
      "card_id": "card-snap-prj07-20261201-005",
      "text_before": "ตั้งโดเมน",
-     "text_after": "ตั้งโดเมน",
+     "text_after": "ตั้งโดเมน (ฉบับแก้)",
      "confidence": 0.89,
      "snapshot_id": "snap-prj07-20261210",
      "note_id": "note-02",
@@ -5173,8 +5130,7 @@
      "recorded_at": "2026-12-10T09:07:00+07:00",
      "decision": {
       "source": "auto"
-     },
-     "to_column_id": "col-todo"
+     }
     }
    ],
    "summary": {
@@ -5184,12 +5140,12 @@
     "days_since_movement": 5,
     "last_column_move_date": "2026-12-10",
     "pending_review_count": 0,
-    "wip": 0,
+    "wip": 1,
     "active_cards": 9,
     "cards_by_column": {
-     "col-todo": 1,
-     "col-doing": 0,
-     "col-done": 8
+     "col-todo": 2,
+     "col-doing": 1,
+     "col-done": 6
     },
     "health": "yellow"
    }
@@ -5229,11 +5185,11 @@
     "cards": [
      {
       "card_id": "card-snap-prj08-20261201-001",
-      "column_id": "col-doing",
+      "column_id": "col-todo",
       "text": "แก้บั๊กหน้า cart",
       "color": "yellow",
       "bbox": {
-       "x": 0.37,
+       "x": 0.04,
        "y": 0.12,
        "w": 0.26,
        "h": 0.09
@@ -5247,11 +5203,11 @@
      },
      {
       "card_id": "card-snap-prj08-20261201-002",
-      "column_id": "col-todo",
+      "column_id": "col-done",
       "text": "รายงานบทที่ 2",
       "color": "pink",
       "bbox": {
-       "x": 0.04,
+       "x": 0.7,
        "y": 0.12,
        "w": 0.26,
        "h": 0.09
@@ -5270,7 +5226,7 @@
       "color": "yellow",
       "bbox": {
        "x": 0.37,
-       "y": 0.23,
+       "y": 0.12,
        "w": 0.26,
        "h": 0.09
       },
@@ -5288,7 +5244,7 @@
       "color": "yellow",
       "bbox": {
        "x": 0.7,
-       "y": 0.12,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
@@ -5301,17 +5257,35 @@
      },
      {
       "card_id": "card-snap-prj08-20261201-005",
-      "column_id": "col-doing",
+      "column_id": "col-todo",
       "text": "เขียนคู่มือผู้ใช้",
       "color": "yellow",
       "bbox": {
-       "x": 0.37,
-       "y": 0.34,
+       "x": 0.04,
+       "y": 0.23,
        "w": 0.26,
        "h": 0.09
       },
       "embedding": {
        "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-005.npy"
+      },
+      "state": "active",
+      "last_seen_snapshot_id": "snap-prj08-20261203",
+      "last_seen_at": "2026-12-03T09:06:00+07:00"
+     },
+     {
+      "card_id": "card-snap-prj08-20261201-006",
+      "column_id": "col-done",
+      "text": "หน้า login",
+      "color": "yellow",
+      "bbox": {
+       "x": 0.7,
+       "y": 0.34,
+       "w": 0.26,
+       "h": 0.09
+      },
+      "embedding": {
+       "uri": "embeddings/snap-prj08-20261203/card-snap-prj08-20261201-006.npy"
       },
       "state": "active",
       "last_seen_snapshot_id": "snap-prj08-20261203",
@@ -5344,7 +5318,7 @@
      "card_id": "card-snap-prj08-20261201-001",
      "text_before": null,
      "text_after": "แก้บั๊กหน้า cart",
-     "confidence": 0.84,
+     "confidence": 0.87,
      "snapshot_id": "snap-prj08-20261201",
      "note_id": "note-01",
      "occurred_at": "2026-12-01T09:06:00+07:00",
@@ -5352,7 +5326,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "col-todo"
     },
     {
      "event_id": "evt-snap-prj08-20261201-002",
@@ -5361,7 +5335,7 @@
      "card_id": "card-snap-prj08-20261201-002",
      "text_before": null,
      "text_after": "รายงานบทที่ 2",
-     "confidence": 0.89,
+     "confidence": 0.95,
      "snapshot_id": "snap-prj08-20261201",
      "note_id": "note-02",
      "occurred_at": "2026-12-01T09:06:00+07:00",
@@ -5369,7 +5343,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "col-doing"
     },
     {
      "event_id": "evt-snap-prj08-20261201-003",
@@ -5423,13 +5397,30 @@
      "to_column_id": "col-todo"
     },
     {
+     "event_id": "evt-snap-prj08-20261201-006",
+     "type": "NEW",
+     "status": "applied",
+     "card_id": "card-snap-prj08-20261201-006",
+     "text_before": null,
+     "text_after": "หน้า login",
+     "confidence": 0.95,
+     "snapshot_id": "snap-prj08-20261201",
+     "note_id": "note-06",
+     "occurred_at": "2026-12-01T09:06:00+07:00",
+     "recorded_at": "2026-12-01T09:09:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "to_column_id": "col-doing"
+    },
+    {
      "event_id": "evt-snap-prj08-20261202-001",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj08-20261201-005",
-     "text_before": "เขียนคู่มือผู้ใช้",
-     "text_after": "เขียนคู่มือผู้ใช้",
-     "confidence": 0.82,
+     "card_id": "card-snap-prj08-20261201-002",
+     "text_before": "รายงานบทที่ 2",
+     "text_after": "รายงานบทที่ 2",
+     "confidence": 0.87,
      "snapshot_id": "snap-prj08-20261202",
      "note_id": "note-01",
      "occurred_at": "2026-12-02T09:06:00+07:00",
@@ -5437,21 +5428,21 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing"
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj08-20261203-001",
+     "event_id": "evt-snap-prj08-20261202-002",
      "type": "MOVED",
      "status": "applied",
-     "card_id": "card-snap-prj08-20261201-004",
-     "text_before": "รายงานบทที่ 1",
-     "text_after": "รายงานบทที่ 1",
-     "confidence": 0.87,
-     "snapshot_id": "snap-prj08-20261203",
-     "note_id": "note-01",
-     "occurred_at": "2026-12-03T09:06:00+07:00",
-     "recorded_at": "2026-12-03T09:09:00+07:00",
+     "card_id": "card-snap-prj08-20261201-006",
+     "text_before": "หน้า login",
+     "text_after": "หน้า login",
+     "confidence": 0.91,
+     "snapshot_id": "snap-prj08-20261202",
+     "note_id": "note-02",
+     "occurred_at": "2026-12-02T09:06:00+07:00",
+     "recorded_at": "2026-12-02T09:09:00+07:00",
      "decision": {
       "source": "auto"
      },
@@ -5459,15 +5450,33 @@
      "to_column_id": "col-done"
     },
     {
-     "event_id": "evt-snap-prj08-20261203-002",
+     "event_id": "evt-snap-prj08-20261202-003",
+     "type": "MOVED",
+     "status": "applied",
+     "card_id": "card-snap-prj08-20261201-004",
+     "text_before": "รายงานบทที่ 1",
+     "text_after": "รายงานบทที่ 1",
+     "confidence": 0.93,
+     "snapshot_id": "snap-prj08-20261202",
+     "note_id": "note-03",
+     "occurred_at": "2026-12-02T09:06:00+07:00",
+     "recorded_at": "2026-12-02T09:09:00+07:00",
+     "decision": {
+      "source": "auto"
+     },
+     "from_column_id": "col-doing",
+     "to_column_id": "col-done"
+    },
+    {
+     "event_id": "evt-snap-prj08-20261203-001",
      "type": "MOVED",
      "status": "applied",
      "card_id": "card-snap-prj08-20261201-003",
      "text_before": "เลือกสี theme",
      "text_after": "เลือกสี theme",
-     "confidence": 0.89,
+     "confidence": 0.9,
      "snapshot_id": "snap-prj08-20261203",
-     "note_id": "note-02",
+     "note_id": "note-01",
      "occurred_at": "2026-12-03T09:06:00+07:00",
      "recorded_at": "2026-12-03T09:09:00+07:00",
      "decision": {
@@ -5484,12 +5493,12 @@
     "days_since_movement": 12,
     "last_column_move_date": "2026-12-03",
     "pending_review_count": 0,
-    "wip": 3,
-    "active_cards": 5,
+    "wip": 1,
+    "active_cards": 6,
     "cards_by_column": {
-     "col-todo": 1,
-     "col-doing": 3,
-     "col-done": 1
+     "col-todo": 2,
+     "col-doing": 1,
+     "col-done": 3
     },
     "health": "red"
    }

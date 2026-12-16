@@ -1,72 +1,130 @@
 // src/App.jsx
-// โครงหลักของเว็บ: ตรวจการเข้าสู่ระบบ + เมนูด้านบน + route ไปแต่ละหน้า
-import { useEffect, useState } from "react";
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { effectiveEvents, getEvents, getMe, logout } from "./api";
+// โครงหลักของเว็บ: ตรวจการเข้าสู่ระบบ + เมนู + เลือกโครงการ + route
+//   /portfolio            ภาพรวมทุกโครงการ
+//   /p/:projectId         กระดานของโครงการ
+//   /p/:projectId/history | upload | review | dashboard
+import { Fragment, useEffect, useState } from "react";
+import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation, useMatch, useNavigate, useParams } from "react-router-dom";
+import { effectiveEvents, getEvents, getMe, getProjects, logout } from "./api";
+import BoardPage from "./pages/BoardPage";
+import DashboardPage from "./pages/DashboardPage";
+import HistoryPage from "./pages/HistoryPage";
 import LoginPage from "./pages/LoginPage";
+import PortfolioPage from "./pages/PortfolioPage";
+import ReviewPage from "./pages/ReviewPage";
+import UploadPage from "./pages/UploadPage";
 
-// ตอนนี้ล็อกโครงการและกระดานไว้ 1 ชุด (ภายหลังเปลี่ยนเป็นเลือกจากรายการได้)
-const PROJECT_ID = "prj01";
-const BOARD_ID = "board-lab3";
-const PROJECT_LABEL = "prj01 · ทีม A";
+const LAST_KEY = "last_project";
+const SECTIONS = ["history", "upload", "review", "dashboard"];
 
-// โหลดไฟล์หน้าทั้งหมดใน src/pages/ อัตโนมัติ
-// หน้าไหนยังไม่ได้สร้างไฟล์ จะแสดงข้อความแจ้งแทนการ error ทั้งแอป
-const modules = import.meta.glob("./pages/*.jsx", { eager: true });
+const readLast = () => {
+  try { return localStorage.getItem(LAST_KEY); } catch { return null; }
+};
+const saveLast = (id) => {
+  try { localStorage.setItem(LAST_KEY, id); } catch { /* ไม่เป็นไร */ }
+};
 
-function Missing({ name }) {
-  return (
-    <div className="page">
-      <div className="panel">
-        ยังไม่มีไฟล์ <code>src/pages/{name}.jsx</code>
-      </div>
-    </div>
-  );
-}
-
-function pageElement(name) {
-  const mod = modules[`./pages/${name}.jsx`];
-  if (!mod) return <Missing name={name} />;
-  const Page = mod.default;
-  return <Page projectId={PROJECT_ID} boardId={BOARD_ID} />;
-}
-
-function TopBar({ onLogout }) {
+function TopBar({ projects, onLogout }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const match = useMatch("/p/:projectId/*");
+  const routeId = match?.params.projectId;
   const [pending, setPending] = useState(0);
-  const location = useLocation(); // เปลี่ยนหน้าแล้วนับใหม่
+
+  const known = (id) => projects.some((p) => p.project_id === id);
+  const current = [routeId, readLast()].find((id) => id && known(id)) ?? projects[0]?.project_id;
 
   useEffect(() => {
-    getEvents(PROJECT_ID)
-      .then((all) => {
-        const waiting = effectiveEvents(all).filter((e) => e.status === "proposed");
-        setPending(waiting.length);
-      })
-      .catch(() => {}); // ถ้าเซสชันหมดอายุ App จะพากลับหน้าเข้าสู่ระบบเอง
-  }, [location.pathname]);
+    if (routeId && known(routeId)) saveLast(routeId);
+  }, [routeId, projects]);
+
+  // จำนวน event รอยืนยันของโครงการที่เลือกอยู่ (นับใหม่ทุกครั้งที่เปลี่ยนหน้า)
+  useEffect(() => {
+    if (!current) return;
+    getEvents(current)
+      .then((all) => setPending(effectiveEvents(all).filter((e) => e.status === "proposed").length))
+      .catch(() => setPending(0)); // ถ้าเซสชันหมดอายุ App จะพากลับหน้าเข้าสู่ระบบเอง
+  }, [current, location.pathname]);
+
+  function changeProject(id) {
+    const section = routeId ? location.pathname.split("/")[3] : "";
+    navigate(`/p/${id}${SECTIONS.includes(section) ? `/${section}` : ""}`);
+  }
 
   const cls = ({ isActive }) => (isActive ? "active" : "");
+  const base = `/p/${current}`;
 
   return (
     <header className="topbar">
       <div className="brand">
         <span>Wall-to-Digital Kanban</span>
-        <span className="pill">{PROJECT_LABEL}</span>
+        {current && (
+          <select className="project-select" aria-label="เลือกโครงการ" value={current} onChange={(e) => changeProject(e.target.value)}>
+            {projects.map((p) => (
+              <option key={p.project_id} value={p.project_id}>{p.name} · {p.project_id}</option>
+            ))}
+          </select>
+        )}
       </div>
-      <nav className="nav">
-        <NavLink to="/" end className={cls}>กระดาน</NavLink>
-        <NavLink to="/upload" className={cls}>ส่งภาพ</NavLink>
-        <NavLink to="/review" className={cls}>
+      <div className="topbar-actions">
+        <NavLink to={`${base}/upload`} className="btn btn-primary btn-small">ส่งภาพวันนี้</NavLink>
+      </div>
+      <nav className="nav" aria-label="เมนูหลัก">
+        <NavLink to="/portfolio" className={cls}>ภาพรวม</NavLink>
+        <NavLink to={base} end className={cls}>กระดาน</NavLink>
+        <NavLink to={`${base}/history`} className={cls}>ประวัติ</NavLink>
+        <NavLink to={`${base}/upload`} className={cls}>ส่งภาพ</NavLink>
+        <NavLink to={`${base}/review`} className={cls}>
           ยืนยันผล
           {pending > 0 && <span className="count">{pending}</span>}
         </NavLink>
-        <NavLink to="/dashboard" className={cls}>Dashboard</NavLink>
-        <NavLink to="/portfolio" className={cls}>ภาพรวม</NavLink>
-        <Link to="/upload" className="btn btn-primary" style={{ marginLeft: 8 }}>
-          ส่งภาพวันนี้
-        </Link>
-        <button className="btn btn-soft" onClick={onLogout}>ออกจากระบบ</button>
+        <NavLink to={`${base}/dashboard`} className={cls}>Dashboard</NavLink>
+        <button className="btn btn-soft btn-small" onClick={onLogout}>ออกจากระบบ</button>
       </nav>
     </header>
+  );
+}
+
+// หน้าทั้งหมดที่ผูกกับโครงการหนึ่ง (key ทำให้หน้าเริ่มใหม่ทุกครั้งที่เปลี่ยนโครงการ)
+function ProjectArea({ projects }) {
+  const { projectId } = useParams();
+  const project = projects.find((p) => p.project_id === projectId);
+  if (!project) return <Navigate to="/portfolio" replace />;
+  const props = { projectId, boardId: project.boards[0].board_id, project, projects };
+  return (
+    <Fragment key={projectId}>
+      <Routes>
+        <Route index element={<BoardPage {...props} />} />
+        <Route path="history" element={<HistoryPage {...props} />} />
+        <Route path="upload" element={<UploadPage {...props} />} />
+        <Route path="review" element={<ReviewPage {...props} />} />
+        <Route path="dashboard" element={<DashboardPage {...props} />} />
+        <Route path="*" element={<Navigate to={`/p/${projectId}`} replace />} />
+      </Routes>
+    </Fragment>
+  );
+}
+
+function Shell({ onLogout }) {
+  const [projects, setProjects] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    getProjects().then(setProjects).catch((e) => setError(e.message));
+  }, []);
+
+  if (error) return <div className="page"><div className="banner banner-danger">โหลดรายการโครงการไม่สำเร็จ: {error}</div></div>;
+  if (!projects) return <div className="page muted">กำลังโหลด...</div>;
+
+  return (
+    <>
+      <TopBar projects={projects} onLogout={onLogout} />
+      <Routes>
+        <Route path="/portfolio" element={<PortfolioPage projects={projects} />} />
+        <Route path="/p/:projectId/*" element={<ProjectArea projects={projects} />} />
+        <Route path="*" element={<Navigate to="/portfolio" replace />} />
+      </Routes>
+    </>
   );
 }
 
@@ -91,14 +149,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <TopBar onLogout={handleLogout} />
-      <Routes>
-        <Route path="/" element={pageElement("BoardPage")} />
-        <Route path="/upload" element={pageElement("UploadPage")} />
-        <Route path="/review" element={pageElement("ReviewPage")} />
-        <Route path="/dashboard" element={pageElement("DashboardPage")} />
-        <Route path="/portfolio" element={pageElement("PortfolioPage")} />
-      </Routes>
+      <Shell onLogout={handleLogout} />
     </BrowserRouter>
   );
 }

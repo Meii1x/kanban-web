@@ -76,7 +76,7 @@ export default function BoardPage({ projectId, boardId }) {
       </div>
 
       {pendingEvents.length > 0 && (
-        <Link to="/review" className="banner">
+        <Link to={`/p/${projectId}/review`} className="banner">
           <span>มี {pendingEvents.length} รายการที่ระบบไม่แน่ใจ รอคุณยืนยัน</span>
           <b>ไปหน้ายืนยัน →</b>
         </Link>
@@ -107,12 +107,12 @@ export default function BoardPage({ projectId, boardId }) {
       </div>
 
       {isEmpty && (
-        <div className="panel" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="panel" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <div>
             <b>เริ่มจากส่งภาพแรก</b>
             <div className="page-sub">card ทั้งหมดจะถูกสร้างเป็นรายการใหม่ (NEW) จากภาพแรก</div>
           </div>
-          <Link to="/upload" className="btn btn-primary">ส่งภาพแรก</Link>
+          <Link to={`/p/${projectId}/upload`} className="btn btn-primary">ส่งภาพแรก</Link>
         </div>
       )}
     </div>

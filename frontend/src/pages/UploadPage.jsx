@@ -1,6 +1,6 @@
-// src/pages/UploadPage.jsx  หน้าส่งภาพกระดาน
+// src/pages/UploadPage.jsx  หน้าส่งภาพกระดาน (อัปโหลดไฟล์ ไม่เปิดกล้องในเว็บ)
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getSnapshotStatus, uploadSnapshot } from "../api";
 
 const STEPS = ["อัปโหลดภาพ", "อ่านกระดาน (งาน 1)", "จับคู่ card (งาน 2)", "อัปเดตกระดาน"];
@@ -10,13 +10,17 @@ const STEP_COLOR = { done: "#1b7a43", running: "#1f2328", waiting: "#5b6168", fa
 // แปลงเวลา (ms) เป็นค่าสำหรับช่อง datetime-local (เวลาท้องถิ่น)
 const toInput = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
-export default function UploadPage({ projectId, boardId }) {
+export default function UploadPage({ projectId, boardId, project, projects }) {
+  const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [takenAt, setTakenAt] = useState("");
   const [snapshotId, setSnapshotId] = useState(null);
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+
+  const idx = projects.findIndex((p) => p.project_id === projectId);
+  const next = projects[idx + 1];
 
   function pick(f) {
     if (!f) return;
@@ -56,7 +60,7 @@ export default function UploadPage({ projectId, boardId }) {
     <div className="page">
       <div>
         <h1>ส่งภาพกระดาน</h1>
-        <div className="page-sub">ถ่ายภาพกระดานแล้วอัปโหลด ระบบประมวลผลทีละภาพต่อกระดาน</div>
+        <div className="page-sub">เลือกโครงการ แล้วอัปโหลดภาพกระดานทั้งแผ่น ระบบประมวลผลทีละภาพต่อกระดาน</div>
       </div>
 
       {status?.state === "failed" && (
@@ -66,27 +70,30 @@ export default function UploadPage({ projectId, boardId }) {
       )}
       {status?.state === "done" && (
         <div className="banner" style={{ display: "block" }}>
-          ประมวลผลเสร็จแล้ว · <Link to="/"><b>ดูกระดาน</b></Link> · <Link to="/review"><b>ไปหน้ายืนยัน</b></Link>
+          ประมวลผลเสร็จแล้ว · <Link to={`/p/${projectId}`}><b>ดูกระดาน</b></Link> · <Link to={`/p/${projectId}/review`}><b>ไปหน้ายืนยัน</b></Link>
+          {next && <> · <Link to={`/p/${next.project_id}/upload`}><b>ส่งภาพโครงการถัดไป ({next.name}) →</b></Link></>}
         </div>
       )}
-      {error && <div className="banner banner-danger">เกิดข้อผิดพลาด: {error}</div>}
+      {error && <div className="banner banner-danger" role="alert">เกิดข้อผิดพลาด: {error}</div>}
 
       <div className="split">
-        <div className="panel stack" style={{ flex: 1.2 }}>
+        <div className="panel stack grow">
           <label className="field">โครงการ
-            <select disabled><option>{projectId}</option></select>
+            <select value={projectId} onChange={(e) => navigate(`/p/${e.target.value}/upload`)}>
+              {projects.map((p) => <option key={p.project_id} value={p.project_id}>{p.name} · {p.project_id}</option>)}
+            </select>
           </label>
           <label className="field">กระดาน
-            <select disabled><option>{boardId}</option></select>
+            <select disabled><option>{project?.boards[0]?.name ?? boardId}</option></select>
           </label>
 
           <div
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files[0]); }}
-            style={{ border: "2px dashed #8a8f96", borderRadius: 12, background: "#faf9f6", padding: 28, textAlign: "center" }}
+            style={{ border: "2px dashed #8a8f96", borderRadius: 12, background: "#faf9f6", padding: 24, textAlign: "center" }}
           >
-            <b>{file ? file.name : "ลากภาพมาวาง หรือเลือกไฟล์"}</b>
-            <div className="muted" style={{ margin: "8px 0 12px" }}>JPG / PNG</div>
+            <b style={{ overflowWrap: "anywhere" }}>{file ? file.name : "เลือกไฟล์ภาพจากเครื่อง"}</b>
+            <div className="muted" style={{ margin: "8px 0 12px" }}>JPG / PNG · ลากมาวางได้บนคอมพิวเตอร์</div>
             <input type="file" accept="image/jpeg,image/png" aria-label="เลือกไฟล์ภาพกระดาน"
               onChange={(e) => pick(e.target.files[0])} />
           </div>
@@ -104,7 +111,7 @@ export default function UploadPage({ projectId, boardId }) {
           </div>
         </div>
 
-        <div className="panel" style={{ flex: 1 }}>
+        <div className="panel grow">
           <b>สถานะการประมวลผล</b>
           {!status && <div className="muted" style={{ marginTop: 8 }}>ยังไม่มีภาพที่กำลังประมวลผล</div>}
           {status && (
