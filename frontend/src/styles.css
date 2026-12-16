@@ -73,11 +73,16 @@ select, input, button, textarea { font: inherit; }
 .banner-danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
 
 /* ---------- กระดาน ---------- */
-.board { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
-.column { flex: 1 0 200px; min-width: 0; min-height: 360px; background: var(--column); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; }
+.board { display: flex; gap: 16px; align-items: stretch; overflow-x: auto; padding-bottom: 8px; }
+.column { flex: 1 0 200px; min-width: 0; min-height: 360px; background: var(--column); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.column-list { flex: 1; min-height: 60px; }
+.column-list .note { margin-bottom: 10px; }
+.column--over { outline: 2px dashed var(--accent); outline-offset: -2px; background: #e1e9f2; }
 .column-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
 .note { display: block; width: 100%; border: 2px solid transparent; background: #fff; color: var(--ink); text-align: left; cursor: pointer; border-radius: 4px; padding: 12px 14px; font-size: 15px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); overflow-wrap: anywhere; }
-.note:disabled { cursor: default; }
+.note--disabled { cursor: default; }
+.note--draggable { cursor: grab; }
+.note--dragging { cursor: grabbing; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
 .note--yellow { background: var(--note-yellow); }
 .note--pink { background: var(--note-pink); }
 .note--blue { background: var(--note-blue); }
@@ -116,9 +121,8 @@ select, input, button, textarea { font: inherit; }
 .table td.title { overflow-wrap: anywhere; min-width: 90px; }
 .status-none { background: #e6e3dc; color: var(--ink); }
 .links { display: flex; gap: 6px; flex-wrap: wrap; }
-.links-manage { margin-top: 6px; }
 @media (min-width: 641px) {
-  .table td.actions { min-width: 284px; }
+  .table td.actions { min-width: 225px; }
   .table td:not(.title):not(.actions) { white-space: nowrap; }
 }
 
@@ -157,6 +161,9 @@ details.data-table th, details.data-table td { padding: 4px 8px; border-top: 1px
 details.data-table th:first-child, details.data-table td:first-child { text-align: left; }
 
 /* ---------- ประวัติ ---------- */
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 8px; }
+.pager-buttons { display: flex; align-items: center; gap: 6px; }
+.pager-page { min-width: 56px; text-align: center; font-size: 14px; font-weight: 600; }
 .day-head { font-weight: 700; font-size: 15px; padding: 12px 0 6px; }
 .hist-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #e6e3dc; }
 .hist-time { width: 48px; flex: none; color: var(--muted); font-size: 13px; padding-top: 2px; }

@@ -1,5 +1,6 @@
 // src/pages/BoardPage.jsx  หน้ากระดานดิจิทัล
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import { Link, useNavigate } from "react-router-dom";
 import { addCard, editCard, effectiveEvents, getBoardState, getEvents } from "../api";
 import { columnNamer, columnsOf } from "../columns";
@@ -30,14 +31,33 @@ function pendingLabel(ev, columnName) {
   }
 }
 
-function Note({ card, tags, onClick, disabled }) {
+// การ์ดที่ลากได้ (@hello-pangea/dnd): การ์ดลอยตามเมาส์ บนมือถือแตะค้างแล้วลาก
+function Note({ card, index, tags, onClick, disabled, canDrag }) {
   const missing = tags.missing;
   return (
-    <button type="button" disabled={disabled} title={disabled ? undefined : tags.pending ? "ไปหน้ายืนยัน" : "แก้ card"} onClick={onClick} className={`note note--${card.color}${missing ? " note--missing" : ""}`}>
-      {card.text}
-      {tags.pending && <div className="note-tag">{tags.pending}</div>}
-      {missing && <div className="note-tag">{missing}</div>}
-    </button>
+    <Draggable draggableId={card.card_id} index={index} isDragDisabled={!canDrag}>
+      {(drag, snapshot) => (
+        <div
+          ref={drag.innerRef}
+          {...drag.draggableProps}
+          {...drag.dragHandleProps}
+          role="button"
+          tabIndex={disabled ? -1 : 0}
+          aria-disabled={disabled}
+          title={disabled ? undefined : tags.pending ? "ไปหน้ายืนยัน" : "กดเพื่อแก้ หรือลากไปคอลัมน์อื่น"}
+          className={["note", `note--${card.color}`, missing && "note--missing", disabled && "note--disabled", canDrag && "note--draggable", snapshot.isDragging && "note--dragging"].filter(Boolean).join(" ")}
+          onClick={disabled ? undefined : onClick}
+          onKeyDown={(e) => {
+            // Enter = เปิดแก้, Space = หยิบการ์ด (ไลบรารีจัดการให้)
+            if (!disabled && e.key === "Enter") { e.preventDefault(); onClick(); }
+          }}
+        >
+          {card.text}
+          {tags.pending && <div className="note-tag">{tags.pending}</div>}
+          {missing && <div className="note-tag">{missing}</div>}
+        </div>
+      )}
+    </Draggable>
   );
 }
 
@@ -50,6 +70,8 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const [confirming, setConfirming] = useState(false); // หน้าต่างยืนยันโครงการเสร็จ
+  const [moving, setMoving] = useState(false); // กำลังบันทึกการย้าย
+  const [notice, setNotice] = useState(null); // null | { text, bad }
   const dialog = useRef(null);
   const locked = isCompleted(project);
   const due = dueInfo(project);
@@ -74,6 +96,7 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
   }, [editing]);
 
   function open(card) {
+    setNotice(null);
     setSaveError(null);
     setEditing({ card });
   }
@@ -92,6 +115,32 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
     } finally {
       setBusy(false);
     }
+  }
+
+  // วาง card ลงคอลัมน์: ย้ายบนจอก่อน แล้วบันทึก ถ้าไม่สำเร็จคืนที่เดิม
+  // วางในคอลัมน์เดิมไม่มีผล เพราะข้อมูลไม่ได้เก็บลำดับของ card
+  async function onDragEnd({ draggableId, source, destination }) {
+    if (!destination || destination.droppableId === source.droppableId || moving) return;
+    const columnId = destination.droppableId;
+    const card = board.cards.find((c) => c.card_id === draggableId);
+    if (!card) return;
+    const before = board.cards;
+    const others = before.filter((c) => c !== card);
+    const next = others.filter((c) => c.state === "active" && c.column_id === columnId)[destination.index];
+    const at = next ? others.indexOf(next) : others.length;
+    setNotice(null);
+    setMoving(true);
+    setBoard((b) => ({ ...b, cards: [...others.slice(0, at), { ...card, column_id: columnId }, ...others.slice(at)] }));
+    try {
+      await editCard(projectId, boardId, card.card_id, { columnId, text: card.text });
+    } catch (err) {
+      setBoard((b) => ({ ...b, cards: before }));
+      setNotice({ text: `ย้าย ${card.text} ไม่สำเร็จ: ${err.message}`, bad: true });
+      setMoving(false);
+      return;
+    }
+    setNotice({ text: `ย้าย ${card.text} ไป ${columnName(columnId)} แล้ว · อย่าลืมย้ายบนกระดานจริงด้วย` });
+    setMoving(false);
   }
 
   if (error) return <div className="page"><div className="banner banner-danger">โหลดกระดานไม่สำเร็จ: {error}</div></div>;
@@ -139,31 +188,48 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
         </Link>
       )}
 
-      <div className="board">
-        {columns.map((col) => {
-          const inCol = cards.filter((c) => c.column_id === col.column_id);
-          return (
-            <section key={col.column_id} className="column" aria-label={col.name}>
-              <div className="column-head">
-                <span>{col.name}</span>
-                <span className="muted">{inCol.length}</span>
-              </div>
-              {inCol.map((card) => (
-                <Note
-                  key={card.card_id}
-                  card={card}
-                  disabled={locked}
-                  onClick={() => (pendingByCard[card.card_id] ? navigate(`/p/${projectId}/review`) : open(card))}
-                  tags={{
-                    pending: pendingByCard[card.card_id] && pendingLabel(pendingByCard[card.card_id], columnName),
-                    missing: missingLabel(card, board),
-                  }}
-                />
-              ))}
-            </section>
-          );
-        })}
-      </div>
+      {notice && (
+        <div className={`banner ${notice.bad ? "banner-danger" : "banner-good"}`} role={notice.bad ? "alert" : "status"}>
+          <span className="wrap-any">{notice.text}</span>
+        </div>
+      )}
+
+      <DragDropContext onDragEnd={onDragEnd} dragHandleUsageInstructions="กด Space เพื่อหยิบการ์ด ใช้ลูกศรซ้ายขวาเพื่อเปลี่ยนคอลัมน์ กด Space อีกครั้งเพื่อวาง หรือ Esc เพื่อยกเลิก">
+        <div className="board">
+          {columns.map((col) => {
+            const inCol = cards.filter((c) => c.column_id === col.column_id);
+            return (
+              <Droppable key={col.column_id} droppableId={col.column_id}>
+                {(dropArea, snapshot) => (
+                  <section className={`column${snapshot.isDraggingOver ? " column--over" : ""}`} aria-label={col.name}>
+                    <div className="column-head">
+                      <span>{col.name}</span>
+                      <span className="muted">{inCol.length}</span>
+                    </div>
+                    <div className="column-list" ref={dropArea.innerRef} {...dropArea.droppableProps}>
+                      {inCol.map((card, index) => (
+                        <Note
+                          key={card.card_id}
+                          card={card}
+                          index={index}
+                          disabled={locked}
+                          canDrag={!locked && !moving && !pendingByCard[card.card_id]}
+                          onClick={() => (pendingByCard[card.card_id] ? navigate(`/p/${projectId}/review`) : open(card))}
+                          tags={{
+                            pending: pendingByCard[card.card_id] && pendingLabel(pendingByCard[card.card_id], columnName),
+                            missing: missingLabel(card, board),
+                          }}
+                        />
+                      ))}
+                      {dropArea.placeholder}
+                    </div>
+                  </section>
+                )}
+              </Droppable>
+            );
+          })}
+        </div>
+      </DragDropContext>
 
       {editing && (
         <dialog ref={dialog} className="dialog" aria-labelledby="card-dialog-title" onClose={() => setEditing(null)}>
