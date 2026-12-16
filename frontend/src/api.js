@@ -10,7 +10,9 @@ import { columnNamer, columnsOf } from "./columns";
 import { computeMetrics } from "./metrics";
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api";
+// เรียกผ่านที่อยู่เดียวกับหน้าเว็บ แล้ว vite ส่งต่อไป backend (ดู vite.config.js)
+// cookie ของ session จึงส่งได้เสมอ ไม่ว่าเปิดด้วย localhost, 127.0.0.1 หรือมือถือ
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 // รหัสข้อผิดพลาดตามข้อเสนอ v0.7 (ข้อ 5) และที่ backend ใช้
 const ERROR_TEXT = {
@@ -24,6 +26,14 @@ const ERROR_TEXT = {
   event_already_reviewed: "รายการนี้ถูกตัดสินไปแล้ว",
   project_not_found: "ไม่พบโครงการนี้",
   board_not_found: "ไม่พบกระดานนี้",
+  snapshot_not_found: "ไม่พบภาพนี้",
+  target_card_not_found: "ไม่พบ card ที่เลือก",
+  only_new_can_be_merged: "รวมได้เฉพาะ card ใหม่ (NEW)",
+  only_jpeg_or_png: "รับเฉพาะไฟล์ JPG หรือ PNG",
+  file_too_large: "ไฟล์ใหญ่เกินไป",
+  bad_taken_at: "เวลาถ่ายไม่ถูกต้อง",
+  "Not Found": "backend ยังไม่รองรับคำสั่งนี้",
+  "Method Not Allowed": "backend ยังไม่รองรับคำสั่งนี้",
   no_snapshot: "ต้องส่งภาพแรกก่อน จึงจะแก้กระดานได้",
 };
 export class ApiError extends Error {
