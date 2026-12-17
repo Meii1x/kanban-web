@@ -27,7 +27,9 @@ function summary(ev, colName) {
     default: return ev.type;
   }
 }
-const titleOf = (ev) => ev.text_after ?? ev.text_before ?? ev.card_id;
+// งาน 2 ไม่แนบข้อความมากับ event ย้าย จึงใช้ข้อความจากการ์ดบนกระดานแทน
+const titleOf = (ev, board) =>
+  ev.text_after ?? ev.text_before ?? board.cards.find((c) => c.card_id === ev.card_id)?.text ?? ev.card_id;
 const pct = (v) => `${Math.round((v ?? 0) * 100)}%`;
 
 function Cue({ label, value }) {
@@ -112,7 +114,7 @@ export default function ReviewPage({ projectId, boardId, project, onProjectsChan
                 onClick={() => { setSelectedId(e.event_id); setMode(null); }}
               >
                 <span>
-                  <b>{titleOf(e)}</b>
+                  <b>{titleOf(e, board)}</b>
                   <div className="muted">{e.type} · {summary(e, colName)}</div>
                 </span>
                 <span className={confClass(e.confidence)}>{pct(e.confidence)}</span>
@@ -123,7 +125,7 @@ export default function ReviewPage({ projectId, boardId, project, onProjectsChan
           <div className="panel stack grow">
             <div>
               <div className="muted">ระบบเสนอ event ประเภท {ev.type}</div>
-              <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4 }}>{titleOf(ev)}</div>
+              <div style={{ fontSize: 24, fontWeight: 700, marginTop: 4 }}>{titleOf(ev, board)}</div>
               <div style={{ marginTop: 4 }}>{summary(ev, colName)} · ภาพ {ev.snapshot_id}</div>
             </div>
 
@@ -133,7 +135,7 @@ export default function ReviewPage({ projectId, boardId, project, onProjectsChan
                 <CardForm
                   key={ev.event_id}
                   columns={columnsOf(project)}
-                  initial={{ text: card?.text ?? titleOf(ev), columnId: card?.column_id ?? ev.to_column_id }}
+                  initial={{ text: card?.text ?? titleOf(ev, board), columnId: card?.column_id ?? ev.to_column_id }}
                   busy={locked || busy}
                   submitLabel="บันทึกผลที่แก้"
                   onSubmit={(v) => run(() => correctEvent(ev.event_id, v))}

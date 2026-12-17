@@ -73,7 +73,7 @@ select, input, button, textarea { font: inherit; }
 .banner-danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
 
 /* ---------- กระดาน ---------- */
-.board { display: flex; gap: 16px; align-items: stretch; overflow-x: auto; padding-bottom: 8px; }
+.board { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; }
 .column { flex: 1 0 200px; min-width: 0; min-height: 360px; background: var(--column); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .column-list { flex: 1; min-height: 60px; }
 .column-list .note { margin-bottom: 10px; }

@@ -12,27 +12,27 @@
  },
  "columns": [
   {
-   "column_id": "col-backlog",
+   "column_id": "backlog",
    "name": "Backlog",
    "role": "waiting"
   },
   {
-   "column_id": "col-todo",
+   "column_id": "todo",
    "name": "To Do",
    "role": "waiting"
   },
   {
-   "column_id": "col-doing",
+   "column_id": "doing",
    "name": "Doing",
    "role": "active"
   },
   {
-   "column_id": "col-review",
+   "column_id": "review",
    "name": "Review",
    "role": "active"
   },
   {
-   "column_id": "col-done",
+   "column_id": "done",
    "name": "Done",
    "role": "done"
   }
@@ -47,27 +47,27 @@
      "name": "กำแพงห้อง Lab 3",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -88,7 +88,7 @@
     "cards": [
      {
       "card_id": "card-snap-prj01-20261201-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เขียน unit test",
       "color": "blue",
       "bbox": [
@@ -108,7 +108,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261201-002",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ตรวจคำผิด (รอบ 2)",
       "color": "yellow",
       "bbox": [
@@ -128,7 +128,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261201-003",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทำ dashboard (รอบ 2)",
       "color": "pink",
       "bbox": [
@@ -148,7 +148,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261201-004",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "สรุปประชุมทีม (เพิ่มรายละเอียด)",
       "color": "yellow",
       "bbox": [
@@ -168,7 +168,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261201-005",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทำวิดีโอสาธิต (รอบ 2)",
       "color": "pink",
       "bbox": [
@@ -188,7 +188,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261201-006",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทำ backup ฐานข้อมูล",
       "color": "pink",
       "bbox": [
@@ -208,7 +208,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261201-007",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รายงานบทที่ 2",
       "color": "blue",
       "bbox": [
@@ -228,7 +228,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261201-008",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รายงานบทที่ 1",
       "color": "pink",
       "bbox": [
@@ -248,7 +248,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261202-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ปรับ UI ตามฟีดแบ็ก",
       "color": "blue",
       "bbox": [
@@ -268,7 +268,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261203-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "เตรียม demo",
       "color": "yellow",
       "bbox": [
@@ -288,7 +288,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261204-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เขียนคู่มือผู้ใช้ (ฉบับแก้)",
       "color": "blue",
       "bbox": [
@@ -308,7 +308,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261205-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "สรุปความต้องการ",
       "color": "yellow",
       "bbox": [
@@ -328,7 +328,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261207-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทำ landing page (เพิ่มรายละเอียด)",
       "color": "pink",
       "bbox": [
@@ -348,7 +348,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261208-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รวบรวมข้อมูล",
       "color": "blue",
       "bbox": [
@@ -368,7 +368,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261210-001",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "เขียนหน้า home",
       "color": "blue",
       "bbox": [
@@ -388,7 +388,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261211-001",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "เขียน test",
       "color": "pink",
       "bbox": [
@@ -408,7 +408,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261212-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เขียน API",
       "color": "blue",
       "bbox": [
@@ -428,7 +428,7 @@
      },
      {
       "card_id": "card-snap-prj01-20261214-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "จัดรูปแบบเอกสาร",
       "color": "blue",
       "bbox": [
@@ -539,7 +539,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -559,7 +559,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -579,7 +579,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -599,7 +599,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -619,7 +619,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -639,7 +639,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -659,7 +659,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -679,7 +679,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -699,8 +699,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.97,
       "method": "mock"
@@ -724,7 +724,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -767,8 +767,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.9,
       "method": "mock"
@@ -792,8 +792,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.98,
       "method": "mock"
@@ -817,8 +817,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.98,
       "method": "mock"
@@ -842,7 +842,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -862,8 +862,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -887,8 +887,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -912,8 +912,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.95,
       "method": "mock"
@@ -937,7 +937,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -980,8 +980,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.86,
       "method": "mock"
@@ -1005,8 +1005,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -1030,7 +1030,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -1050,8 +1050,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.96,
       "method": "mock"
@@ -1075,8 +1075,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -1109,8 +1109,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-06T18:30:00+07:00"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -1142,8 +1142,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.93,
       "method": "mock"
@@ -1190,7 +1190,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -1210,8 +1210,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.82,
       "method": "mock"
@@ -1235,7 +1235,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -1278,8 +1278,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.95,
       "method": "mock"
@@ -1303,8 +1303,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.97,
       "method": "mock"
@@ -1328,8 +1328,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -1376,8 +1376,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.93,
       "method": "mock"
@@ -1401,7 +1401,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -1444,7 +1444,7 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo"
+     "from_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -1464,8 +1464,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -1498,8 +1498,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-11T18:30:00+07:00"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -1531,7 +1531,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -1551,8 +1551,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -1576,7 +1576,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -1596,8 +1596,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.83,
       "method": "mock"
@@ -1621,8 +1621,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.89,
       "method": "mock"
@@ -1646,8 +1646,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.93,
       "method": "mock"
@@ -1671,8 +1671,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.9,
       "method": "mock"
@@ -1696,7 +1696,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo",
+     "to_column_id": "todo",
      "match": {
       "score": 0.66,
       "cues": {
@@ -1727,8 +1727,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.57,
       "cues": {
@@ -1752,11 +1752,11 @@
     "wip": 2,
     "active_cards": 17,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 4,
-     "col-doing": 2,
-     "col-review": 0,
-     "col-done": 11
+     "backlog": 0,
+     "todo": 4,
+     "doing": 2,
+     "review": 0,
+     "done": 11
     },
     "health": "green"
    }
@@ -1770,27 +1770,27 @@
      "name": "กระดาน ทีม B",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -1811,7 +1811,7 @@
     "cards": [
      {
       "card_id": "card-snap-prj02-20261201-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "ตั้งค่า server",
       "color": "yellow",
       "bbox": [
@@ -1831,7 +1831,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-002",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "เก็บแบบสอบถาม",
       "color": "blue",
       "bbox": [
@@ -1851,7 +1851,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-003",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ออกแบบ DB",
       "color": "pink",
       "bbox": [
@@ -1871,7 +1871,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-004",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทำหน้า admin",
       "color": "blue",
       "bbox": [
@@ -1891,7 +1891,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-005",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เขียน unit test (รอบ 2)",
       "color": "pink",
       "bbox": [
@@ -1911,7 +1911,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-006",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "รายงานบทที่ 1",
       "color": "pink",
       "bbox": [
@@ -1931,7 +1931,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261201-007",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "วาด ER",
       "color": "pink",
       "bbox": [
@@ -1951,7 +1951,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261207-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เขียน README",
       "color": "pink",
       "bbox": [
@@ -1971,7 +1971,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261208-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เขียน test",
       "color": "blue",
       "bbox": [
@@ -1991,7 +1991,7 @@
      },
      {
       "card_id": "card-snap-prj02-20261210-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "ติดต่ออาจารย์ที่ปรึกษา",
       "color": "yellow",
       "bbox": [
@@ -2077,7 +2077,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2097,7 +2097,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2117,7 +2117,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2137,7 +2137,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2157,7 +2157,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2177,7 +2177,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2197,7 +2197,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2217,8 +2217,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.85,
       "method": "mock"
@@ -2242,8 +2242,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.85,
       "method": "mock"
@@ -2267,8 +2267,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.85,
       "method": "mock"
@@ -2292,8 +2292,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.95,
       "method": "mock"
@@ -2317,8 +2317,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -2342,8 +2342,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.89,
       "method": "mock"
@@ -2367,8 +2367,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -2392,7 +2392,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2412,7 +2412,7 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo"
+     "from_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2432,8 +2432,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.9,
       "method": "mock"
@@ -2457,7 +2457,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2500,7 +2500,7 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo"
+     "from_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2520,8 +2520,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.97,
       "method": "mock"
@@ -2545,7 +2545,7 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo"
+     "from_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2565,7 +2565,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2585,7 +2585,7 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo"
+     "from_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2605,7 +2605,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo",
+     "to_column_id": "todo",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -2622,11 +2622,11 @@
     "wip": 1,
     "active_cards": 7,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 2,
-     "col-doing": 1,
-     "col-review": 0,
-     "col-done": 4
+     "backlog": 0,
+     "todo": 2,
+     "doing": 1,
+     "review": 0,
+     "done": 4
     },
     "health": "yellow"
    }
@@ -2640,27 +2640,27 @@
      "name": "กระดาน ทีม C",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -2681,7 +2681,7 @@
     "cards": [
      {
       "card_id": "card-snap-prj03-20261201-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ขอสิทธิ์ใช้เซิร์ฟเวอร์",
       "color": "blue",
       "bbox": [
@@ -2701,7 +2701,7 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-002",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ทำ logo",
       "color": "pink",
       "bbox": [
@@ -2721,7 +2721,7 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-003",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "เขียนคู่มือผู้ใช้",
       "color": "blue",
       "bbox": [
@@ -2741,7 +2741,7 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-004",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ติดต่ออาจารย์ที่ปรึกษา",
       "color": "yellow",
       "bbox": [
@@ -2761,7 +2761,7 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-005",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "แปลงเอกสาร",
       "color": "pink",
       "bbox": [
@@ -2781,7 +2781,7 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-006",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เตรียม demo",
       "color": "yellow",
       "bbox": [
@@ -2801,7 +2801,7 @@
      },
      {
       "card_id": "card-snap-prj03-20261201-007",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "นัดสัมภาษณ์ผู้ใช้",
       "color": "pink",
       "bbox": [
@@ -2872,7 +2872,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -2892,7 +2892,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -2912,7 +2912,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2932,7 +2932,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2952,7 +2952,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2972,7 +2972,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -2992,7 +2992,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3012,8 +3012,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -3037,8 +3037,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.97,
       "method": "mock"
@@ -3062,8 +3062,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.94,
       "method": "mock"
@@ -3080,11 +3080,11 @@
     "wip": 3,
     "active_cards": 7,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 3,
-     "col-doing": 3,
-     "col-review": 0,
-     "col-done": 1
+     "backlog": 0,
+     "todo": 3,
+     "doing": 3,
+     "review": 0,
+     "done": 1
     },
     "health": "red"
    }
@@ -3098,27 +3098,27 @@
      "name": "กระดาน ทีม D",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -3139,7 +3139,7 @@
     "cards": [
      {
       "card_id": "card-snap-prj04-20261201-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทำหน้า profile",
       "color": "blue",
       "bbox": [
@@ -3159,7 +3159,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261201-002",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "สรุปผลทดลอง",
       "color": "pink",
       "bbox": [
@@ -3179,7 +3179,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261201-003",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "จัดรูปแบบเอกสาร",
       "color": "yellow",
       "bbox": [
@@ -3199,7 +3199,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261201-004",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ทำ landing page",
       "color": "pink",
       "bbox": [
@@ -3219,7 +3219,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261201-005",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "วาด ER",
       "color": "blue",
       "bbox": [
@@ -3239,7 +3239,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261201-006",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รายงานบทที่ 1",
       "color": "pink",
       "bbox": [
@@ -3259,7 +3259,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261201-007",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รีวิวโค้ด",
       "color": "yellow",
       "bbox": [
@@ -3279,7 +3279,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261203-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "ติดต่ออาจารย์ที่ปรึกษา",
       "color": "blue",
       "bbox": [
@@ -3299,7 +3299,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261206-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ออกแบบ poster",
       "color": "blue",
       "bbox": [
@@ -3319,7 +3319,7 @@
      },
      {
       "card_id": "card-snap-prj04-20261208-001",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ออกแบบ DB",
       "color": "yellow",
       "bbox": [
@@ -3430,7 +3430,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -3450,7 +3450,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3470,7 +3470,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3490,7 +3490,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3510,7 +3510,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3530,7 +3530,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3550,7 +3550,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3570,8 +3570,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.94,
       "method": "mock"
@@ -3595,8 +3595,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.91,
       "method": "mock"
@@ -3620,7 +3620,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3640,8 +3640,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.94,
       "method": "mock"
@@ -3665,8 +3665,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.97,
       "method": "mock"
@@ -3690,8 +3690,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -3724,8 +3724,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-04T18:30:00+07:00"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -3757,8 +3757,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -3782,8 +3782,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -3807,8 +3807,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.94,
       "method": "mock"
@@ -3832,8 +3832,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.95,
       "method": "mock"
@@ -3857,7 +3857,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -3877,8 +3877,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -3902,8 +3902,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.97,
       "method": "mock"
@@ -3927,8 +3927,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -3961,8 +3961,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-07T18:30:00+07:00"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -3994,8 +3994,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.84,
       "method": "mock"
@@ -4019,8 +4019,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -4044,7 +4044,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4064,8 +4064,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -4082,11 +4082,11 @@
     "wip": 2,
     "active_cards": 10,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 1,
-     "col-doing": 2,
-     "col-review": 0,
-     "col-done": 7
+     "backlog": 0,
+     "todo": 1,
+     "doing": 2,
+     "review": 0,
+     "done": 7
     },
     "health": "red"
    }
@@ -4100,27 +4100,27 @@
      "name": "กระดาน ทีม E",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -4146,11 +4146,11 @@
     "wip": 0,
     "active_cards": 0,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 0,
-     "col-doing": 0,
-     "col-review": 0,
-     "col-done": 0
+     "backlog": 0,
+     "todo": 0,
+     "doing": 0,
+     "review": 0,
+     "done": 0
     },
     "health": "no_data"
    }
@@ -4164,27 +4164,27 @@
      "name": "กระดาน ทีม F",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -4205,7 +4205,7 @@
     "cards": [
      {
       "card_id": "card-snap-prj06-20261201-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทดสอบ API",
       "color": "pink",
       "bbox": [
@@ -4225,7 +4225,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-002",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "รวบรวมข้อมูล",
       "color": "yellow",
       "bbox": [
@@ -4245,7 +4245,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-003",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "เชื่อมต่อ payment",
       "color": "blue",
       "bbox": [
@@ -4265,7 +4265,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-004",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "เก็บแบบสอบถาม",
       "color": "blue",
       "bbox": [
@@ -4285,7 +4285,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-005",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "เขียน unit test",
       "color": "yellow",
       "bbox": [
@@ -4305,7 +4305,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-006",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ออกแบบ poster",
       "color": "pink",
       "bbox": [
@@ -4325,7 +4325,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-007",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "วิเคราะห์ข้อมูล",
       "color": "pink",
       "bbox": [
@@ -4345,7 +4345,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261201-008",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ตรวจคำผิด",
       "color": "pink",
       "bbox": [
@@ -4365,7 +4365,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261202-001",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "สรุปความต้องการ",
       "color": "pink",
       "bbox": [
@@ -4385,7 +4385,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261203-001",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ซ้อมพรีเซนต์",
       "color": "yellow",
       "bbox": [
@@ -4405,7 +4405,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261204-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รายงานบทที่ 1",
       "color": "yellow",
       "bbox": [
@@ -4425,7 +4425,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261207-001",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "ทำ dashboard (รอบ 2)",
       "color": "blue",
       "bbox": [
@@ -4445,7 +4445,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261211-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "สรุปผลทดลอง",
       "color": "blue",
       "bbox": [
@@ -4465,7 +4465,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261214-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "ตั้งค่า server",
       "color": "pink",
       "bbox": [
@@ -4485,7 +4485,7 @@
      },
      {
       "card_id": "card-snap-prj06-20261214-002",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "สรุปประชุมทีม",
       "color": "yellow",
       "bbox": [
@@ -4576,7 +4576,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4596,7 +4596,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4616,7 +4616,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4636,7 +4636,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4656,7 +4656,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -4676,7 +4676,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4696,7 +4696,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4716,7 +4716,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4736,8 +4736,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.93,
       "method": "mock"
@@ -4761,7 +4761,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4781,8 +4781,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -4815,8 +4815,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-03T18:30:00+07:00"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -4848,8 +4848,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.6,
       "cues": {
@@ -4882,8 +4882,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-03T18:30:00+07:00"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.6,
       "cues": {
@@ -4915,7 +4915,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -4935,8 +4935,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.83,
       "method": "mock"
@@ -4960,8 +4960,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.9,
       "method": "mock"
@@ -4985,8 +4985,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.93,
       "method": "mock"
@@ -5010,7 +5010,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5030,7 +5030,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5073,8 +5073,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.87,
       "method": "mock"
@@ -5098,8 +5098,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.96,
       "method": "mock"
@@ -5123,8 +5123,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -5157,8 +5157,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-10T18:30:00+07:00"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -5190,8 +5190,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.95,
       "method": "mock"
@@ -5215,8 +5215,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.95,
       "method": "mock"
@@ -5240,7 +5240,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5260,8 +5260,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -5285,8 +5285,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -5310,8 +5310,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.87,
       "method": "mock"
@@ -5335,7 +5335,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5355,7 +5355,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo",
+     "to_column_id": "todo",
      "match": {
       "score": 0.66,
       "cues": {
@@ -5379,11 +5379,11 @@
     "wip": 7,
     "active_cards": 15,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 4,
-     "col-doing": 7,
-     "col-review": 0,
-     "col-done": 4
+     "backlog": 0,
+     "todo": 4,
+     "doing": 7,
+     "review": 0,
+     "done": 4
     },
     "health": "green"
    }
@@ -5397,27 +5397,27 @@
      "name": "กระดาน ทีม G",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -5438,7 +5438,7 @@
     "cards": [
      {
       "card_id": "card-snap-prj07-20261201-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "วิเคราะห์ข้อมูล",
       "color": "pink",
       "bbox": [
@@ -5458,7 +5458,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-002",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ทำ wireframe",
       "color": "pink",
       "bbox": [
@@ -5478,7 +5478,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-003",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รายงานบทที่ 2 (ฉบับแก้)",
       "color": "yellow",
       "bbox": [
@@ -5498,7 +5498,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-004",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "เก็บแบบสอบถาม",
       "color": "yellow",
       "bbox": [
@@ -5518,7 +5518,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-005",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "ตั้งโดเมน (ฉบับแก้)",
       "color": "blue",
       "bbox": [
@@ -5538,7 +5538,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-006",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "วาด ER",
       "color": "blue",
       "bbox": [
@@ -5558,7 +5558,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261201-007",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "ออกแบบ poster",
       "color": "yellow",
       "bbox": [
@@ -5578,7 +5578,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261204-001",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "เตรียม demo",
       "color": "pink",
       "bbox": [
@@ -5598,7 +5598,7 @@
      },
      {
       "card_id": "card-snap-prj07-20261206-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "ตรวจคำผิด",
       "color": "yellow",
       "bbox": [
@@ -5699,7 +5699,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -5719,7 +5719,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5739,7 +5739,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -5759,7 +5759,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5779,7 +5779,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -5799,7 +5799,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5819,7 +5819,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5839,8 +5839,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.82,
       "method": "mock"
@@ -5864,8 +5864,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.94,
       "method": "mock"
@@ -5889,8 +5889,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.88,
       "method": "mock"
@@ -5914,8 +5914,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.84,
       "method": "mock"
@@ -5939,7 +5939,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -5959,8 +5959,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.85,
       "method": "mock"
@@ -5984,8 +5984,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -6018,8 +6018,8 @@
       "reviewer": "admin@example.com",
       "reviewed_at": "2026-12-05T18:30:00+07:00"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.6,
       "cues": {
@@ -6051,7 +6051,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -6094,8 +6094,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.87,
       "method": "mock"
@@ -6119,8 +6119,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.97,
       "method": "mock"
@@ -6144,8 +6144,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -6169,8 +6169,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.92,
       "method": "mock"
@@ -6210,11 +6210,11 @@
     "wip": 1,
     "active_cards": 9,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 2,
-     "col-doing": 1,
-     "col-review": 0,
-     "col-done": 6
+     "backlog": 0,
+     "todo": 2,
+     "doing": 1,
+     "review": 0,
+     "done": 6
     },
     "health": "yellow"
    }
@@ -6228,27 +6228,27 @@
      "name": "กระดาน ทีม H",
      "columns": [
       {
-       "column_id": "col-backlog",
+       "column_id": "backlog",
        "name": "Backlog",
        "role": "waiting"
       },
       {
-       "column_id": "col-todo",
+       "column_id": "todo",
        "name": "To Do",
        "role": "waiting"
       },
       {
-       "column_id": "col-doing",
+       "column_id": "doing",
        "name": "Doing",
        "role": "active"
       },
       {
-       "column_id": "col-review",
+       "column_id": "review",
        "name": "Review",
        "role": "active"
       },
       {
-       "column_id": "col-done",
+       "column_id": "done",
        "name": "Done",
        "role": "done"
       }
@@ -6267,7 +6267,7 @@
     "cards": [
      {
       "card_id": "card-snap-prj08-20261201-001",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "แก้บั๊กหน้า cart",
       "color": "yellow",
       "bbox": [
@@ -6287,7 +6287,7 @@
      },
      {
       "card_id": "card-snap-prj08-20261201-002",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รายงานบทที่ 2",
       "color": "pink",
       "bbox": [
@@ -6307,7 +6307,7 @@
      },
      {
       "card_id": "card-snap-prj08-20261201-003",
-      "column_id": "col-doing",
+      "column_id": "doing",
       "text": "เลือกสี theme",
       "color": "yellow",
       "bbox": [
@@ -6327,7 +6327,7 @@
      },
      {
       "card_id": "card-snap-prj08-20261201-004",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "รายงานบทที่ 1",
       "color": "yellow",
       "bbox": [
@@ -6347,7 +6347,7 @@
      },
      {
       "card_id": "card-snap-prj08-20261201-005",
-      "column_id": "col-todo",
+      "column_id": "todo",
       "text": "เขียนคู่มือผู้ใช้",
       "color": "yellow",
       "bbox": [
@@ -6367,7 +6367,7 @@
      },
      {
       "card_id": "card-snap-prj08-20261201-006",
-      "column_id": "col-done",
+      "column_id": "done",
       "text": "หน้า login",
       "color": "yellow",
       "bbox": [
@@ -6423,7 +6423,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -6443,7 +6443,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -6463,7 +6463,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -6483,7 +6483,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -6503,7 +6503,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-todo"
+     "to_column_id": "todo"
     },
     {
      "schema_version": "1.0",
@@ -6523,7 +6523,7 @@
      "decision": {
       "source": "auto"
      },
-     "to_column_id": "col-doing"
+     "to_column_id": "doing"
     },
     {
      "schema_version": "1.0",
@@ -6543,8 +6543,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.87,
       "method": "mock"
@@ -6568,8 +6568,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.91,
       "method": "mock"
@@ -6593,8 +6593,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-doing",
-     "to_column_id": "col-done",
+     "from_column_id": "doing",
+     "to_column_id": "done",
      "match": {
       "score": 0.93,
       "method": "mock"
@@ -6618,8 +6618,8 @@
      "decision": {
       "source": "auto"
      },
-     "from_column_id": "col-todo",
-     "to_column_id": "col-doing",
+     "from_column_id": "todo",
+     "to_column_id": "doing",
      "match": {
       "score": 0.9,
       "method": "mock"
@@ -6636,11 +6636,11 @@
     "wip": 1,
     "active_cards": 6,
     "cards_by_column": {
-     "col-backlog": 0,
-     "col-todo": 2,
-     "col-doing": 1,
-     "col-review": 0,
-     "col-done": 3
+     "backlog": 0,
+     "todo": 2,
+     "doing": 1,
+     "review": 0,
+     "done": 3
     },
     "health": "red"
    }
