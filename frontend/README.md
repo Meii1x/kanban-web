@@ -1,16 +1,283 @@
-# React + Vite
+# Wall-to-Digital Kanban - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+หน้าเว็บของระบบที่เปลี่ยนภาพถ่ายกระดาน Kanban บนผนังให้เป็นกระดานดิจิทัล ใช้ดูกระดาน ประวัติ และตัวชี้วัด ส่งภาพประจำวัน และให้คนยืนยันผลที่ระบบไม่แน่ใจ
 
-Currently, two official plugins are available:
+เว็บรันได้ 2 โหมด
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| โหมด | ใช้เมื่อ | ต้องมี backend |
+|---|---|---|
+| ทดลอง (ค่าเริ่มต้น) | ดูหน้าตา ทดลองใช้ หรือพัฒนาหน้าเว็บ | ไม่ต้อง |
+| ใช้งานจริง | ต่อกับ backend และอ่านภาพจริง | ต้อง |
 
-## React Compiler
+## 1. เริ่มใช้งาน (โหมดทดลอง)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### สิ่งที่ต้องติดตั้งก่อน
 
-## Expanding the Oxlint configuration
+- Node.js 20.19 ขึ้นไปในสาย 20 หรือ 22.12 ขึ้นไป (เช็กด้วย `node -v`)
+- Git
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### ขั้นตอน
+
+```bash
+git clone https://github.com/Meii1x/kanban-web.git
+cd kanban-web/frontend
+npm install
+npm run dev
+```
+
+เปิด `http://localhost:5173` แล้วเข้าสู่ระบบด้วยบัญชีทดลอง
+
+| สิทธิ์ | อีเมล | รหัสผ่าน |
+|---|---|---|
+| ผู้ดูแลกระดาน | `manager@example.com` | `admin1234` |
+| ผู้บริหาร | `executive@example.com` | `admin1234` |
+
+> **สำคัญ:** ต้องรัน `npm install` ในโฟลเดอร์ `frontend` ก่อนรันครั้งแรก และทุกครั้งที่ดึงโค้ดใหม่แล้ว `package.json` เปลี่ยน คำสั่งนี้ติดตั้ง `@hello-pangea/dnd` ที่ใช้ลากย้ายการ์ดให้ด้วย ถ้าไม่ได้ติดตั้ง เว็บจะเปิดไม่ขึ้น
+
+ในโหมดทดลอง สิ่งที่แก้ไว้จะหายเมื่อรีเฟรชหน้า และภาพที่อัปโหลดไม่ได้ถูกอ่านจริง
+
+## 2. ต่อกับ backend จริง
+
+1. ตั้งค่าและรัน [Kanban-BE](https://github.com/670710720/Kanban-BE) ให้ทำงานที่พอร์ต 8000 โดยไฟล์ `.env` ของ backend ต้องมี `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` และ `SECRET_KEY`
+
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+
+2. ในโฟลเดอร์ `frontend` ของโปรเจกต์นี้ คัดลอก `.env.example` เป็น `.env.local`
+
+   ```powershell
+   # Windows PowerShell
+   Copy-Item .env.example .env.local
+   ```
+
+   ```bash
+   # macOS / Linux
+   cp .env.example .env.local
+   ```
+
+3. แก้ค่าใน `.env.local`
+
+   ```env
+   VITE_USE_MOCK=false
+   ```
+
+4. เปิดอีก terminal หนึ่ง แล้วรันหน้าเว็บ ถ้ารันอยู่แล้วให้กด `Ctrl+C` แล้วรันใหม่ เพราะค่าใน `.env.local` อ่านตอนเริ่มเท่านั้น
+
+   ```bash
+   npm run dev
+   ```
+
+5. เข้าสู่ระบบด้วยบัญชีที่ตั้งไว้ใน `.env` ของ backend (บัญชีทดลองใช้ในโหมดนี้ไม่ได้)
+
+ถ้าต้องการให้ระบบอ่านภาพจริง backend ต้องเปิดทั้ง `TRACK2_ENABLED=true` และ `TRACK1_MODE` เป็น `http` หรือ `python`
+
+### ค่าใน `.env.local`
+
+| ตัวแปร | ความหมาย | ค่าเริ่มต้น |
+|---|---|---|
+| `VITE_USE_MOCK` | `false` = ใช้ backend จริง ค่าอื่นหรือไม่ตั้ง = โหมดทดลอง | โหมดทดลอง |
+| `BACKEND_URL` | ที่อยู่ backend ที่ Vite ส่งต่อ `/api` ไปให้ | `http://127.0.0.1:8000` |
+
+ไฟล์ `.env.local` ไม่ถูก commit ขึ้น Git แต่ละคนต้องสร้างเอง
+
+## 3. สิทธิ์ผู้ใช้
+
+| หน้า / การทำงาน | ผู้ดูแลกระดาน (`board_manager`) | ผู้บริหาร (`executive`) |
+|---|---|---|
+| ภาพรวม และ Export PDF | ได้ | ได้ |
+| กระดาน | ดูและแก้ได้ | ดูอย่างเดียว |
+| ประวัติ | ได้ | ได้ |
+| ส่งภาพ | ได้ | ไม่ได้ |
+| ยืนยันผล | ได้ | ไม่ได้ |
+| Dashboard ของโครงการ | ไม่ได้ | ได้ |
+| สร้าง / แก้ไข / ลบโครงการ | ได้ | ไม่ได้ |
+| ยืนยันว่าโครงการเสร็จ / เปิดโครงการอีกครั้ง | ไม่ได้ | ได้ |
+
+- แก้สิทธิ์ฝั่งหน้าเว็บได้ที่ `src/roles.js` ไฟล์เดียว
+- หน้าเว็บแค่ซ่อนหน้าและปุ่ม การกันสิทธิ์จริงต้องทำที่ backend
+- ถ้า backend ไม่ส่ง `role` มา เว็บจะแสดงทุกหน้าและทุกปุ่ม
+
+## 4. หน้าต่าง ๆ ในเว็บ
+
+| หน้า | Path | ใช้ทำอะไร |
+|---|---|---|
+| ภาพรวม | `/portfolio` | ดูสถานะทุกโครงการ ค้นหา กรอง เรียง และจัดการโครงการ |
+| กระดาน | `/p/:projectId` | ดูการ์ดใน 5 คอลัมน์ เพิ่ม แก้ข้อความ แก้สี และลากย้ายการ์ด |
+| ประวัติ | `/p/:projectId/history` | ดูการเปลี่ยนแปลงของการ์ด ค้นหาจากข้อความของงาน |
+| ส่งภาพ | `/p/:projectId/upload` | อัปโหลดภาพกระดานและดูสถานะการประมวลผล |
+| ยืนยันผล | `/p/:projectId/review` | ยืนยัน แก้ หรือปฏิเสธผลที่ระบบไม่แน่ใจ |
+| Dashboard | `/p/:projectId/dashboard` | ดูตัวชี้วัดของโครงการ และ Export PDF |
+
+### ลำดับการใช้งานประจำวัน
+
+1. ผู้ดูแลกระดานสร้างโครงการ (ครั้งแรกครั้งเดียว)
+2. ถ่ายภาพกระดาน แล้วอัปโหลดที่หน้าส่งภาพ รับไฟล์ JPG หรือ PNG ขนาดไม่เกิน 15 MB และเวลาถ่ายต้องใหม่กว่าภาพล่าสุด
+3. ตรวจรายการที่หน้ายืนยันผล รายการที่ยังรอยืนยันจะไม่ถูกนับในตัวชี้วัด
+4. ผู้บริหารดูผลที่หน้าภาพรวมและ Dashboard
+
+### การย้ายการ์ด
+
+- **คอมพิวเตอร์:** กดการ์ดค้างแล้วลากไปคอลัมน์อื่น
+- **มือถือ:** แตะค้างแล้วลาก
+- **คีย์บอร์ด:** เลือกการ์ด กด `Space` ใช้ลูกศรซ้ายขวา แล้วกด `Space` อีกครั้งเพื่อวาง
+- กดที่การ์ดหนึ่งครั้งเพื่อแก้ข้อความ คอลัมน์ หรือสี
+
+การ์ดที่รอยืนยันจะลากไม่ได้จนกว่าจะยืนยันผลก่อน และเมื่อย้ายการ์ดในเว็บแล้ว **ต้องย้ายบนกระดานจริงด้วย** ไม่อย่างนั้นภาพครั้งถัดไปจะทำให้การ์ดกลับไปอยู่ตามกระดานจริง
+
+## 5. ข้อมูลเดินทางอย่างไร
+
+```text
+ภาพถ่ายกระดาน
+     |
+     v
+ Frontend  --อัปโหลด-->  Backend (FastAPI + PostgreSQL)
+     ^                      |
+     |                      +--> track1  อ่านภาพ: ข้อความ สี และคอลัมน์ของโน้ต
+     |                      |
+     |                      +--> track2  เทียบกับภาพก่อน: การ์ดไหนใหม่ ย้าย หรือหายไป
+     |                      |
+     +---กระดาน / ประวัติ / ตัวชี้วัด---+
+```
+
+Frontend คุยกับ backend เท่านั้น ไม่ได้เรียก track1 หรือ track2 เอง
+
+### คำที่ควรรู้
+
+| ชนิดเหตุการณ์ | ชื่อในเว็บ | ความหมาย |
+|---|---|---|
+| `NEW` | ใหม่ | พบการ์ดใหม่ |
+| `MOVED` | ย้าย | การ์ดเปลี่ยนคอลัมน์ |
+| `EDITED` | แก้ข้อความ | ข้อความบนการ์ดเปลี่ยน |
+| `REMOVED` | เอาออก | ไม่พบการ์ดบนกระดานแล้ว |
+| `RESTORED` | กลับมา | การ์ดที่เคยหายกลับมาอยู่บนกระดาน |
+
+| สถานะ | ความหมาย |
+|---|---|
+| `proposed` | ระบบไม่แน่ใจ รอคนยืนยัน |
+| `applied` | ผ่านแล้ว และถูกนับในตัวชี้วัด |
+| `rejected` | ถูกปฏิเสธ |
+
+คอลัมน์มาตรฐานมี 5 คอลัมน์: Backlog, To Do, Doing, Review และ Done โดย WIP นับเฉพาะ Doing กับ Review
+
+## 6. โครงสร้างโปรเจกต์
+
+```text
+frontend/
+├── .env.example            ตัวอย่างค่าตั้งต้น คัดลอกเป็น .env.local
+├── index.html
+├── package.json            รายการ library และคำสั่ง
+├── vite.config.js          ตั้งค่า Vite และส่งต่อ /api ไป backend
+├── public/                 ไอคอนของเว็บ
+└── src/
+    ├── main.jsx            จุดเริ่มต้นของเว็บ
+    ├── App.jsx             เส้นทางของหน้า แถบเมนู และการเข้าสู่ระบบ
+    ├── api.js              จุดเดียวที่เรียก backend และสลับโหมดทดลอง
+    ├── roles.js            สิทธิ์ของแต่ละ role
+    ├── styles.css          หน้าตาทั้งเว็บ และรูปแบบหน้า PDF
+    ├── columns.js          ชื่อและลำดับคอลัมน์ของโครงการ
+    ├── projectInfo.js      กำหนดเสร็จและสถานะเสร็จของโครงการ
+    ├── search.js           เทียบคำค้นหา
+    ├── exportPdf.js        Export PDF ผ่านหน้าต่างพิมพ์ของ browser
+    ├── boardRules.js       กฎของกระดาน (โหมดทดลองเท่านั้น)
+    ├── metrics.js          คำนวณตัวชี้วัด (โหมดทดลองเท่านั้น)
+    ├── data/               ข้อมูลจำลองของโหมดทดลอง
+    ├── components/
+    │   ├── CardForm.jsx         ฟอร์มเพิ่มและแก้การ์ด
+    │   ├── CompletedBanner.jsx  แถบบอกว่าโครงการเสร็จแล้ว
+    │   ├── Pager.jsx            ปุ่มเลื่อนหน้า
+    │   └── ProjectDialog.jsx    หน้าต่างสร้าง แก้ไข ลบ และยืนยันเสร็จ
+    └── pages/
+        ├── LoginPage.jsx        เข้าสู่ระบบ
+        ├── PortfolioPage.jsx    ภาพรวมทุกโครงการ
+        ├── BoardPage.jsx        กระดาน
+        ├── HistoryPage.jsx      ประวัติ
+        ├── UploadPage.jsx       ส่งภาพ
+        ├── ReviewPage.jsx       ยืนยันผล
+        └── DashboardPage.jsx    Dashboard ของโครงการ
+```
+
+### อยากแก้อะไร ไปที่ไหน
+
+| อยากแก้ | ไฟล์ |
+|---|---|
+| ใครเห็นหน้าหรือปุ่มไหน | `src/roles.js` |
+| สี ขนาด ระยะห่าง | `src/styles.css` |
+| จำนวนโครงการต่อหน้า | `PAGE_SIZE` ใน `src/pages/PortfolioPage.jsx` |
+| จำนวนประวัติต่อหน้า | `PAGE_SIZE` ใน `src/pages/HistoryPage.jsx` |
+| Path ของ API หรือข้อความ error | `src/api.js` |
+| ข้อมูลจำลอง | `src/data/mockData.json` |
+
+## 7. เทคโนโลยีที่ใช้
+
+| Library | ใช้ทำอะไร |
+|---|---|
+| React 19 | สร้างหน้าเว็บ |
+| Vite 8 | รันตอนพัฒนาและ build |
+| React Router 7 | เปลี่ยนหน้า |
+| `@hello-pangea/dnd` | ลากย้ายการ์ด |
+| Oxlint | ตรวจโค้ด |
+
+## 8. คำสั่งที่ใช้บ่อย
+
+รันในโฟลเดอร์ `frontend`
+
+| คำสั่ง | ใช้ทำอะไร |
+|---|---|
+| `npm install` | ติดตั้ง library ทั้งหมด |
+| `npm run dev` | รันเว็บตอนพัฒนา |
+| `npm run dev -- --host` | รันให้มือถือใน Wi-Fi เดียวกันเปิดได้ (ใช้ที่อยู่ `Network` ที่แสดงใน terminal) |
+| `npm run lint` | ตรวจโค้ด |
+| `npm run build` | สร้างไฟล์สำหรับนำขึ้น server ในโฟลเดอร์ `dist` |
+
+ถ้านำ `dist` ขึ้น server ต้องตั้งให้ server ส่งต่อ `/api` ไป backend ด้วย เพราะการส่งต่อใน `vite.config.js` ใช้ตอนพัฒนาเท่านั้น
+
+## 9. API ที่หน้าเว็บเรียก
+
+ทุก path ขึ้นต้นด้วย `/api` และเรียกผ่าน `src/api.js` เท่านั้น
+
+| Method | Path | ใช้ทำอะไร |
+|---|---|---|
+| POST | `/auth/login` | เข้าสู่ระบบ ตอบ `{ email, role }` |
+| POST | `/auth/logout` | ออกจากระบบ |
+| GET | `/auth/me` | ผู้ใช้ปัจจุบัน ตอบ `{ email, role }` |
+| GET | `/projects` | รายการโครงการ |
+| POST | `/projects` | สร้างโครงการ |
+| PATCH | `/projects/{project_id}` | แก้ไขโครงการ |
+| DELETE | `/projects/{project_id}` | ลบโครงการ |
+| POST | `/projects/{project_id}/complete` | ยืนยันว่าโครงการเสร็จ |
+| POST | `/projects/{project_id}/reopen` | เปิดโครงการอีกครั้ง |
+| GET | `/portfolio` | ตัวเลขหน้าภาพรวม |
+| GET | `/projects/{project_id}/metrics` | ตัวชี้วัดหน้า Dashboard |
+| GET | `/projects/{project_id}/events` | ประวัติ |
+| GET | `/projects/{project_id}/boards/{board_id}/state` | การ์ดบนกระดาน |
+| POST | `/projects/{project_id}/boards/{board_id}/cards` | เพิ่มการ์ด |
+| PATCH | `/projects/{project_id}/boards/{board_id}/cards/{card_id}` | แก้ ย้าย หรือเปลี่ยนสีการ์ด |
+| POST | `/projects/{project_id}/boards/{board_id}/snapshots` | อัปโหลดภาพ |
+| GET | `/snapshots/{snapshot_id}/status` | สถานะการประมวลผลภาพ |
+| POST | `/events/{event_id}/decision` | ยืนยันหรือปฏิเสธผล |
+| POST | `/events/{event_id}/correct` | แก้ผลให้ถูกต้อง |
+| POST | `/events/{event_id}/merge` | รวมการ์ดใหม่เข้ากับการ์ดเดิม |
+
+เมื่อเกิดข้อผิดพลาด backend ตอบ `{ "detail": "รหัส" }` แล้วหน้าเว็บแปลงเป็นข้อความไทยจาก `ERROR_TEXT` ใน `src/api.js`
+
+## 10. ปัญหาที่พบบ่อย
+
+| อาการ | วิธีแก้ |
+|---|---|
+| `'vite' is not recognized` หรือ `vite: not found` | ยังไม่ได้ติดตั้ง library ให้รัน `npm install` ในโฟลเดอร์ `frontend` ก่อน |
+| `Failed to resolve import "@hello-pangea/dnd"` | หยุดเว็บ รัน `npm install` ในโฟลเดอร์ `frontend` แล้วรัน `npm run dev` ใหม่ |
+| PowerShell แจ้งว่า `npm.ps1 cannot be loaded` | ใช้ `npm.cmd install` และ `npm.cmd run dev` แทน หรือรันใน Command Prompt |
+| `npm` หา `package.json` ไม่เจอ | ยังไม่ได้เข้าโฟลเดอร์ ให้รัน `cd frontend` ก่อน |
+| แก้ `.env.local` แล้วไม่เปลี่ยน | กด `Ctrl+C` แล้วรัน `npm run dev` ใหม่ |
+| เข้าสู่ระบบในโหมดใช้งานจริงไม่ได้ | เช็กว่า backend รันอยู่ และใช้บัญชีใน `.env` ของ backend |
+| แก้สีการ์ดแล้วสีไม่เปลี่ยน หรือเห็นทุกเมนู | backend ยังเป็นรุ่นที่ไม่รองรับการแก้สี หรือยังไม่ส่ง `role` |
+| อัปโหลดแล้วแจ้งว่าภาพเก่ากว่าภาพล่าสุด | ตรวจเวลาถ่าย ต้องใหม่กว่าภาพล่าสุดของโครงการนั้น |
+| `Found another Vite dev process for this project` | เปิดเว็บนี้ค้างไว้ใน terminal อื่นแล้ว ใช้ที่อยู่เดิมได้เลย หรือกด `Ctrl+C` ใน terminal นั้นก่อนรันใหม่ |
+| เว็บขึ้นพอร์ตอื่นที่ไม่ใช่ 5173 | มีเว็บอื่นใช้พอร์ตนี้อยู่ ให้เปิดตามที่อยู่ที่แสดงใน terminal |
+
+## 11. ข้อควรระวัง
+
+- ห้าม commit `.env.local` หรือรหัสผ่านจริงขึ้น Git
+- บัญชีทดลองใช้ได้เฉพาะโหมดทดลอง ห้ามนำรหัสนี้ไปใช้กับระบบจริง
+- ถ้าเพิ่ม library ใหม่ ต้อง commit ทั้ง `package.json` และ `package-lock.json` ไม่อย่างนั้นคนอื่นจะรันไม่ได้
