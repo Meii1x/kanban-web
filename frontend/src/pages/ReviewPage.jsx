@@ -44,7 +44,7 @@ function Cue({ label, value }) {
   );
 }
 
-export default function ReviewPage({ projectId, boardId, project, onProjectsChanged }) {
+export default function ReviewPage({ projectId, boardId, project, onProjectsChanged, user }) {
   const [board, setBoard] = useState(null);
   const [items, setItems] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
@@ -98,7 +98,7 @@ export default function ReviewPage({ projectId, boardId, project, onProjectsChan
         <div className="page-sub">เฉพาะรายการที่ระบบไม่แน่ใจ ที่เหลือผ่านอัตโนมัติ</div>
       </div>
 
-      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} />
+      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} user={user} />
       {actionError && <div className="banner banner-danger" role="alert">บันทึกไม่สำเร็จ: {actionError}</div>}
 
       {!ev ? (

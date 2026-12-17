@@ -135,7 +135,8 @@ export function merge(store, eventId, targetCardId, reviewer) {
     writeHuman(store, target, "MOVED", { columnId, at, reviewer });
   }
   if (dup) {
-    for (const k of ["bbox", "color", "embedding", "last_seen_snapshot_id", "last_seen_at"]) target[k] = dup[k];
+    // คงสีของ card เดิม เพราะสีจากภาพอาจอ่านผิด
+    for (const k of ["bbox", "embedding", "last_seen_snapshot_id", "last_seen_at"]) target[k] = dup[k];
     store.board.cards = store.board.cards.filter((c) => c !== dup);
   }
 }
@@ -147,10 +148,11 @@ const currentAt = (store) => {
 };
 
 // คนแก้ข้อความหรือย้ายคอลัมน์บนกระดาน
-export function editCard(store, cardId, { columnId, text }, reviewer) {
+export function editCard(store, cardId, { columnId, text, color }, reviewer) {
   const card = findCard(store, cardId);
   if (!card) throw new Error("unknown_card");
   writeChanges(store, card, { columnId, text: cleanText(text), at: currentAt(store), reviewer });
+  if (color) card.color = color; // ไม่มี event ชนิดแก้สี จึงไม่ขึ้นในประวัติ
 }
 
 // คนเพิ่ม card เอง

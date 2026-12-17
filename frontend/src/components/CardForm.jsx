@@ -6,8 +6,8 @@ const COLORS = [["yellow", "เหลือง"], ["pink", "ชมพู"], ["bl
 export default function CardForm({ columns, initial, askColor = false, busy, submitLabel, onSubmit, onCancel }) {
   const [text, setText] = useState(initial.text);
   const [columnId, setColumnId] = useState(initial.columnId);
-  const [color, setColor] = useState("yellow");
-  const same = text.trim() === initial.text && columnId === initial.columnId;
+  const [color, setColor] = useState(initial.color ?? "yellow");
+  const same = text.trim() === initial.text && columnId === initial.columnId && (!askColor || color === initial.color);
 
   return (
     <form className="stack" onSubmit={(e) => { e.preventDefault(); onSubmit({ text, columnId, color }); }}>

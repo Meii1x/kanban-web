@@ -1,7 +1,8 @@
 // src/pages/LoginPage.jsx  หน้าเข้าสู่ระบบ (อีเมล + รหัสผ่าน)
 // ไม่มีหน้าสมัคร บัญชีเพิ่มผ่านคำสั่งใน terminal ฝั่ง backend เท่านั้น
 import { useState } from "react";
-import { MOCK_HINT, USE_MOCK, login } from "../api";
+import { MOCK_ACCOUNTS, USE_MOCK, login } from "../api";
+import { roleLabel } from "../roles";
 
 export default function LoginPage({ onLogin }) {
   const [email, setEmail] = useState("");
@@ -50,7 +51,8 @@ export default function LoginPage({ onLogin }) {
 
       {USE_MOCK && (
         <div className="muted">
-          โหมดทดลอง (ยังไม่ต่อ backend): ใช้ {MOCK_HINT.email} / {MOCK_HINT.password}
+          โหมดทดลอง (ยังไม่ต่อ backend): ใช้บัญชีใดก็ได้
+          {MOCK_ACCOUNTS.map((a) => <div key={a.email}>{roleLabel(a)}: {a.email} / {a.password}</div>)}
         </div>
       )}
     </div>

@@ -8,6 +8,7 @@ import CardForm from "../components/CardForm";
 import CompletedBanner from "../components/CompletedBanner";
 import ProjectDialog from "../components/ProjectDialog";
 import { dueInfo, isCompleted } from "../projectInfo";
+import { can } from "../roles";
 
 // ป้าย "ไม่พบในภาพล่าสุด": card ที่ active แต่ last_seen ไม่ทันภาพล่าสุด
 // นับจำนวนภาพที่ไม่พบจากตำแหน่งใน recent_snapshots (ใหม่สุดอยู่ก่อน)
@@ -61,7 +62,7 @@ function Note({ card, index, tags, onClick, disabled, canDrag }) {
   );
 }
 
-export default function BoardPage({ projectId, boardId, project, projects, onProjectsChanged }) {
+export default function BoardPage({ projectId, boardId, project, projects, onProjectsChanged, user }) {
   const [board, setBoard] = useState(null);
   const [events, setEvents] = useState([]);
   const [error, setError] = useState(null);
@@ -74,6 +75,8 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
   const [notice, setNotice] = useState(null); // null | { text, bad }
   const dialog = useRef(null);
   const locked = isCompleted(project);
+  const canEdit = can(user, "edit_card") && !locked; // เพิ่ม แก้ ย้าย card
+  const canComplete = can(user, "complete") && !locked;
   const due = dueInfo(project);
   const navigate = useNavigate();
   const columns = columnsOf(project);
@@ -166,22 +169,22 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
         </div>
         <div className="page-sub">กำหนดเสร็จ {due.date}{due.left && <> · <b className={due.cls}>{due.left}</b></>}</div>
         </div>
-        {!locked && (
+        {(canEdit || canComplete) && (
           <div className="btn-row">
-            {!isEmpty && <button type="button" className="btn btn-soft" onClick={() => open(null)}>+ เพิ่ม card</button>}
-            <button type="button" className="btn btn-good" onClick={() => setConfirming(true)}>ยืนยันว่าโครงการเสร็จ</button>
+            {canEdit && !isEmpty && <button type="button" className="btn btn-soft" onClick={() => open(null)}>+ เพิ่ม card</button>}
+            {canComplete && <button type="button" className="btn btn-good" onClick={() => setConfirming(true)}>ยืนยันว่าโครงการเสร็จ</button>}
           </div>
         )}
       </div>
 
-      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} />
+      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} user={user} />
       {confirming && (
         <ProjectDialog mode="complete" project={project} projects={projects}
           onClose={() => setConfirming(false)}
           onDone={() => { setConfirming(false); onProjectsChanged().catch((e) => setError(e.message)); }} />
       )}
 
-      {!locked && pendingEvents.length > 0 && (
+      {!locked && can(user, "review") && pendingEvents.length > 0 && (
         <Link to={`/p/${projectId}/review`} className="banner">
           <span>มี {pendingEvents.length} รายการที่ระบบไม่แน่ใจ รอคุณยืนยัน</span>
           <b>ไปหน้ายืนยัน →</b>
@@ -212,8 +215,8 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
                           key={card.card_id}
                           card={card}
                           index={index}
-                          disabled={locked}
-                          canDrag={!locked && !moving && !pendingByCard[card.card_id]}
+                          disabled={!canEdit}
+                          canDrag={canEdit && !moving && !pendingByCard[card.card_id]}
                           onClick={() => (pendingByCard[card.card_id] ? navigate(`/p/${projectId}/review`) : open(card))}
                           tags={{
                             pending: pendingByCard[card.card_id] && pendingLabel(pendingByCard[card.card_id], columnName),
@@ -234,12 +237,12 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
       {editing && (
         <dialog ref={dialog} className="dialog" aria-labelledby="card-dialog-title" onClose={() => setEditing(null)}>
           <h2 id="card-dialog-title">{editing.card ? "แก้ card" : "เพิ่ม card"}</h2>
-          <p className="muted">บันทึกในประวัติว่าคนแก้ · อย่าลืมแก้บนกระดานจริงให้ตรงกัน</p>
+          <p className="muted">บันทึกในประวัติว่าคนแก้ (ยกเว้นการแก้สี) · อย่าลืมแก้บนกระดานจริงให้ตรงกัน</p>
           {saveError && <div className="banner banner-danger" role="alert">บันทึกไม่สำเร็จ: {saveError}</div>}
           <CardForm
             columns={columns}
-            initial={editing.card ? { text: editing.card.text, columnId: editing.card.column_id } : { text: "", columnId: columns[0]?.column_id }}
-            askColor={!editing.card}
+            initial={editing.card ? { text: editing.card.text, columnId: editing.card.column_id, color: editing.card.color } : { text: "", columnId: columns[0]?.column_id }}
+            askColor
             busy={busy}
             submitLabel={editing.card ? "บันทึก" : "เพิ่ม card"}
             onSubmit={save}
@@ -248,7 +251,7 @@ export default function BoardPage({ projectId, boardId, project, projects, onPro
         </dialog>
       )}
 
-      {isEmpty && !locked && (
+      {isEmpty && !locked && can(user, "upload") && (
         <div className="panel" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <div>
             <b>เริ่มจากส่งภาพแรก</b>

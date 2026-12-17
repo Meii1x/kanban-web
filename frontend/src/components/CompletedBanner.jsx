@@ -2,11 +2,13 @@
 import { useState } from "react";
 import { reopenProject } from "../api";
 import { isCompleted } from "../projectInfo";
+import { can } from "../roles";
 
-export default function CompletedBanner({ project, onProjectsChanged }) {
+export default function CompletedBanner({ project, onProjectsChanged, user }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   if (!isCompleted(project)) return null;
+  const canReopen = can(user, "complete");
 
   async function reopen() {
     setBusy(true);
@@ -24,10 +26,10 @@ export default function CompletedBanner({ project, onProjectsChanged }) {
   return (
     <div className="banner banner-good">
       <span>
-        <b>โครงการนี้เสร็จแล้ว</b> ดูข้อมูลได้ แต่ส่งภาพและแก้ card ไม่ได้จนกว่าจะเปิดอีกครั้ง
+        <b>โครงการนี้เสร็จแล้ว</b> {canReopen ? "ส่งภาพและแก้ card ไม่ได้จนกว่าจะเปิดโครงการอีกครั้ง" : "ดูข้อมูลได้ แต่ส่งภาพและแก้ card ไม่ได้ ถ้าต้องทำต่อ ให้ผู้บริหารเปิดโครงการอีกครั้ง"}
         {error && <span role="alert"> · เปิดไม่สำเร็จ: {error}</span>}
       </span>
-      <button type="button" className="btn btn-soft btn-small" disabled={busy} onClick={reopen}>เปิดโครงการอีกครั้ง</button>
+      {canReopen && <button type="button" className="btn btn-soft btn-small" disabled={busy} onClick={reopen}>เปิดโครงการอีกครั้ง</button>}
     </div>
   );
 }

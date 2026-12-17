@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { columnNamer } from "../columns";
 import { effectiveEvents, getEvents } from "../api";
-
+import Pager from "../components/Pager";
+import { matches } from "../search";
 
 const TYPES = {
   NEW: { label: "ใหม่", cls: "chip-new" },
@@ -39,27 +40,10 @@ const dayLabel = (d) =>
   new Date(`${d}T00:00:00+07:00`).toLocaleDateString("th-TH", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const timeLabel = (iso) => iso.slice(11, 16);
 
-// ปุ่มเลื่อนหน้า: หน้าแรก = ล่าสุด, หน้าสุดท้าย = เก่าสุด
-function Pager({ page, pages, total, onChange }) {
-  const from = (page - 1) * PAGE_SIZE + 1;
-  return (
-    <nav className="pager" aria-label="เลื่อนหน้าประวัติ">
-      <span className="muted" aria-live="polite">รายการ {from}–{Math.min(page * PAGE_SIZE, total)} จาก {total}</span>
-      <div className="pager-buttons">
-        <button type="button" className="btn btn-soft btn-small" disabled={page === 1} onClick={() => onChange(1)}>« ล่าสุด</button>
-        <button type="button" className="btn btn-soft btn-small" disabled={page === 1} onClick={() => onChange(page - 1)} aria-label="หน้าก่อน (ใหม่กว่า)" title="ใหม่กว่า">‹</button>
-        <span className="pager-page">{page} / {pages}</span>
-        <button type="button" className="btn btn-soft btn-small" disabled={page === pages} onClick={() => onChange(page + 1)} aria-label="หน้าถัดไป (เก่ากว่า)" title="เก่ากว่า">›</button>
-        <button type="button" className="btn btn-soft btn-small" disabled={page === pages} onClick={() => onChange(pages)}>เก่าสุด »</button>
-      </div>
-    </nav>
-  );
-}
-
 export default function HistoryPage({ projectId, project }) {
   const [events, setEvents] = useState(null);
   const [error, setError] = useState(null);
-  const [cardId, setCardId] = useState("all");
+  const [query, setQuery] = useState(""); // คำค้นข้อความของงาน
   const [type, setType] = useState("all");
   const [pageNo, setPageNo] = useState(1);
   const colName = columnNamer(project);
@@ -80,10 +64,15 @@ export default function HistoryPage({ projectId, project }) {
 
   const rows = useMemo(() => {
     if (!events) return [];
-    return effectiveEvents(events)
-      .filter((e) => (cardId === "all" || e.card_id === cardId) && (type === "all" || e.type === type))
+    const all = effectiveEvents(events);
+    // งานที่ชื่อปัจจุบันหรือชื่อเดิมตรงกับคำค้น -> แสดงประวัติทั้งหมดของงานนั้น
+    const found = new Set(all
+      .filter((e) => [names[e.card_id] ?? e.card_id, e.text_before, e.text_after].some((t) => t && matches(t, query)))
+      .map((e) => e.card_id));
+    return all
+      .filter((e) => found.has(e.card_id) && (type === "all" || e.type === type))
       .sort((a, b) => b.occurred_at.localeCompare(a.occurred_at) || b.event_id.localeCompare(a.event_id));
-  }, [events, cardId, type]);
+  }, [events, names, query, type]);
 
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const page = Math.min(pageNo, pages);
@@ -101,8 +90,6 @@ export default function HistoryPage({ projectId, project }) {
   if (error) return <div className="page"><div className="banner banner-danger">โหลดประวัติไม่สำเร็จ: {error}</div></div>;
   if (!events) return <div className="page muted">กำลังโหลด...</div>;
 
-  const cardOptions = Object.entries(names).sort((a, b) => a[1].localeCompare(b[1], "th"));
-
   return (
     <div className="page">
       <div>
@@ -113,11 +100,8 @@ export default function HistoryPage({ projectId, project }) {
       </div>
 
       <div className="row">
-        <label className="field">card
-          <select value={cardId} onChange={(e) => { setCardId(e.target.value); setPageNo(1); }}>
-            <option value="all">ทุก card</option>
-            {cardOptions.map(([id, text]) => <option key={id} value={id}>{text}</option>)}
-          </select>
+        <label className="field field-search">ค้นหางาน
+          <input type="search" value={query} placeholder="พิมพ์ข้อความบน card" onChange={(e) => { setQuery(e.target.value); setPageNo(1); }} />
         </label>
         <label className="field">ชนิด
           <select value={type} onChange={(e) => { setType(e.target.value); setPageNo(1); }}>
@@ -128,8 +112,8 @@ export default function HistoryPage({ projectId, project }) {
       </div>
 
       <div className="panel">
-        {rows.length > 0 && <Pager page={page} pages={pages} total={rows.length} onChange={setPageNo} />}
-        {groups.length === 0 && <div className="muted">ไม่มีรายการที่ตรงกับตัวกรอง</div>}
+        {rows.length > 0 && <Pager page={page} pages={pages} total={rows.length} size={PAGE_SIZE} unit="รายการ" label="เลื่อนหน้าประวัติ" onChange={setPageNo} />}
+        {groups.length === 0 && <div className="muted">{query.trim() ? `ไม่พบงานที่มีคำว่า “${query.trim()}”` : "ไม่มีรายการที่ตรงกับตัวกรอง"}</div>}
         {groups.map((g) => (
           <section key={g.day}>
             <div className="day-head">{dayLabel(g.day)}</div>

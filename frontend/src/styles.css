@@ -45,6 +45,7 @@ select, input, button, textarea { font: inherit; }
 .nav a.active { background: var(--ink); color: #fff; }
 .count { background: #c2410c; color: #fff; border-radius: 999px; font-size: 12px; padding: 2px 8px; margin-left: 6px; }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
+.role-label { margin: 0 8px; padding-left: 12px; border-left: 1px solid var(--line); font-size: 13px; color: var(--muted); white-space: nowrap; }
 
 /* ---------- โครงหน้า ---------- */
 .page { padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 1280px; margin: 0 auto; width: 100%; }
@@ -163,6 +164,9 @@ details.data-table th:first-child, details.data-table td:first-child { text-alig
 /* ---------- ประวัติ ---------- */
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 8px; }
 .pager-buttons { display: flex; align-items: center; gap: 6px; }
+.field-search { flex: 0 1 280px; }
+.field-search input { width: 100%; }
+.table tr.off-page { display: none; }
 .pager-page { min-width: 56px; text-align: center; font-size: 14px; font-weight: 600; }
 .day-head { font-weight: 700; font-size: 15px; padding: 12px 0 6px; }
 .hist-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #e6e3dc; }
@@ -194,11 +198,13 @@ details.data-table th:first-child, details.data-table td:first-child { text-alig
   .brand { font-size: 15px; }
   .btn-row .btn { flex: 1 1 140px; }
   .row > .field { flex: 1 1 140px; }
+  .row > .field-search { flex-basis: 100%; }
 
   /* ตารางแปลงเป็นการ์ดต่อแถว (ข้อมูลเรียงสองคอลัมน์ให้การ์ดไม่ยาว) */
   .table.responsive thead { display: none; }
   .table.responsive, .table.responsive tbody, .table.responsive td { display: block; width: 100%; }
   .table.responsive tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: var(--panel); }
+  .table.responsive tr.off-page { display: none; }
   .table.responsive td { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border-top: 0; padding: 0; text-align: left; width: auto; }
   .table.responsive td::before { content: attr(data-label); color: var(--muted); font-size: 12px; }
   .table.responsive td.num { text-align: left; }
@@ -240,6 +246,7 @@ details.data-table th:first-child, details.data-table td:first-child { text-alig
   .report .table th { font-size: 11px; padding: 4px 6px; }
   .report .table td { padding: 6px; white-space: normal !important; }
   .report .table tr { break-inside: avoid; }
+  .report .table tr.off-page { display: table-row; }
   .report .status { font-size: 11px; padding: 2px 8px; }
   .report .due-left { font-size: 11px; }
   .report .banner { font-size: 12px; break-inside: avoid; }

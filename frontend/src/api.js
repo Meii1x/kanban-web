@@ -36,6 +36,7 @@ const ERROR_TEXT = {
   "Method Not Allowed": "backend ยังไม่รองรับคำสั่งนี้",
   project_completed: "โครงการนี้เสร็จแล้ว ต้องเปิดโครงการอีกครั้งก่อน",
   duplicate_name: "มีโครงการชื่อนี้แล้ว",
+  forbidden: "บัญชีนี้ไม่มีสิทธิ์ทำรายการนี้",
   no_snapshot: "ต้องส่งภาพแรกก่อน จึงจะแก้กระดานได้",
 };
 export class ApiError extends Error {
@@ -52,8 +53,11 @@ async function toError(res) {
 }
 
 // บัญชีตัวอย่างของโหมดทดลองเท่านั้น (ของจริงตรวจที่ backend ห้ามใช้รหัสนี้จริง)
-const MOCK_ACCOUNT = { email: "admin@example.com", password: "admin1234" };
-export const MOCK_HINT = MOCK_ACCOUNT;
+// บัญชีทดลอง 1 บัญชีต่อ role (role ดูที่ roles.js)
+export const MOCK_ACCOUNTS = [
+  { email: "manager@example.com", password: "admin1234", role: "board_manager" },
+  { email: "executive@example.com", password: "admin1234", role: "executive" },
+];
 const SESSION_KEY = "mock_session";
 
 const delay = (v) => new Promise((r) => setTimeout(() => r(v), 150));
@@ -94,11 +98,13 @@ function storeOfEvent(eventId) {
 
 // ---------- เข้าสู่ระบบ ----------
 
+// เข้าสู่ระบบ -> { email, role }  role = "executive" | "board_manager"
 export async function login(email, password) {
   if (!USE_MOCK) return http("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
   await delay();
-  if (email.trim().toLowerCase() === MOCK_ACCOUNT.email && password === MOCK_ACCOUNT.password) {
-    const user = { email: MOCK_ACCOUNT.email };
+  const account = MOCK_ACCOUNTS.find((a) => a.email === email.trim().toLowerCase() && a.password === password);
+  if (account) {
+    const user = { email: account.email, role: account.role };
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
     return user;
   }
@@ -248,9 +254,10 @@ export function correctEvent(eventId, { columnId, text }, reviewer = "me") {
 }
 
 // คนแก้ card บนกระดานเอง (path เป็นข้อเสนอ backend ยังไม่มี)
-export function editCard(projectId, boardId, cardId, { columnId, text }, reviewer = "me") {
-  if (!USE_MOCK) return post(`/projects/${projectId}/boards/${boardId}/cards/${cardId}`, { column_id: columnId, text, reviewer }, "PATCH");
-  return mutate(storeOf(projectId), (s) => rules.editCard(s, cardId, { columnId, text }, reviewer));
+// color ไม่ส่งก็ได้ (เช่น ตอนลาก card) = ใช้สีเดิม
+export function editCard(projectId, boardId, cardId, { columnId, text, color }, reviewer = "me") {
+  if (!USE_MOCK) return post(`/projects/${projectId}/boards/${boardId}/cards/${cardId}`, { column_id: columnId, text, color, reviewer }, "PATCH");
+  return mutate(storeOf(projectId), (s) => rules.editCard(s, cardId, { columnId, text, color }, reviewer));
 }
 
 // คนเพิ่ม card เอง (path เป็นข้อเสนอ backend ยังไม่มี)

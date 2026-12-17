@@ -3,9 +3,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getPortfolio, reopenProject } from "../api";
+import Pager from "../components/Pager";
 import ProjectDialog from "../components/ProjectDialog";
 import { exportPdf, printedOn } from "../exportPdf";
 import { daysLeft, dueInfo, isCompleted } from "../projectInfo";
+import { can, projectHome } from "../roles";
+import { matches } from "../search";
+
+const PAGE_SIZE = 10; // จำนวนโครงการต่อหน้า
 
 const HEALTH = {
   red: { label: "แดง", cls: "status status-red", order: 0 },
@@ -20,7 +25,11 @@ const worst = (p) => Math.max(p.days_since_movement ?? 0, p.days_since_snapshot 
 const desc = (key) => (a, b) => (b[key] ?? -1) - (a[key] ?? -1);
 const inDoing = (p) => p.wip_by_column?.find((c) => c.name.trim().toLowerCase() === "doing")?.count ?? 0;
 
+// ลำดับการสร้าง: รหัสที่ระบบสร้างคือ prj-<เวลาที่สร้าง> ส่วน prj01, prj02 คือชุดแรก
+const createdOrder = (p) => Number(p.project_id.replace(/\D/g, ""));
+
 const SORTS = {
+  newest: { label: "สร้างล่าสุดก่อน", fn: (a, b) => createdOrder(b) - createdOrder(a) },
   risk: { label: "ความเสี่ยงสูงสุดก่อน", fn: (a, b) => HEALTH[a.health].order - HEALTH[b.health].order || worst(b) - worst(a) },
   due: { label: "กำหนดเสร็จใกล้สุดก่อน", fn: (a, b) => (daysLeft(a) ?? Infinity) - (daysLeft(b) ?? Infinity) || 0 },
   movement: { label: "ไม่ขยับนานสุดก่อน", fn: desc("days_since_movement") },
@@ -71,15 +80,20 @@ function WeeklyBars({ values, labels }) {
 
 const DONE_TEXT = { create: "สร้าง", edit: "บันทึก", delete: "ลบ", complete: "ยืนยันเสร็จ" };
 
-export default function PortfolioPage({ projects, onProjectsChanged }) {
+export default function PortfolioPage({ projects, onProjectsChanged, user }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [filter, setFilter] = useState("all");
-  const [sort, setSort] = useState("risk");
+  const [sort, setSort] = useState("newest");
   const [limit, setLimit] = useState("all");
   const [dialog, setDialog] = useState(null); // null | { mode, project }
   const [notice, setNotice] = useState(null); // null | { text, link, bad }
   const [busy, setBusy] = useState(false);
+  const [query, setQuery] = useState(""); // คำค้นชื่อโครงการ
+  const [pageNo, setPageNo] = useState(1);
+  const manage = can(user, "manage"); // สร้าง แก้ไข ลบ
+  const complete = can(user, "complete"); // ยืนยันเสร็จ และเปิดโครงการอีกครั้ง
+  const hasActions = manage || complete;
 
   // โหลดใหม่ทุกครั้งที่รายการโครงการเปลี่ยน
   useEffect(() => {
@@ -117,7 +131,7 @@ export default function PortfolioPage({ projects, onProjectsChanged }) {
     try {
       await reopenProject(p.project_id);
       await onProjectsChanged();
-      setNotice({ text: `เปิด ${p.name} อีกครั้งแล้ว` });
+      setNotice({ text: `เปิดโครงการ ${p.name} อีกครั้งแล้ว` });
     } catch (e) {
       setNotice({ text: `เปิดโครงการไม่สำเร็จ: ${e.message}`, bad: true });
     } finally {
@@ -126,11 +140,15 @@ export default function PortfolioPage({ projects, onProjectsChanged }) {
   }
 
   const rows = useMemo(() => {
-    const list = filter === "all" ? items : items.filter((p) => p.health === filter);
+    const list = items.filter((p) => (filter === "all" || p.health === filter) && matches(p.name, query));
     // โครงการที่เสร็จแล้วอยู่ท้ายเสมอ
     const sorted = [...list].sort((a, b) => isCompleted(a) - isCompleted(b) || SORTS[sort].fn(a, b));
     return limit === "all" ? sorted : sorted.slice(0, Number(limit));
-  }, [items, filter, sort, limit]);
+  }, [items, filter, sort, limit, query]);
+
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const page = Math.min(pageNo, pages);
+  const onPage = (i) => Math.floor(i / PAGE_SIZE) === page - 1;
 
   if (error) return <div className="page"><div className="banner banner-danger">โหลดภาพรวมไม่สำเร็จ: {error}</div></div>;
   if (!data) return <div className="page muted">กำลังโหลด...</div>;
@@ -155,12 +173,12 @@ export default function PortfolioPage({ projects, onProjectsChanged }) {
           ข้อมูล ณ {asOf.toLocaleDateString("th-TH", { dateStyle: "long" })} · นับเฉพาะ event ที่ applied · {items.length} โครงการ
         </div>
         <div className="page-sub print-only">
-          {filter !== "all" && `เฉพาะสถานะ ${HEALTH[filter].label} · `}เรียงตาม{SORTS[sort].label} · แสดง {rows.length} โครงการ · {printedOn()}
+          {query.trim() && `ค้นหา “${query.trim()}” · `}{filter !== "all" && `เฉพาะสถานะ ${HEALTH[filter].label} · `}เรียงตาม{SORTS[sort].label} · แสดง {rows.length} โครงการ · {printedOn()}
         </div>
         </div>
         <div className="btn-row no-print">
           <button type="button" className="btn btn-soft" onClick={() => exportPdf("ภาพรวมโครงการ", data.as_of_date)}>Export PDF</button>
-          <button type="button" className="btn btn-primary" onClick={() => openDialog("create")}>+ สร้างโครงการ</button>
+          {manage && <button type="button" className="btn btn-primary" onClick={() => openDialog("create")}>+ สร้างโครงการ</button>}
         </div>
       </div>
 
@@ -173,8 +191,11 @@ export default function PortfolioPage({ projects, onProjectsChanged }) {
       {dialog && <ProjectDialog {...dialog} projects={projects} onClose={() => setDialog(null)} onDone={finishDialog} />}
 
       <div className="row no-print">
+        <label className="field field-search">ค้นหาโครงการ
+          <input type="search" value={query} placeholder="พิมพ์ชื่อโครงการ" onChange={(e) => { setQuery(e.target.value); setPageNo(1); }} />
+        </label>
         <label className="field">กรองตามสถานะ
-          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+          <select value={filter} onChange={(e) => { setFilter(e.target.value); setPageNo(1); }}>
             <option value="all">ทุกสถานะ</option>
             <option value="red">แดง</option>
             <option value="yellow">เหลือง</option>
@@ -184,12 +205,12 @@ export default function PortfolioPage({ projects, onProjectsChanged }) {
           </select>
         </label>
         <label className="field">เรียงตาม
-          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+          <select value={sort} onChange={(e) => { setSort(e.target.value); setPageNo(1); }}>
             {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </select>
         </label>
         <label className="field">แสดง
-          <select value={limit} onChange={(e) => setLimit(e.target.value)}>
+          <select value={limit} onChange={(e) => { setLimit(e.target.value); setPageNo(1); }}>
             <option value="all">ทุกโครงการ</option>
             <option value="3">3 อันดับแรก</option>
             <option value="5">5 อันดับแรก</option>
@@ -198,18 +219,23 @@ export default function PortfolioPage({ projects, onProjectsChanged }) {
       </div>
 
       <div className="panel flush-mobile" style={{ padding: "12px 20px", overflowX: "auto" }}>
+        {rows.length > 0 && (
+          <Pager page={page} pages={pages} total={rows.length} size={PAGE_SIZE} unit="โครงการ" label="เลื่อนหน้าโครงการ"
+            first={sort === "newest" ? "ล่าสุด" : "หน้าแรก"} last={sort === "newest" ? "เก่าสุด" : "หน้าสุดท้าย"} onChange={setPageNo} />
+        )}
         <table className="table responsive">
           <thead>
             <tr>
               <th>โครงการ</th><th>สถานะ</th><th>กำหนดเสร็จ</th>
               <th className="num">กำลังทำ (WIP)</th><th className="num">เสร็จรวม</th><th className="num">เสร็จ 7 วัน</th>
-              <th>ส่งภาพล่าสุด</th><th>ไม่ขยับมา</th><th className="num">รอยืนยัน</th><th className="no-print">จัดการ</th>
+              <th>ส่งภาพล่าสุด</th><th>ไม่ขยับมา</th><th className="num">รอยืนยัน</th>{hasActions && <th className="no-print">จัดการ</th>}
             </tr>
           </thead>
           <tbody>
-            {rows.map((p) => (
-              <tr key={p.project_id}>
-                <td className="title"><Link to={`/p/${p.project_id}`}><b>{p.name}</b></Link></td>
+            {/* แถวของหน้าอื่นซ่อนบนจอ แต่ยังพิมพ์ลง PDF ครบทุกโครงการ */}
+            {rows.map((p, i) => (
+              <tr key={p.project_id} className={onPage(i) ? undefined : "off-page"}>
+                <td className="title"><Link to={projectHome(user, p.project_id)}><b>{p.name}</b></Link></td>
                 <td data-label="สถานะ"><span className={HEALTH[p.health].cls}>{HEALTH[p.health].label}</span></td>
                 <td data-label="กำหนดเสร็จ"><span>{dueInfo(p).date}</span>{!isCompleted(p) && dueInfo(p).left && <div className={`due-left ${dueInfo(p).cls}`}>{dueInfo(p).left}</div>}</td>
                 <td data-label="กำลังทำ (WIP)" className="num">
@@ -221,19 +247,21 @@ export default function PortfolioPage({ projects, onProjectsChanged }) {
                 <td data-label="ส่งภาพล่าสุด">{days(p.days_since_snapshot)}</td>
                 <td data-label="ไม่ขยับมา">{days(p.days_since_movement)}</td>
                 <td data-label="รอยืนยัน" className="num">{p.pending_review_count}</td>
-                <td className="actions no-print">
+                {hasActions && <td className="actions no-print">
                   <span className="links links-manage">
-                    <button type="button" className="btn btn-soft btn-small" onClick={() => openDialog("edit", p.project_id)}>แก้ไข</button>
-                    <button type="button" className="btn btn-small btn-danger-soft" onClick={() => openDialog("delete", p.project_id)}>ลบ</button>
-                    {isCompleted(p)
-                      ? <button type="button" className="btn btn-soft btn-small" disabled={busy} onClick={() => reopen(p)}>เปิดอีกครั้ง</button>
-                      : <button type="button" className="btn btn-small btn-good-soft" onClick={() => openDialog("complete", p.project_id)}>ยืนยันเสร็จ</button>}
+                    {manage && <Link to={`/p/${p.project_id}`} className="btn btn-soft btn-small">กระดาน</Link>}
+                    {can(user, "dashboard") && <Link to={`/p/${p.project_id}/dashboard`} className="btn btn-soft btn-small">Dashboard</Link>}
+                    {manage && <button type="button" className="btn btn-soft btn-small" onClick={() => openDialog("edit", p.project_id)}>แก้ไข</button>}
+                    {manage && <button type="button" className="btn btn-small btn-danger-soft" onClick={() => openDialog("delete", p.project_id)}>ลบ</button>}
+                    {complete && (isCompleted(p)
+                      ? <button type="button" className="btn btn-soft btn-small" disabled={busy} onClick={() => reopen(p)}>เปิดโครงการอีกครั้ง</button>
+                      : <button type="button" className="btn btn-small btn-good-soft" onClick={() => openDialog("complete", p.project_id)}>ยืนยันเสร็จ</button>)}
                   </span>
-                </td>
+                </td>}
               </tr>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={10} className="muted">ไม่มีโครงการในสถานะนี้</td></tr>
+              <tr><td colSpan={hasActions ? 10 : 9} className="muted">{query.trim() ? `ไม่พบโครงการที่มีคำว่า “${query.trim()}”` : "ไม่มีโครงการในสถานะนี้"}</td></tr>
             )}
           </tbody>
         </table>

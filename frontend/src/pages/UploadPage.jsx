@@ -12,7 +12,7 @@ const STEP_COLOR = { done: "#1b7a43", running: "#1f2328", waiting: "#5b6168", fa
 // แปลงเวลา (ms) เป็นค่าสำหรับช่อง datetime-local (เวลาท้องถิ่น)
 const toInput = (ms) => new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
-export default function UploadPage({ projectId, boardId, project, projects, onProjectsChanged }) {
+export default function UploadPage({ projectId, boardId, project, projects, onProjectsChanged, user }) {
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [takenAt, setTakenAt] = useState("");
@@ -66,7 +66,7 @@ export default function UploadPage({ projectId, boardId, project, projects, onPr
         <div className="page-sub">เลือกโครงการ แล้วอัปโหลดภาพกระดานทั้งแผ่น ระบบประมวลผลทีละภาพต่อกระดาน</div>
       </div>
 
-      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} />
+      <CompletedBanner project={project} onProjectsChanged={onProjectsChanged} user={user} />
       {status?.state === "failed" && (
         <div className="banner banner-danger" style={{ display: "block" }}>
           <b>ประมวลผลภาพไม่สำเร็จ</b> กระดานยังแสดงสถานะจากภาพก่อนหน้า และไม่มี card ใดถูกนับว่าหายไป
