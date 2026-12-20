@@ -20,6 +20,12 @@ const HEALTH = {
   completed: { label: "เสร็จแล้ว", cls: "status status-completed", order: 4 },
 };
 
+// ตัวกรองพิเศษ: ทีมที่ไม่มี card ย้ายคอลัมน์ในภาพล่าสุด เทียบกับภาพก่อน (ไม่รวมโครงการที่เสร็จแล้ว)
+const NO_MOVE = "no_move";
+const noMove = (p) => !isCompleted(p) && p.moved_in_latest_snapshot === 0;
+const movedText = (n) => (n === 0 ? "ไม่มี card ย้าย" : `ย้าย ${n} ใบ`);
+const filterLabel = (f) => (f === NO_MOVE ? "ไม่มี card ย้ายจากภาพก่อน" : `สถานะ${HEALTH[f].label}`);
+
 const days = (n) => (n === null || n === undefined ? "-" : n === 0 ? "วันนี้" : `${n} วัน`);
 const worst = (p) => Math.max(p.days_since_movement ?? 0, p.days_since_snapshot ?? 0);
 const desc = (key) => (a, b) => (b[key] ?? -1) - (a[key] ?? -1);
@@ -140,7 +146,7 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
   }
 
   const rows = useMemo(() => {
-    const list = items.filter((p) => (filter === "all" || p.health === filter) && matches(p.name, query));
+    const list = items.filter((p) => (filter === "all" || (filter === NO_MOVE ? noMove(p) : p.health === filter)) && matches(p.name, query));
     // โครงการที่เสร็จแล้วอยู่ท้ายเสมอ
     const sorted = [...list].sort((a, b) => isCompleted(a) - isCompleted(b) || SORTS[sort].fn(a, b));
     return limit === "all" ? sorted : sorted.slice(0, Number(limit));
@@ -173,7 +179,7 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
           ข้อมูล ณ {asOf.toLocaleDateString("th-TH", { dateStyle: "long" })} · นับเฉพาะ event ที่ applied · {items.length} โครงการ
         </div>
         <div className="page-sub print-only">
-          {query.trim() && `ค้นหา “${query.trim()}” · `}{filter !== "all" && `เฉพาะสถานะ ${HEALTH[filter].label} · `}เรียงตาม{SORTS[sort].label} · แสดง {rows.length} โครงการ · {printedOn()}
+          {query.trim() && `ค้นหา “${query.trim()}” · `}{filter !== "all" && `เฉพาะ${filterLabel(filter)} · `}เรียงตาม{SORTS[sort].label} · แสดง {rows.length} โครงการ · {printedOn()}
         </div>
         </div>
         <div className="btn-row no-print">
@@ -194,7 +200,7 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
         <label className="field field-search">ค้นหาโครงการ
           <input type="search" value={query} placeholder="พิมพ์ชื่อโครงการ" onChange={(e) => { setQuery(e.target.value); setPageNo(1); }} />
         </label>
-        <label className="field">กรองตามสถานะ
+        <label className="field">กรอง
           <select value={filter} onChange={(e) => { setFilter(e.target.value); setPageNo(1); }}>
             <option value="all">ทุกสถานะ</option>
             <option value="red">แดง</option>
@@ -202,6 +208,8 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
             <option value="green">เขียว</option>
             <option value="no_data">ไม่มีข้อมูล</option>
             <option value="completed">เสร็จแล้ว</option>
+            {/* backend รุ่นที่ยังไม่ส่งค่านี้ = ไม่แสดงตัวเลือก */}
+            {items.some((p) => p.moved_in_latest_snapshot !== undefined) && <option value={NO_MOVE}>ไม่มี card ย้ายจากภาพก่อน</option>}
           </select>
         </label>
         <label className="field">เรียงตาม
@@ -244,7 +252,10 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
                 </td>
                 <td data-label="เสร็จรวม" className="num">{p.done_total}</td>
                 <td data-label="เสร็จ 7 วัน" className="num">{p.done_last_7d}</td>
-                <td data-label="ส่งภาพล่าสุด">{days(p.days_since_snapshot)}</td>
+                <td data-label="ส่งภาพล่าสุด">
+                  <span>{days(p.days_since_snapshot)}</span>
+                  {p.moved_in_latest_snapshot != null && <div className="muted">{movedText(p.moved_in_latest_snapshot)}</div>}
+                </td>
                 <td data-label="ไม่ขยับมา">{days(p.days_since_movement)}</td>
                 <td data-label="รอยืนยัน" className="num">{p.pending_review_count}</td>
                 {hasActions && <td className="actions no-print">
@@ -261,7 +272,7 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
               </tr>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={hasActions ? 10 : 9} className="muted">{query.trim() ? `ไม่พบโครงการที่มีคำว่า “${query.trim()}”` : "ไม่มีโครงการในสถานะนี้"}</td></tr>
+              <tr><td colSpan={hasActions ? 10 : 9} className="muted">{query.trim() ? `ไม่พบโครงการที่มีคำว่า “${query.trim()}”` : "ไม่มีโครงการที่ตรงกับตัวกรอง"}</td></tr>
             )}
           </tbody>
         </table>

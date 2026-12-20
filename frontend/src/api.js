@@ -284,9 +284,20 @@ export function getMetrics(projectId) {
   return delay({ ...m, is_mock: true });
 }
 
+// จำนวน card ที่ย้ายคอลัมน์ในภาพล่าสุด เทียบกับภาพก่อน (นับเฉพาะ applied)  null = ยังไม่มีภาพก่อนให้เทียบ
+function movedInLatest(events, snapshots) {
+  const done = snapshots.filter((s) => s.status === "processed").sort((a, b) => Date.parse(a.taken_at) - Date.parse(b.taken_at));
+  if (done.length < 2) return null;
+  const latest = done.at(-1).snapshot_id;
+  return new Set(effectiveEvents(events)
+    .filter((e) => e.type === "MOVED" && e.status === "applied" && e.snapshot_id === latest)
+    .map((e) => e.card_id)).size;
+}
+
 // ภาพรวมทุกโครงการ
 // แต่ละโครงการ: project_id, name, health, days_since_snapshot, days_since_movement, pending_review_count,
-// wip, wip_by_column: [{ column_id, name, count }], done_total, done_last_7d, throughput_weekly (เก่า -> ใหม่), stuck_count
+// wip, wip_by_column: [{ column_id, name, count }], done_total, done_last_7d, throughput_weekly (เก่า -> ใหม่), stuck_count,
+// moved_in_latest_snapshot (จำนวน card ที่ย้ายในภาพล่าสุด, null = มีภาพไม่ถึง 2 ภาพ)
 export function getPortfolio() {
   if (!USE_MOCK) return http(`/portfolio`);
   const projects = mockProjects.map((p) => {
@@ -304,6 +315,7 @@ export function getPortfolio() {
       done_last_7d: m.throughput_per_week,
       throughput_weekly: m.throughput_weekly.map((w) => w.count),
       stuck_count: m.stuck.length,
+      moved_in_latest_snapshot: movedInLatest(s.events, p.snapshots),
     };
   });
   const weeks = projects[0]?.throughput_weekly.length ?? 0;
