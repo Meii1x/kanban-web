@@ -1,6 +1,6 @@
 // src/pages/UploadPage.jsx  หน้าส่งภาพกระดาน (อัปโหลดไฟล์ ไม่เปิดกล้องในเว็บ)
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import CompletedBanner from "../components/CompletedBanner";
 import { isCompleted } from "../projectInfo";
 import { getSnapshotStatus, uploadSnapshot } from "../api";
@@ -20,26 +20,31 @@ export default function UploadPage({ projectId, boardId, project, projects, onPr
   const [status, setStatus] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const [uploadedTo, setUploadedTo] = useState(null); // โครงการของภาพที่กำลังประมวลผล
 
-  const idx = projects.findIndex((p) => p.project_id === projectId);
-  const next = projects.slice(idx + 1).find((p) => !isCompleted(p));
   const locked = isCompleted(project);
+  const [now, setNow] = useState(Date.now); // อัปเดตตอนเลือกไฟล์และตอนแตะช่องเวลา
+  const maxTime = toInput(now); // เลือกเวลาถ่ายได้ถึงตอนนี้เท่านั้น
+  const future = takenAt !== "" && takenAt > maxTime;
 
   function pick(f) {
     if (!f) return;
+    setNow(Date.now());
     setFile(f);
-    setTakenAt(toInput(f.lastModified)); // เวลาถ่ายอ่านจากไฟล์ แก้เองได้
+    setTakenAt(toInput(Math.min(f.lastModified, Date.now()))); // เวลาถ่ายอ่านจากไฟล์ แก้เองได้
     setSnapshotId(null);
     setStatus(null);
     setError(null);
   }
 
   async function submit() {
+    if (future) return;
     setBusy(true);
     setError(null);
     try {
       const res = await uploadSnapshot(projectId, boardId, file, new Date(takenAt).toISOString());
       setSnapshotId(res.snapshot_id);
+      setUploadedTo(projectId);
       setStatus(await getSnapshotStatus(res.snapshot_id));
     } catch (e) {
       setError(e.message);
@@ -57,6 +62,11 @@ export default function UploadPage({ projectId, boardId, project, projects, onPr
     return () => clearInterval(t);
   }, [snapshotId, status?.state]);
 
+  // ประมวลผลเสร็จ -> ไปหน้ากระดานของโครงการนั้นทันที
+  useEffect(() => {
+    if (status?.state === "done" && uploadedTo) navigate(`/p/${uploadedTo}`);
+  }, [status?.state, uploadedTo, navigate]);
+
   const reset = () => { setFile(null); setTakenAt(""); setSnapshotId(null); setStatus(null); setError(null); };
 
   return (
@@ -70,12 +80,6 @@ export default function UploadPage({ projectId, boardId, project, projects, onPr
       {status?.state === "failed" && (
         <div className="banner banner-danger" style={{ display: "block" }}>
           <b>ประมวลผลภาพไม่สำเร็จ</b> กระดานยังแสดงสถานะจากภาพก่อนหน้า และไม่มี card ใดถูกนับว่าหายไป
-        </div>
-      )}
-      {status?.state === "done" && (
-        <div className="banner" style={{ display: "block" }}>
-          ประมวลผลเสร็จแล้ว · <Link to={`/p/${projectId}`}><b>ดูกระดาน</b></Link> · <Link to={`/p/${projectId}/review`}><b>ไปหน้ายืนยัน</b></Link>
-          {next && <> · <Link to={`/p/${next.project_id}/upload`}><b>ส่งภาพโครงการถัดไป ({next.name}) →</b></Link></>}
         </div>
       )}
       {error && <div className="banner banner-danger" role="alert">เกิดข้อผิดพลาด: {error}</div>}
@@ -100,12 +104,13 @@ export default function UploadPage({ projectId, boardId, project, projects, onPr
           </div>
 
           <label className="field">เวลาถ่าย (แก้ได้ถ้าไม่ตรง)
-            <input type="datetime-local" value={takenAt} onChange={(e) => setTakenAt(e.target.value)} />
+            <input type="datetime-local" value={takenAt} max={maxTime} onFocus={() => setNow(Date.now())} onChange={(e) => setTakenAt(e.target.value)} aria-invalid={future} />
+            {future && <span role="alert" style={{ color: "#8a1c14", fontSize: 13 }}>เลือกเวลาในอนาคตไม่ได้</span>}
           </label>
 
           <div className="btn-row">
             <button className="btn btn-primary" onClick={submit}
-              disabled={locked || !file || !takenAt || busy || status?.state === "processing"}>
+              disabled={locked || !file || !takenAt || future || busy || status?.state === "processing"}>
               {busy ? "กำลังอัปโหลด..." : "อัปโหลดและประมวลผล"}
             </button>
             {status?.state === "failed" && <button className="btn" onClick={reset}>ถ่ายใหม่แล้วส่ง</button>}
