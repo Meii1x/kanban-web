@@ -55,8 +55,8 @@ async function toError(res) {
 // บัญชีตัวอย่างของโหมดทดลองเท่านั้น (ของจริงตรวจที่ backend ห้ามใช้รหัสนี้จริง)
 // บัญชีทดลอง 1 บัญชีต่อ role (role ดูที่ roles.js)
 export const MOCK_ACCOUNTS = [
-  { email: "manager@example.com", password: "admin1234", role: "board_manager" },
-  { email: "executive@example.com", password: "admin1234", role: "executive" },
+  { email: "admin@example.com", password: "admin1234", role: "board_manager" },
+  { email: "executive@example.com", password: "executive1234", role: "executive" },
 ];
 const SESSION_KEY = "mock_session";
 

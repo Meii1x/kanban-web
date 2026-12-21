@@ -29,8 +29,8 @@ npm run dev
 
 | สิทธิ์ | อีเมล | รหัสผ่าน |
 |---|---|---|
-| ผู้ดูแลกระดาน | `manager@example.com` | `admin1234` |
-| ผู้บริหาร | `executive@example.com` | `admin1234` |
+| ผู้ดูแลกระดาน | `admin@example.com` | `admin1234` |
+| ผู้บริหาร | `executive@example.com` | `executive1234` |
 
 > **สำคัญ:** ต้องรัน `npm install` ในโฟลเดอร์ `frontend` ก่อนรันครั้งแรก และทุกครั้งที่ดึงโค้ดใหม่แล้ว `package.json` เปลี่ยน คำสั่งนี้ติดตั้ง `@hello-pangea/dnd` ที่ใช้ลากย้ายการ์ดให้ด้วย ถ้าไม่ได้ติดตั้ง เว็บจะเปิดไม่ขึ้น
 
