@@ -26,6 +26,10 @@ const noMove = (p) => !isCompleted(p) && p.moved_in_latest_snapshot === 0;
 const movedText = (n) => (n === 0 ? "ไม่มี card ย้าย" : `ย้าย ${n} ใบ`);
 const filterLabel = (f) => (f === NO_MOVE ? "ไม่มี card ย้ายจากภาพก่อน" : `สถานะ${HEALTH[f].label}`);
 
+// สีสถานะที่แสดง: backend คิดจากการส่งภาพและความเคลื่อนไหว
+// ถ้ายังเขียวแต่มี card ค้างนาน ให้เป็นเหลือง (ไม่ถึงแดง เพราะทีมยังส่งภาพและขยับงานอยู่)
+const shownHealth = (p) => (p.health === "green" && p.stuck_count > 0 ? "yellow" : p.health);
+
 const days = (n) => (n === null || n === undefined ? "-" : n === 0 ? "วันนี้" : `${n} วัน`);
 const worst = (p) => Math.max(p.days_since_movement ?? 0, p.days_since_snapshot ?? 0);
 const desc = (key) => (a, b) => (b[key] ?? -1) - (a[key] ?? -1);
@@ -113,7 +117,7 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
       .filter((p) => info.has(p.project_id))
       .map((p) => {
         const { name, due_date, completed_at } = info.get(p.project_id);
-        return { ...p, name, due_date, completed_at, health: isCompleted({ completed_at }) ? "completed" : p.health };
+        return { ...p, name, due_date, completed_at, health: isCompleted({ completed_at }) ? "completed" : shownHealth(p) };
       });
   }, [data, projects]);
 
