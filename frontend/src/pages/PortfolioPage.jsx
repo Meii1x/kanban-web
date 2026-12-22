@@ -40,7 +40,8 @@ const createdOrder = (p) => Number(p.project_id.replace(/\D/g, ""));
 
 const SORTS = {
   newest: { label: "สร้างล่าสุดก่อน", fn: (a, b) => createdOrder(b) - createdOrder(a) },
-  risk: { label: "ความเสี่ยงสูงสุดก่อน", fn: (a, b) => HEALTH[a.health].order - HEALTH[b.health].order || worst(b) - worst(a) },
+  // สีสถานะก่อน -> card ค้างนานมากก่อน -> ไม่ส่งภาพหรือไม่ขยับนานก่อน
+  risk: { label: "ความเสี่ยงสูงสุดก่อน", fn: (a, b) => HEALTH[a.health].order - HEALTH[b.health].order || (b.stuck_count ?? 0) - (a.stuck_count ?? 0) || worst(b) - worst(a) },
   due: { label: "กำหนดเสร็จใกล้สุดก่อน", fn: (a, b) => (daysLeft(a) ?? Infinity) - (daysLeft(b) ?? Infinity) || 0 },
   movement: { label: "ไม่ขยับนานสุดก่อน", fn: desc("days_since_movement") },
   snapshot: { label: "ไม่ส่งภาพนานสุดก่อน", fn: desc("days_since_snapshot") },
@@ -101,6 +102,7 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
   const [busy, setBusy] = useState(false);
   const [query, setQuery] = useState(""); // คำค้นชื่อโครงการ
   const [pageNo, setPageNo] = useState(1);
+  const [showAll, setShowAll] = useState(false); // กล่อง "ควรดูเป็นอันดับแรก" แสดงครบทุกทีม
   const manage = can(user, "manage"); // สร้าง แก้ไข ลบ
   const complete = can(user, "complete"); // ยืนยันเสร็จ และเปิดโครงการอีกครั้ง
   const hasActions = manage || complete;
@@ -287,9 +289,15 @@ export default function PortfolioPage({ projects, onProjectsChanged, user }) {
           <div className="banner grow" style={{ display: "block" }}>
             <b>ควรดูเป็นอันดับแรก</b>
             <ul style={{ margin: "8px 0 0", paddingLeft: 20 }}>
-              {attention.slice(0, 6).map((t) => <li key={t}>{t}</li>)}
+              {/* เกิน 6 ทีมซ่อนบนจอจนกว่าจะกดดูทั้งหมด แต่ PDF พิมพ์ครบ */}
+              {attention.map((t, i) => <li key={t} className={i >= 6 && !showAll ? "more-item" : undefined}>{t}</li>)}
             </ul>
-            {attention.length > 6 && <div style={{ marginTop: 6 }}>และอีก {attention.length - 6} โครงการ</div>}
+            {attention.length > 6 && (
+              <button type="button" className="btn btn-soft btn-small no-print" style={{ marginTop: 8 }}
+                aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+                {showAll ? "ย่อ" : `ดูทั้งหมด (อีก ${attention.length - 6} โครงการ)`}
+              </button>
+            )}
           </div>
         )}
         {total.length > 0 && (

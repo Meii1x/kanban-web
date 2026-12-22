@@ -167,6 +167,7 @@ details.data-table th:first-child, details.data-table td:first-child { text-alig
 .field-search { flex: 0 1 280px; }
 .field-search input { width: 100%; }
 .table tr.off-page { display: none; }
+.more-item { display: none; }
 .pager-page { min-width: 56px; text-align: center; font-size: 14px; font-weight: 600; }
 .day-head { font-weight: 700; font-size: 15px; padding: 12px 0 6px; }
 .hist-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #e6e3dc; }
@@ -247,6 +248,7 @@ details.data-table th:first-child, details.data-table td:first-child { text-alig
   .report .table td { padding: 6px; white-space: normal !important; }
   .report .table tr { break-inside: avoid; }
   .report .table tr.off-page { display: table-row; }
+  .more-item { display: list-item; }
   .report .status { font-size: 11px; padding: 2px 8px; }
   .report .due-left { font-size: 11px; }
   .report .banner { font-size: 12px; break-inside: avoid; }
