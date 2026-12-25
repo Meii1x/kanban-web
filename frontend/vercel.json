@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://jessica-solely-primarily-secretary.trycloudflare.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://quickly-rings-earning-touched.trycloudflare.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
